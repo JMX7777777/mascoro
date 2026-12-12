@@ -45,7 +45,15 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = Windows ]; then pwsh -File scripts/download-models.ps1; else bash scripts/download-models.sh; fi
       - name: Tests (ohne Rauchtest — braucht einen Bildschirm)
-        run: dotnet test Mascoro.sln -c Release --filter "Category!=Smoke"
+        # --blame-crash: stürzt ein Testprozess ab, steht in Sequence_*.xml, welcher Test zuletzt lief.
+        run: dotnet test Mascoro.sln -c Release --filter "Category!=Smoke" --blame-crash --results-directory TestResults
+      - name: Absturz-Protokoll sichern
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blame-${{ matrix.os }}
+          path: TestResults/**/Sequence_*.xml
+          if-no-files-found: ignore
 
   windows:
     name: Installer Windows
