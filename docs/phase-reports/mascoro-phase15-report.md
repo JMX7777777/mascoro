@@ -82,7 +82,7 @@ Neu in Phase 15 und geprüft:
 | Nr. | Punkt | Bewertung | Plan |
 |---|---|---|---|
 | P1 | Name: Der erste Name war vergeben (gleiche Funktion bei einem anderen Anbieter) → **Mascoro**. Websuche (Software, Apps, GitHub, Marken) ohne Treffer; DPMA/TMview von JMX geprüft (2026-12-12). Ähnlich klingend, aber andere Branche bzw. anderer Gesamteindruck: „Scoro“ (Firmensoftware), „Masco“ (Armaturen) | gering | eigene Marke anmelden erwägen (DPMA, Klassen 9 und 42) |
-| P2 | **macOS nie selbst getestet** (Installer, Zwischenablage-Markierung) | mittel | GitHub Actions nach dem Upload, dann einmal echt installieren |
+| P2 | **macOS nie echt installiert** — alle Tests auf GitHub-Macs grün, beide .dmg gebaut (v1.0.0); Installer und Zwischenablage-Markierung noch nie von Hand gestartet | mittel | einmal echt installieren |
 | P3 | Installer ohne Code-Signatur (SmartScreen/Gatekeeper-Warnung) | gering | ehrlich dokumentiert, Prüfsummen; Signatur später möglich (z. B. SignPath für Open Source) |
 | P4 | Keine Mehrfaktor-Anmeldung (Phase 14 O1) | mittel | Geräte-MFA in der Betriebs-Checkliste |
 | P5 | Datei-Leser ohne eigenen Prozess (Phase 14 O2) | mittel | Ausbau nach Version 1.0 |
