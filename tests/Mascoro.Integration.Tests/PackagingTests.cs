@@ -128,6 +128,15 @@ public sealed class PackagingTests
     }
 
     [Fact]
+    public void Mac_menu_bar_shows_Mascoro_and_not_the_framework_name()
+    {
+        // Gesehen auf GitHub-Macs (v1.0.0): ohne Name zeigt die Menüleiste „Avalonia Application“.
+        var app = Read("src", "Mascoro.UI", "App.axaml");
+
+        app.Should().MatchRegex(@"<Application\b[^>]*\bName=""Mascoro""", "macOS nimmt den Namen der Menüleiste aus Application.Name");
+    }
+
+    [Fact]
     public void Mac_disk_image_is_retried_when_macOS_reports_the_device_busy()
     {
         // GitHubs Mac-Rechner melden bei hdiutil gelegentlich „Resource busy“ (Virenscanner/Spotlight) — ein Fehlversuch darf den Release nicht stoppen.

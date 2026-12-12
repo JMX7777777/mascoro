@@ -114,6 +114,26 @@ public sealed partial class DocumentationTests
     }
 
     [Fact]
+    public void Installer_file_names_in_the_documentation_match_the_current_version()
+    {
+        // Wer „Mascoro-1.0.0-…“ abtippt, während die neueste Version 1.0.1 heißt, findet die Datei nicht.
+        var version = System.Xml.Linq.XDocument.Load(Path.Combine(Root, "Directory.Build.props")).Descendants("Version").Single().Value;
+        var files = new[] { "README.md", "README.de.md", "llms.txt" }.Select(f => Path.Combine(Root, f))
+            .Concat(Directory.EnumerateFiles(Path.Combine(Root, "docs", "handbuch"), "*.md"))
+            .Concat(Directory.EnumerateFiles(Path.Combine(Root, "docs", "site"), "*.html", SearchOption.AllDirectories));
+
+        var stale = files.SelectMany(f => VersionedInstallerName().Matches(File.ReadAllText(f))
+                .Where(m => m.Groups[1].Value != version)
+                .Select(m => $"{Path.GetFileName(f)}: {m.Value}"))
+            .ToList();
+
+        stale.Should().BeEmpty($"Dateinamen müssen zur Version {version} passen");
+    }
+
+    [GeneratedRegex(@"(?:Mascoro-|mascoro_)(\d+\.\d+\.\d+)[-_]")]
+    private static partial Regex VersionedInstallerName();
+
+    [Fact]
     public void Full_text_for_language_models_is_up_to_date()
     {
         var full = File.ReadAllText(Path.Combine(Root, "llms-full.txt")).ReplaceLineEndings("\n");

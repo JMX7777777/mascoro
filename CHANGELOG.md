@@ -2,7 +2,16 @@
 
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
-## [1.0.0] – unreleased
+## [1.0.1] – 2026-12-12
+
+### Fixed
+- macOS: the menu bar shows “Mascoro” instead of “Avalonia Application”.
+- Release build: the macOS disk image is retried when macOS reports the device as busy.
+
+### Added
+- Release check that opens the published macOS installers on Apple-chip and Intel Macs and starts Mascoro.
+
+## [1.0.0] – 2026-12-12
 
 First public version.
 

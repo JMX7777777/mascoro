@@ -297,7 +297,9 @@ public sealed class TokenEngineTests
         {
         }
 
-        watch.Elapsed.Should().BeLessThan(TimeSpan.FromSeconds(5), name);
+        // Allein ≈ 1 s. 20 s statt 5 s: unter Last (alle Testprojekte parallel, WSL) wurden 5 s einmal überschritten (v1.0.1).
+        // Gefangen werden soll quadratischer Aufwand — der bräuchte bei 200.000 Platzhaltern Minuten.
+        watch.Elapsed.Should().BeLessThan(TimeSpan.FromSeconds(20), name);
     }
 
     // ── Fail-Closed beim Tokenisieren ────────────────────────────────────────
