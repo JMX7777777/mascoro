@@ -20,5 +20,17 @@ cp "$REPO/LICENSE" "$REPO/THIRD-PARTY-NOTICES.md" "$STAGE/"
 ln -s /Applications "$STAGE/Programme"
 
 mkdir -p "$OUTPUT"
-hdiutil create -volname "Mascoro $VERSION" -srcfolder "$STAGE" -ov -format UDZO "$OUTPUT/Mascoro-${VERSION}-macos-${ARCH}.dmg"
+# hdiutil meldet auf frischen Mac-Rechnern gelegentlich „Resource busy“ (Virenscanner/Spotlight) — dann kurz warten, neu versuchen.
+DMG="$OUTPUT/Mascoro-${VERSION}-macos-${ARCH}.dmg"
+for attempt in 1 2 3 4 5; do
+    if hdiutil create -volname "Mascoro $VERSION" -srcfolder "$STAGE" -ov -format UDZO "$DMG"; then
+        break
+    fi
+    if [[ $attempt -eq 5 ]]; then
+        echo "hdiutil ist fuenfmal gescheitert." >&2
+        exit 1
+    fi
+    echo "hdiutil-Versuch $attempt gescheitert, neuer Versuch in 10 s ..." >&2
+    sleep 10
+done
 echo "Fertig: $OUTPUT/Mascoro-${VERSION}-macos-${ARCH}.dmg"

@@ -175,6 +175,17 @@ public sealed class FuzzingTests(ITestOutputHelper output) : IDisposable
 
     public static TheoryData<string> Formats => new() { ".txt", ".csv", ".rtf", ".docx", ".xlsx", ".pdf", ".eml", ".msg" };
 
+    /// <summary>Mit MASCORO_FUZZ_TRACE=<Ordner> liegt vor jedem Versuch eine Kopie der Datei dort („current.<Endung>“). Stürzt der
+    /// Testprozess ab (nicht abfangbar, z. B. Stapelüberlauf in einem Leser), ist die schuldige Datei damit greifbar — CI lädt sie hoch.</summary>
+    private static void Trace(string path)
+    {
+        var folder = Environment.GetEnvironmentVariable("MASCORO_FUZZ_TRACE");
+        if (string.IsNullOrEmpty(folder))
+            return;
+        Directory.CreateDirectory(folder);
+        File.Copy(path, Path.Combine(folder, "current" + Path.GetExtension(path)), overwrite: true);
+    }
+
     private async Task<List<string>> Fuzz(string extension, Func<string, Task> act, int seedOffset)
     {
         var seed = Seed(extension);
@@ -189,6 +200,7 @@ public sealed class FuzzingTests(ITestOutputHelper output) : IDisposable
             var path = _dir.Write($"fuzz-{n}{extension}", Mutate(extension, seed, random));
             try
             {
+                Trace(path);
                 await act(path).WaitAsync(PerFile);
                 read++;
             }

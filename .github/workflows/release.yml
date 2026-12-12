@@ -46,13 +46,18 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then pwsh -File scripts/download-models.ps1; else bash scripts/download-models.sh; fi
       - name: Tests (ohne Rauchtest — braucht einen Bildschirm)
         # --blame-crash: stürzt ein Testprozess ab, steht in Sequence_*.xml, welcher Test zuletzt lief.
+        # MASCORO_FUZZ_TRACE: der Fuzzing-Test legt die gerade geprüfte Datei ab — nach einem Absturz ist sie die Spur.
         run: dotnet test Mascoro.sln -c Release --filter "Category!=Smoke" --blame-crash --results-directory TestResults
+        env:
+          MASCORO_FUZZ_TRACE: ${{ github.workspace }}/TestResults/fuzz
       - name: Absturz-Protokoll sichern
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: blame-${{ matrix.os }}
-          path: TestResults/**/Sequence_*.xml
+          path: |
+            TestResults/**/Sequence_*.xml
+            TestResults/fuzz/*
           if-no-files-found: ignore
 
   windows:

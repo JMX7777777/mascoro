@@ -126,4 +126,16 @@ public sealed class PackagingTests
                  })
             notices.Should().MatchRegex($"{Regex.Escape(component)}[^\\n]*{Regex.Escape(license)}", $"{component} wird mitgeliefert");
     }
+
+    [Fact]
+    public void Mac_disk_image_is_retried_when_macOS_reports_the_device_busy()
+    {
+        // GitHubs Mac-Rechner melden bei hdiutil gelegentlich „Resource busy“ (Virenscanner/Spotlight) — ein Fehlversuch darf den Release nicht stoppen.
+        var script = Read("installer", "macos", "build-dmg.sh");
+
+        script.Should().MatchRegex("for attempt in [^;]*; do", "mehrere Versuche");
+        script.Should().Contain("hdiutil create");
+        script.Should().MatchRegex("sleep [0-9]+", "zwischen den Versuchen kurz warten");
+        script.Should().Contain("exit 1", "nach dem letzten Fehlversuch klar scheitern");
+    }
 }
