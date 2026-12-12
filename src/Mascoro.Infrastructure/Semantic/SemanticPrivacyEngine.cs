@@ -21,6 +21,7 @@ public sealed class SemanticPrivacyEngine : ISemanticPrivacyEngine, IDisposable
     private OnnxTokenClassifier? _classifier;
     private NerTagger? _tagger;
     private bool _disposed;
+    private int _active;   // laufende Rechnungen — die native Sitzung wird erst nach der letzten freigegeben
 
     public SemanticPrivacyEngine(SemanticOptions? options = null)
     {
@@ -38,10 +39,17 @@ public sealed class SemanticPrivacyEngine : ISemanticPrivacyEngine, IDisposable
     {
         ArgumentNullException.ThrowIfNull(document);
         cancellationToken.ThrowIfCancellationRequested();
-        return Task.Run(() =>
+        return Task.Run(async () =>
         {
-            var recognizer = new NerRecognizer(Load(), _options);
-            return DetectionPipeline.RunAsync(document, [recognizer], cancellationToken);
+            var tagger = Acquire();
+            try
+            {
+                return await DetectionPipeline.RunAsync(document, [new NerRecognizer(tagger, _options)], cancellationToken).ConfigureAwait(false);
+            }
+            finally
+            {
+                Release();
+            }
         }, cancellationToken);
     }
 
@@ -53,7 +61,15 @@ public sealed class SemanticPrivacyEngine : ISemanticPrivacyEngine, IDisposable
         {
             try
             {
-                return SemanticRiskAnalyzer.Analyze(document, Load(), cancellationToken);
+                var tagger = Acquire();
+                try
+                {
+                    return SemanticRiskAnalyzer.Analyze(document, tagger, cancellationToken);
+                }
+                finally
+                {
+                    Release();
+                }
             }
             catch (OnnxRuntimeException)
             {
@@ -62,37 +78,61 @@ public sealed class SemanticPrivacyEngine : ISemanticPrivacyEngine, IDisposable
         }, cancellationToken);
     }
 
-    private NerTagger Load()
+    /// <summary>Lädt das Modell bei Bedarf und meldet eine laufende Rechnung an — zu jedem Aufruf gehört genau ein <see cref="Release"/>.</summary>
+    private NerTagger Acquire()
     {
         lock (_gate)
         {
             ObjectDisposedException.ThrowIf(_disposed, this);
-            if (_tagger is not null)
-                return _tagger;
-
-            NerModelFiles.Verify(_directory, NerModelFiles.Manifest);
-            try
-            {
-                var tokenizer = WordPieceTokenizer.Load(Path.Combine(_directory, NerModelFiles.VocabularyFile));
-                _classifier = new OnnxTokenClassifier(Path.Combine(_directory, NerModelFiles.ModelFile));
-                return _tagger = new NerTagger(tokenizer, _classifier);
-            }
-            catch (Exception e) when (e is OnnxRuntimeException or InvalidDataException or IOException)
-            {
-                throw new AnonymizationPipelineException("Das KI-Erkennungsmodell konnte nicht geladen werden.");
-            }
+            var tagger = _tagger ?? Load();
+            _active++;
+            return tagger;
         }
     }
 
+    private void Release()
+    {
+        lock (_gate)
+        {
+            _active--;
+            if (_disposed && _active == 0)
+                FreeModel();
+        }
+    }
+
+    /// <summary>Nur unter _gate aufrufen (aus <see cref="Acquire"/>).</summary>
+    private NerTagger Load()
+    {
+        NerModelFiles.Verify(_directory, NerModelFiles.Manifest);
+        try
+        {
+            var tokenizer = WordPieceTokenizer.Load(Path.Combine(_directory, NerModelFiles.VocabularyFile));
+            _classifier = new OnnxTokenClassifier(Path.Combine(_directory, NerModelFiles.ModelFile));
+            return _tagger = new NerTagger(tokenizer, _classifier);
+        }
+        catch (Exception e) when (e is OnnxRuntimeException or InvalidDataException or IOException)
+        {
+            throw new AnonymizationPipelineException("Das KI-Erkennungsmodell konnte nicht geladen werden.");
+        }
+    }
+
+    /// <summary>Neue Rechnungen werden sofort abgelehnt; die native Sitzung wird freigegeben, sobald keine mehr läuft
+    /// (sonst gibt sie Speicher frei, den eine laufende Rechnung noch benutzt → Absturz des ganzen Prozesses).</summary>
     public void Dispose()
     {
         lock (_gate)
         {
             _disposed = true;
-            _classifier?.Dispose();
-            _classifier = null;
-            _tagger = null;
+            if (_active == 0)
+                FreeModel();
         }
+    }
+
+    private void FreeModel()
+    {
+        _classifier?.Dispose();
+        _classifier = null;
+        _tagger = null;
     }
 
     /// <summary>Übersetzt Modell-Fundstellen in Kandidaten der gemeinsamen Erkennungs-Pipeline.</summary>

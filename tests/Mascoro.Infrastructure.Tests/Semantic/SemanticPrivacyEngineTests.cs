@@ -17,6 +17,25 @@ public sealed class SemanticPrivacyEngineTests
     private static async Task<List<(EntityType Type, string Value)>> Analyze(string text, params Entity[] entities) =>
         (await Engine.AnalyzeContextAsync(Doc(text, entities))).Entities.Select(e => (e.Type, e.OriginalValue)).ToList();
 
+    [Fact]
+    public async Task Disposing_during_an_analysis_lets_it_finish_instead_of_freeing_the_model_under_it()
+    {
+        // Beim Beenden des Programms gibt der Container die KI frei — womöglich, während eine Analyse noch rechnet.
+        // Die native Sitzung darf dann erst nach der letzten Rechnung freigegeben werden, sonst stürzt der Prozess ab.
+        var engine = new SemanticPrivacyEngine();
+        await engine.AnalyzeContextAsync(Doc("Kazimierz Wróblewski"));   // Modell laden
+        var text = string.Join(" ", Enumerable.Repeat("Gestern hat Kazimierz Wróblewski die Anlage abgenommen.", 600));
+
+        var running = engine.AnalyzeContextAsync(Doc(text));
+        await Task.Delay(200);
+        engine.Dispose();
+        var result = await running;
+
+        result.Entities.Should().Contain(e => e.OriginalValue == "Kazimierz Wróblewski");
+        var later = () => engine.AnalyzeContextAsync(Doc("Kazimierz Wróblewski"));
+        await later.Should().ThrowAsync<ObjectDisposedException>("nach dem Freigeben beginnt keine neue Analyse");
+    }
+
     [Theory]
     [InlineData("Gestern hat Kazimierz Wróblewski die Anlage abgenommen.", "Kazimierz Wróblewski")]
     [InlineData("Das Protokoll wurde von Annegret Schulze-Bremer gegengezeichnet.", "Annegret Schulze-Bremer")]
