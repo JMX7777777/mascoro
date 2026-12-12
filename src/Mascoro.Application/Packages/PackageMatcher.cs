@@ -19,11 +19,14 @@ namespace Mascoro.Application.Packages;
 /// </summary>
 public static class PackageMatcher
 {
+    private static string LabelOf(PackageEntry entry, bool english) => english ? entry.EnglishLabel ?? entry.Label : entry.Label;
+
     /// <summary>Zweite Sicherung neben NonBacktracking (linear). Großzügig: der erste Lauf baut den Automaten auf (Phase 15f, unter Linux gefunden).</summary>
     public static readonly TimeSpan DefaultPatternTimeout = TimeSpan.FromSeconds(2);
     public const int HintWindow = 40;
 
-    public static Document Apply(Document document, IReadOnlyList<DetectionPackage> packages, TimeSpan? patternTimeout = null)
+    /// <param name="english">Phase 16: englische Bezeichnung nehmen, wo das Paket eine mitbringt (mitgelieferte Pakete).</param>
+    public static Document Apply(Document document, IReadOnlyList<DetectionPackage> packages, TimeSpan? patternTimeout = null, bool english = false)
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(packages);
@@ -42,7 +45,7 @@ public static class PackageMatcher
             {
                 var id = Guid.NewGuid();
                 words.Add(new LearnedTerm(id, value, EntityType.Unknown, DateTimeOffset.UnixEpoch, DateTimeOffset.UnixEpoch));
-                labels[id] = entry.Label;
+                labels[id] = LabelOf(entry, english);
             }
         }
         var original = document.Entities.ToHashSet(ReferenceEqualityComparer.Instance);
@@ -68,7 +71,7 @@ public static class PackageMatcher
                         previousEnd = end;
                         if (!hinted || covered.AsSpan(start, end - start).Contains(true) || Overlaps(spared, start, end))
                             continue;
-                        entities.Add(new Entity(EntityType.Unknown, start, end, text[start..end]) { Label = entry.Label });
+                        entities.Add(new Entity(EntityType.Unknown, start, end, text[start..end]) { Label = LabelOf(entry, english) });
                         covered.AsSpan(start, end - start).Fill(true);
                     }
                 }

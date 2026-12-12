@@ -64,7 +64,7 @@ public sealed class AnonymizeDocumentUseCase(
             var branch = settings.IsEnabled(BuiltInPackages.GasWaterRecognizers)
                 ? await dvgw.DetectDvgwEntitiesAsync(basic, cancellationToken)
                 : basic;
-            var detected = await semantic.AnalyzeContextAsync(PackageMatcher.Apply(branch, settings.ActivePackages), cancellationToken);
+            var detected = await semantic.AnalyzeContextAsync(PackageMatcher.Apply(branch, settings.ActivePackages, english: request.EnglishMarkers), cancellationToken);
             var learned = LearnedTermMatcher.Apply(detected, await session.LearnedTerms.ListAsync(cancellationToken));
             var (withRedactions, redacted) = Redact(learned.Document, request.AdditionalRedactions);
 

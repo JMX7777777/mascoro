@@ -49,6 +49,17 @@ public sealed class PackagePipelineTests
     }
 
     [Fact]
+    public async Task English_screen_uses_the_english_package_label()
+    {
+        _f.Detection.Current = new DetectionSettings(["kanzlei"], [], [PackageEntry.Words("Projekt", "Sonnenhof")]);
+
+        var released = (AnonymizationReleased)await new AnonymizeDocumentUseCase(_f, _f, _f, _f, _f, _f)
+            .ExecuteAsync(new AnonymizationRequest(Report, ProcessingMode.Standard) { EnglishMarkers = true }, _f);
+
+        released.AnonymizedText.Should().Contain("Akte [Case number 1 · ").And.Contain("Projekt [Projekt 1 · ", "eigene Begriffe heißen, wie man sie genannt hat");
+    }
+
+    [Fact]
     public async Task Changed_settings_abort_without_text()
     {
         _f.Detection.Allowed = false;   // steht für jeden Fehler beim Laden (z. B. falsche Signatur)

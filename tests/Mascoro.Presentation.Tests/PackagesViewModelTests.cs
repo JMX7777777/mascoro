@@ -6,6 +6,7 @@ using Mascoro.Core.Domain;
 namespace Mascoro.Presentation.Tests;
 
 /// <summary>Phase 15e — Branche in der Einführung, Einstellungen „Branchenpakete“ und „Eigene Begriffe“.</summary>
+[Collection(nameof(Mascoro.Presentation.Tests.Texts.LanguageCollection))]
 public sealed class PackagesViewModelTests
 {
     private const string Imported = """
@@ -184,5 +185,20 @@ public sealed class PackagesViewModelTests
         await page.LoadCommand.ExecuteAsync(null);
 
         page.Terms.Select(t => t.Description).Should().Equal("Wörter: Sonnenhof, Linde", @"Muster: AU-\d{5}");
+    }
+
+    [Fact]
+    public void Built_in_packages_are_named_in_the_language_of_the_screen()
+    {
+        try
+        {
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.English);
+            new IndustryViewModel().Choices.Select(c => c.Name).Should().Equal("Gas & water", "Law firm", "Medical practice");
+        }
+        finally
+        {
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.German);
+        }
+        new IndustryViewModel().Choices.Select(c => c.Name).Should().Equal("Gas & Wasser", "Kanzlei", "Praxis");
     }
 }

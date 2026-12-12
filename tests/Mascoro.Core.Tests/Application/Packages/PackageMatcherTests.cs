@@ -43,6 +43,18 @@ public sealed class PackageMatcherTests
     }
 
     [Fact]
+    public void Built_in_labels_are_english_when_asked()
+    {
+        // Phase 16: mitgelieferte Pakete bringen eine englische Bezeichnung mit; eingespielte Pakete heißen, wie sie heißen.
+        var result = PackageMatcher.Apply(Doc("Akte 2 O 123/24, Nr. A123456789, Mandant M-123456."),
+            [BuiltInPackages.LawFirm, BuiltInPackages.Practice, Package(PackageEntry.ForPattern("Mandant", @"M-\d{6}"))], english: true);
+
+        Found(result).Should().Contain(("2 O 123/24", "Case number")).And.Contain(("A123456789", "Health-insurance number"))
+            .And.Contain(("M-123456", "Mandant"));
+        BuiltInPackages.All.SelectMany(p => p.Entries).Should().OnlyContain(e => e.EnglishLabel != null);
+    }
+
+    [Fact]
     public void Hints_are_required_when_given()
     {
         var package = Package(PackageEntry.ForPattern("Mandant", @"M-\d{6}", "Mandant"));

@@ -19,12 +19,12 @@ public static class BuiltInPackages
     // Gerichtliche Aktenzeichen: „2 O 123/24“, „12 Js 4567/23“, „5 C 88/25“.
     public static DetectionPackage LawFirm { get; } = new("kanzlei", "Kanzlei", "1.0",
         "Vorlage: gerichtliche Aktenzeichen wie „2 O 123/24“.",
-        [PackageEntry.ForPattern("Aktenzeichen", @"\b\d{1,3} ?[A-Z][A-Za-z]{0,3} ?\d{1,6}/\d{2}\b")], []);
+        [PackageEntry.ForPattern("Aktenzeichen", @"\b\d{1,3} ?[A-Z][A-Za-z]{0,3} ?\d{1,6}/\d{2}\b") with { EnglishLabel = "Case number" }], []);
 
     // Krankenversichertennummer: ein Großbuchstabe + 9 Ziffern („A123456789“).
     public static DetectionPackage Practice { get; } = new("praxis", "Praxis", "1.0",
         "Vorlage: Krankenversichertennummern wie „A123456789“.",
-        [PackageEntry.ForPattern("Versichertennummer", @"\b[A-Z]\d{9}\b")], []);
+        [PackageEntry.ForPattern("Versichertennummer", @"\b[A-Z]\d{9}\b") with { EnglishLabel = "Health-insurance number" }], []);
 
     public static IReadOnlyList<DetectionPackage> All { get; } = [GasWater, LawFirm, Practice];
 

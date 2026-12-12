@@ -16,6 +16,9 @@ public enum PackageEntryKind
 /// <param name="Hints">Optional: Ein Muster-Treffer zählt nur, wenn kurz davor eines dieser Wörter steht.</param>
 public sealed record PackageEntry(string Label, PackageEntryKind Kind, IReadOnlyList<string> Values, string? Pattern, IReadOnlyList<string> Hints)
 {
+    /// <summary>Phase 16: Bezeichnung für die englische Oberfläche (nur mitgelieferte Pakete; sonst gilt <see cref="Label"/>).</summary>
+    public string? EnglishLabel { get; init; }
+
     public static PackageEntry Words(string label, params string[] values) => new(label, PackageEntryKind.Words, values, null, []);
 
     public static PackageEntry ForPattern(string label, string pattern, params string[] hints) => new(label, PackageEntryKind.Pattern, [], pattern, hints);

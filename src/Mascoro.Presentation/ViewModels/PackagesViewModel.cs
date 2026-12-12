@@ -23,7 +23,7 @@ public sealed partial class IndustryChoice(string id, string name, string descri
 public sealed class IndustryViewModel
 {
     public IReadOnlyList<IndustryChoice> Choices { get; } =
-        BuiltInPackages.All.Select(p => new IndustryChoice(p.Id, p.Name, PackageTexts.Description(p))).ToList();
+        BuiltInPackages.All.Select(p => new IndustryChoice(p.Id, PackageTexts.Name(p), PackageTexts.Description(p))).ToList();
 
     public IReadOnlyCollection<string> SelectedIds => Choices.Where(c => c.IsSelected).Select(c => c.Id).ToList();
 }
@@ -31,6 +31,15 @@ public sealed class IndustryViewModel
 /// <summary>Beschreibungen der mitgelieferten Pakete in Alltagssprache (eingespielte Pakete bringen ihre eigene mit).</summary>
 internal static class PackageTexts
 {
+    /// <summary>Phase 16: Namen der mitgelieferten Pakete in der Sprache der Oberfläche (eingespielte Pakete heißen, wie sie heißen).</summary>
+    public static string Name(DetectionPackage package) => package.Id switch
+    {
+        BuiltInPackages.GasWaterId => UiText.Package_GasWater_Name,
+        "kanzlei" => UiText.Package_LawFirm_Name,
+        "praxis" => UiText.Package_Practice_Name,
+        _ => package.Name,
+    };
+
     public static string Description(DetectionPackage package) => package.Id switch
     {
         BuiltInPackages.GasWaterId => UiText.Package_GasWater_Description,
@@ -105,7 +114,7 @@ public sealed partial class PackagesViewModel(IUserSession session, IDetectionSe
         var settings = await useCase.GetAsync(session);
         Packages.Clear();
         foreach (var package in settings.AllPackages)
-            Packages.Add(new PackageRow(package.Id, package.Name, PackageTexts.Description(package), package.Version) { IsEnabled = settings.EnabledPackages.Contains(package.Id) });
+            Packages.Add(new PackageRow(package.Id, PackageTexts.Name(package), PackageTexts.Description(package), package.Version) { IsEnabled = settings.EnabledPackages.Contains(package.Id) });
     }
 
     private async Task RunAsync(Func<Task> action)

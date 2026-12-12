@@ -357,4 +357,13 @@
   <data name="Protect_PastedName" xml:space="preserve">
     <value>Eingefügter Text</value>
   </data>
+  <data name="Package_GasWater_Name" xml:space="preserve">
+    <value>Gas &amp; Wasser</value>
+  </data>
+  <data name="Package_LawFirm_Name" xml:space="preserve">
+    <value>Kanzlei</value>
+  </data>
+  <data name="Package_Practice_Name" xml:space="preserve">
+    <value>Praxis</value>
+  </data>
 </root>
