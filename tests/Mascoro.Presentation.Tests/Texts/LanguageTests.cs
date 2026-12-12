@@ -50,4 +50,18 @@ public sealed class LanguageTests : IDisposable
         Localization.Apply(AppLanguages.German);
         Localization.Current.Should().Be(AppLanguages.German);
     }
+
+    [Fact]
+    public void Numbers_and_dates_follow_the_language()
+    {
+        var moment = new DateTimeOffset(2026, 12, 12, 14, 30, 0, TimeZoneInfo.Local.GetUtcOffset(new DateTime(2026, 12, 12, 14, 30, 0)));
+
+        Localization.Apply(AppLanguages.German);
+        UserMessages.Percent(0.125).Should().Be("12,5 %");
+        UserMessages.Date(moment).Should().Be("12.12.2026 14:30");
+
+        Localization.Apply(AppLanguages.English);
+        UserMessages.Percent(0.125).Should().Be("12.5 %");
+        UserMessages.Date(moment).Should().Be("12 Dec 2026 14:30");
+    }
 }

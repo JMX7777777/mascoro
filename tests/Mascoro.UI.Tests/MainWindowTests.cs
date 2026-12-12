@@ -684,4 +684,75 @@ public sealed class MainWindowTests : IDisposable
             Localization.Apply(Mascoro.Application.Settings.AppLanguages.German);
         }
     }
+
+    private static readonly System.Text.RegularExpressions.Regex GermanMarks = new(
+        @"[äöüÄÖÜß]|(der|die|das|und|nicht|bitte|oder|mit|für|ist|eine?|dein|deine|Datei|Konto|Passwort|Sicherung|Verlauf|Schützen)",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    private static readonly string[] ForbiddenEnglish = ["residual risk", "§", "BSIG", "redact", "token", "vault", "placeholder", "anonymi", "operator"];
+
+    private static List<string> GermanLeftovers(Window window, string page) =>
+        VisibleTexts(window).Where(t => GermanMarks.IsMatch(t) || ForbiddenEnglish.Any(w => t.Contains(w, StringComparison.OrdinalIgnoreCase)))
+            .Select(t => $"{page}: „{t}“").ToList();
+
+    [AvaloniaTheory]
+    [InlineData("admin.krause", "Admin#Passwort26")]
+    [InlineData("op.yilmaz", "Operator#Passwort26")]
+    public async Task In_english_every_page_is_english(string user, string password)
+    {
+        try
+        {
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.English);
+            var window = await SignedIn(user, password);
+            var navigation = Find<ListBox>(window, "Navigation");
+            var problems = new List<string>();
+            for (var page = 0; page < navigation.ItemCount; page++)
+            {
+                navigation.SelectedIndex = page;
+                Settle(window);
+                var name = Texts(navigation).ElementAt(page);
+                problems.AddRange(GermanLeftovers(window, name));
+                if (Has(window, "SettingsTabs"))
+                {
+                    var tabs = Find<ListBox>(window, "SettingsTabs");
+                    for (var tab = 0; tab < tabs.ItemCount; tab++)
+                    {
+                        tabs.SelectedIndex = tab;
+                        Settle(window);
+                        problems.AddRange(GermanLeftovers(window, $"{name}/{tab}"));
+                    }
+                }
+            }
+
+            problems.Should().BeEmpty();
+        }
+        finally
+        {
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.German);
+        }
+    }
+
+    [AvaloniaFact]
+    public void In_english_the_first_start_is_english()
+    {
+        try
+        {
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.English);
+            var (window, app) = Show();
+            var onboarding = (OnboardingViewModel)app.Current;
+            var problems = new List<string>();
+            for (var step = 0; step < onboarding.Steps.Count; step++)
+            {
+                onboarding.CurrentIndex = step;
+                Settle(window);
+                problems.AddRange(GermanLeftovers(window, onboarding.Steps[step].ToString()));
+            }
+
+            problems.Should().BeEmpty();
+        }
+        finally
+        {
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.German);
+        }
+    }
 }

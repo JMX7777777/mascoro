@@ -291,4 +291,67 @@
   <data name="Language_Automatic" xml:space="preserve">
     <value>Automatisch (wie dein System)</value>
   </data>
+  <data name="Account_PasswordChanged" xml:space="preserve">
+    <value>Passwort geändert.</value>
+  </data>
+  <data name="Field_PasswordsDiffer" xml:space="preserve">
+    <value>Die Passwörter stimmen nicht überein.</value>
+  </data>
+  <data name="Field_PasswordTooShort" xml:space="preserve">
+    <value>Das Passwort braucht mindestens {0} Zeichen.</value>
+  </data>
+  <data name="SetUp_PasswordsTooShort" xml:space="preserve">
+    <value>Passwörter brauchen mindestens {0} Zeichen.</value>
+  </data>
+  <data name="SetUp_NamesMissing" xml:space="preserve">
+    <value>Bitte beide Benutzernamen eingeben.</value>
+  </data>
+  <data name="SetUp_NamesSame" xml:space="preserve">
+    <value>Admin und Bearbeiter brauchen verschiedene Namen.</value>
+  </data>
+  <data name="SignIn_Missing" xml:space="preserve">
+    <value>Bitte Benutzername und Passwort eingeben.</value>
+  </data>
+  <data name="App_LockedIdle" xml:space="preserve">
+    <value>Nach 15 Minuten ohne Eingabe gesperrt — bitte neu anmelden.</value>
+  </data>
+  <data name="Audit_ChainIntact" xml:space="preserve">
+    <value>Audit-Kette intakt – kein Eintrag verändert, entfernt oder eingefügt.</value>
+  </data>
+  <data name="Audit_ChainDamaged" xml:space="preserve">
+    <value>Achtung: Audit-Kette beschädigt! Einträge wurden verändert, entfernt oder eingefügt.</value>
+  </data>
+  <data name="Audit_AnchorUnreadable" xml:space="preserve">
+    <value>Der Prüfanker ist nicht lesbar. Bitte genau so einfügen, wie er im letzten Bericht steht.</value>
+  </data>
+  <data name="Audit_AnchorConfirmed" xml:space="preserve">
+    <value>Prüfanker des letzten Berichts bestätigt – seitdem wurde nichts abgeschnitten.</value>
+  </data>
+  <data name="Audit_AnchorMismatch" xml:space="preserve">
+    <value>Achtung: Der Prüfanker des letzten Berichts passt nicht! Einträge wurden abgeschnitten, umgeschrieben oder eine alte Sicherung eingespielt.</value>
+  </data>
+  <data name="Audit_PeriodReversed" xml:space="preserve">
+    <value>Der Zeitraum beginnt nach seinem Ende.</value>
+  </data>
+  <data name="Admin_BackupVerified" xml:space="preserve">
+    <value>Die Sicherung ist in Ordnung. {0}</value>
+  </data>
+  <data name="Admin_KeyExists" xml:space="preserve">
+    <value>Notfallschlüssel vom {0} — beide Teile liegen hoffentlich getrennt an sicheren Orten.</value>
+  </data>
+  <data name="Admin_NoKey" xml:space="preserve">
+    <value>Es gibt noch keinen Notfallschlüssel.</value>
+  </data>
+  <data name="Admin_ConfirmPassword" xml:space="preserve">
+    <value>Bitte zur Bestätigung das eigene Passwort eingeben.</value>
+  </data>
+  <data name="Admin_BackupCreated" xml:space="preserve">
+    <value>Sicherung erstellt. {0}. Bitte die Datei offline verwahren (USB-Stick im Tresor, nicht im Netz) und die Prüfsumme notieren.</value>
+  </data>
+  <data name="Admin_RetentionRange" xml:space="preserve">
+    <value>Bitte zwischen {0} und {1} Tagen wählen.</value>
+  </data>
+  <data name="Admin_RetentionSaved" xml:space="preserve">
+    <value>Der Verlauf wird jetzt {0} Tage aufbewahrt. Ältere Einträge werden bei jeder Anmeldung gelöscht.</value>
+  </data>
 </root>

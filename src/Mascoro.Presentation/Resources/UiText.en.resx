@@ -853,4 +853,67 @@
   <data name="Language_Automatic" xml:space="preserve">
     <value>Automatic (like your system)</value>
   </data>
+  <data name="Account_PasswordChanged" xml:space="preserve">
+    <value>Password changed.</value>
+  </data>
+  <data name="Field_PasswordsDiffer" xml:space="preserve">
+    <value>The passwords do not match.</value>
+  </data>
+  <data name="Field_PasswordTooShort" xml:space="preserve">
+    <value>The password needs at least {0} characters.</value>
+  </data>
+  <data name="SetUp_PasswordsTooShort" xml:space="preserve">
+    <value>Passwords need at least {0} characters.</value>
+  </data>
+  <data name="SetUp_NamesMissing" xml:space="preserve">
+    <value>Please enter both user names.</value>
+  </data>
+  <data name="SetUp_NamesSame" xml:space="preserve">
+    <value>Admin and editor need different names.</value>
+  </data>
+  <data name="SignIn_Missing" xml:space="preserve">
+    <value>Please enter user name and password.</value>
+  </data>
+  <data name="App_LockedIdle" xml:space="preserve">
+    <value>Locked after 15 minutes without input – please sign in again.</value>
+  </data>
+  <data name="Audit_ChainIntact" xml:space="preserve">
+    <value>Activity log intact – no entry changed, removed or inserted.</value>
+  </data>
+  <data name="Audit_ChainDamaged" xml:space="preserve">
+    <value>Warning: activity log damaged! Entries were changed, removed or inserted.</value>
+  </data>
+  <data name="Audit_AnchorUnreadable" xml:space="preserve">
+    <value>The check anchor cannot be read. Please paste it exactly as it appears in the last report.</value>
+  </data>
+  <data name="Audit_AnchorConfirmed" xml:space="preserve">
+    <value>Check anchor of the last report confirmed – nothing has been cut off since.</value>
+  </data>
+  <data name="Audit_AnchorMismatch" xml:space="preserve">
+    <value>Warning: the check anchor of the last report does not match! Entries were cut off or rewritten, or an old backup was restored.</value>
+  </data>
+  <data name="Audit_PeriodReversed" xml:space="preserve">
+    <value>The period starts after its end.</value>
+  </data>
+  <data name="Admin_BackupVerified" xml:space="preserve">
+    <value>The backup is fine. {0}</value>
+  </data>
+  <data name="Admin_KeyExists" xml:space="preserve">
+    <value>Emergency key from {0} – hopefully both parts are kept apart in safe places.</value>
+  </data>
+  <data name="Admin_NoKey" xml:space="preserve">
+    <value>There is no emergency key yet.</value>
+  </data>
+  <data name="Admin_ConfirmPassword" xml:space="preserve">
+    <value>Please enter your own password to confirm.</value>
+  </data>
+  <data name="Admin_BackupCreated" xml:space="preserve">
+    <value>Backup created. {0}. Please keep the file offline (USB stick in a safe, not on the network) and write down the checksum.</value>
+  </data>
+  <data name="Admin_RetentionRange" xml:space="preserve">
+    <value>Please choose between {0} and {1} days.</value>
+  </data>
+  <data name="Admin_RetentionSaved" xml:space="preserve">
+    <value>The history is now kept for {0} days. Older entries are deleted at every sign-in.</value>
+  </data>
 </root>

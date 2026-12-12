@@ -118,7 +118,7 @@ public sealed partial class AccountViewModel(IUserSession session, IAuthenticati
         }
         try
         {
-            await RunAsync(() => session.Accounts.ChangeOwnPasswordAsync(CurrentPassword, ChangedPassword), "Passwort geändert.");
+            await RunAsync(() => session.Accounts.ChangeOwnPasswordAsync(CurrentPassword, ChangedPassword), UiText.Account_PasswordChanged);
         }
         finally
         {
@@ -127,8 +127,8 @@ public sealed partial class AccountViewModel(IUserSession session, IAuthenticati
     }
 
     private static string? Check(string password, string repeat) =>
-        password != repeat ? "Die Passwörter stimmen nicht überein."
-        : password.Length < NewAccount.MinimumPasswordLength ? $"Das Passwort braucht mindestens {NewAccount.MinimumPasswordLength} Zeichen."
+        password != repeat ? UiText.Field_PasswordsDiffer
+        : password.Length < NewAccount.MinimumPasswordLength ? string.Format(Localization.Current, UiText.Field_PasswordTooShort, NewAccount.MinimumPasswordLength)
         : null;
 
     private async Task<bool> RunAsync(Func<Task> action, string? success)

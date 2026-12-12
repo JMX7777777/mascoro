@@ -60,8 +60,8 @@ public sealed partial class AuditViewModel : ObservableObject, ILoadablePage
         IsEmpty = Entries.Count == 0;
         ChainIntact = page.ChainIntact;
         ChainStatus = page.ChainIntact
-            ? "Audit-Kette intakt – kein Eintrag verändert, entfernt oder eingefügt."
-            : "Achtung: Audit-Kette beschädigt! Einträge wurden verändert, entfernt oder eingefügt.";
+            ? UiText.Audit_ChainIntact
+            : UiText.Audit_ChainDamaged;
     });
 
     [RelayCommand]
@@ -79,7 +79,7 @@ public sealed partial class AuditViewModel : ObservableObject, ILoadablePage
         AuditAnchor? earlier = null;
         if (!string.IsNullOrWhiteSpace(EarlierAnchor) && !AuditAnchor.TryParse(EarlierAnchor, out earlier))
         {
-            Error = "Der Prüfanker ist nicht lesbar. Bitte genau so einfügen, wie er im letzten Bericht steht.";
+            Error = UiText.Audit_AnchorUnreadable;
             return;
         }
 
@@ -88,8 +88,8 @@ public sealed partial class AuditViewModel : ObservableObject, ILoadablePage
         AnchorMismatch = report.EarlierAnchor == AnchorCheck.Mismatch;
         AnchorStatus = report.EarlierAnchor switch
         {
-            AnchorCheck.Confirmed => "Prüfanker des letzten Berichts bestätigt – seitdem wurde nichts abgeschnitten.",
-            AnchorCheck.Mismatch => "Achtung: Der Prüfanker des letzten Berichts passt nicht! Einträge wurden abgeschnitten, umgeschrieben oder eine alte Sicherung eingespielt.",
+            AnchorCheck.Confirmed => UiText.Audit_AnchorConfirmed,
+            AnchorCheck.Mismatch => UiText.Audit_AnchorMismatch,
             _ => null,
         };
         if (await _files.SaveTextAsync($"mascoro-kritis-bericht-{Name(from, to)}.html", KritisReportHtml.Render(report)))
@@ -105,7 +105,7 @@ public sealed partial class AuditViewModel : ObservableObject, ILoadablePage
         var toDay = (ToDate ?? DateTime.Today).Date;
         if (fromDay > toDay)
         {
-            Error = "Der Zeitraum beginnt nach seinem Ende.";
+            Error = UiText.Audit_PeriodReversed;
             return;
         }
         try

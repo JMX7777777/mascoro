@@ -22,14 +22,23 @@ public sealed class AboutViewModel
 
     public string Notices { get; } = Read("Mascoro.Presentation.THIRD-PARTY-NOTICES.md");
 
-    /// <summary>Tabellenzeilen „| Name | Lizenz | Wofür |“ ohne Kopf und Trennlinie.</summary>
-    public IReadOnlyList<AboutComponent> Components => Notices.Split('\n')
-        .Select(line => line.Trim())
-        .Where(line => line.StartsWith('|') && !line.StartsWith("|---", StringComparison.Ordinal))
-        .Select(line => line.Trim('|').Split('|').Select(cell => cell.Trim().Replace("`", "", StringComparison.Ordinal)).ToArray())
-        .Where(cells => cells.Length == 3 && cells[0] != "Komponente")
-        .Select(cells => new AboutComponent(cells[0], cells[1], cells[2]))
-        .ToList();
+    /// <summary>
+    /// Tabellenzeilen „| Name | Lizenz | Wofür | Purpose |“ ohne Kopf und Trennlinie; „Wofür“ auf Deutsch, „Purpose“ auf Englisch (Phase 16).
+    /// </summary>
+    public IReadOnlyList<AboutComponent> Components
+    {
+        get
+        {
+            var purpose = Localization.Current.TwoLetterISOLanguageName == "de" ? 2 : 3;
+            return Notices.Split('\n')
+                .Select(line => line.Trim())
+                .Where(line => line.StartsWith('|') && !line.StartsWith("|---", StringComparison.Ordinal))
+                .Select(line => line.Trim('|').Split('|').Select(cell => cell.Trim().Replace("`", "", StringComparison.Ordinal)).ToArray())
+                .Where(cells => cells.Length == 4 && !cells[0].StartsWith("Komponente", StringComparison.Ordinal))
+                .Select(cells => new AboutComponent(cells[0], cells[1], cells[purpose]))
+                .ToList();
+        }
+    }
 
     private static string Read(string name)
     {

@@ -122,4 +122,35 @@ public sealed class UiTextTests
         }
         throw new InvalidOperationException("Mascoro.sln nicht gefunden.");
     }
+
+    [Fact]
+    public void Screen_texts_are_not_written_into_the_code()
+    {
+        // Phase 16: Jeder Text, den man liest, kommt aus UiText — sonst bliebe er beim Sprachwechsel deutsch.
+        // Ausgenommen: Kern-Übersetzung (UserMessages/CoreMessages), Protokoll-Details („Grund=…“) und Programmierfehler.
+        var literal = new System.Text.RegularExpressions.Regex(@"\$?@?""(?:[^""\\\n]|\\.)*""");
+        var words = new System.Text.RegularExpressions.Regex(@"[A-Za-zÄÖÜäöüß]{2,}\s+[A-Za-zÄÖÜäöüß]{2,}");
+        var dir = Path.Combine(RepositoryRoot(), "src", "Mascoro.Presentation");
+        var found = new List<string>();
+        foreach (var file in Directory.EnumerateFiles(dir, "*.cs", SearchOption.AllDirectories))
+        {
+            var name = Path.GetFileName(file);
+            var path = file.Replace('\\', '/');
+            if (path.Contains("/obj/", StringComparison.Ordinal) || path.Contains("/bin/", StringComparison.Ordinal)
+                || name is "UserMessages.cs" or "CoreMessages.cs" or "CoreMessages.English.cs")
+                continue;
+            var lines = File.ReadAllLines(file);
+            for (var i = 0; i < lines.Length; i++)
+            {
+                var line = lines[i];
+                if (line.TrimStart().StartsWith("//", StringComparison.Ordinal) || line.Contains("throw new InvalidOperationException", StringComparison.Ordinal)
+                    || line.Contains("throw new FormatException", StringComparison.Ordinal))
+                    continue;
+                found.AddRange(literal.Matches(line).Select(m => m.Value).Where(v => words.IsMatch(v) && !v.Contains("Grund=", StringComparison.Ordinal))
+                    .Select(v => $"{name}:{i + 1}: {v}"));
+            }
+        }
+
+        found.Should().BeEmpty();
+    }
 }

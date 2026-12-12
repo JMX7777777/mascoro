@@ -46,13 +46,13 @@ public sealed partial class SetUpViewModel(IAuthenticationService auth, Action d
     private string? Validate()
     {
         if (string.IsNullOrWhiteSpace(AdminName) || string.IsNullOrWhiteSpace(OperatorName))
-            return "Bitte beide Benutzernamen eingeben.";
+            return UiText.SetUp_NamesMissing;
         if (string.Equals(AdminName.Trim(), OperatorName.Trim(), StringComparison.OrdinalIgnoreCase))
-            return "Admin und Operator brauchen verschiedene Namen.";
+            return UiText.SetUp_NamesSame;
         if (AdminPassword != AdminPasswordRepeat || OperatorPassword != OperatorPasswordRepeat)
-            return "Die Passwörter stimmen nicht überein.";
+            return UiText.Field_PasswordsDiffer;
         if (AdminPassword.Length < NewAccount.MinimumPasswordLength || OperatorPassword.Length < NewAccount.MinimumPasswordLength)
-            return $"Passwörter brauchen mindestens {NewAccount.MinimumPasswordLength} Zeichen.";
+            return string.Format(Localization.Current, UiText.SetUp_PasswordsTooShort, NewAccount.MinimumPasswordLength);
         return null;
     }
 }
@@ -75,7 +75,7 @@ public sealed partial class SignInViewModel(IAuthenticationService auth, Action<
         Error = null;
         if (string.IsNullOrWhiteSpace(UserName) || Password.Length == 0)
         {
-            Error = "Bitte Benutzername und Passwort eingeben.";
+            Error = UiText.SignIn_Missing;
             return;
         }
         IUserSession session;

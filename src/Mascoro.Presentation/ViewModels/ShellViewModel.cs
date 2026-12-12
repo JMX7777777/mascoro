@@ -73,7 +73,7 @@ public sealed partial class ShellViewModel : ObservableObject
     {
         0 => null,
         1 => UiText.Shell_FailedOne,
-        var n => string.Format(System.Globalization.CultureInfo.GetCultureInfo("de-DE"), UiText.Shell_FailedMany, n),
+        var n => string.Format(Localization.Current, UiText.Shell_FailedMany, n),
     };
 
     public IReadOnlyList<NavigationItem> NavigationItems { get; }

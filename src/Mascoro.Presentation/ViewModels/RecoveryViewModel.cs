@@ -44,7 +44,7 @@ public sealed partial class RestoreViewModel(IRecoveryEngine recovery, IFileDial
     private Task VerifyAsync() => RunAsync(async (path, admin, op) =>
     {
         var receipt = await recovery.VerifyBackupAsync(path, admin, op);
-        Message = "Die Sicherung ist in Ordnung. " + RecoveryViewModel.Describe(receipt);
+        Message = string.Format(Localization.Current, UiText.Admin_BackupVerified, RecoveryViewModel.Describe(receipt));
     });
 
     [RelayCommand(CanExecute = nameof(Confirmed))]
@@ -52,7 +52,7 @@ public sealed partial class RestoreViewModel(IRecoveryEngine recovery, IFileDial
     {
         var receipt = await recovery.RestoreAsync(path, admin, op);
         Confirmed = false;
-        restored(string.Format(CultureInfo.GetCultureInfo("de-DE"), UiText.Admin_Restored, UserMessages.Date(receipt.StateAt)));
+        restored(string.Format(Localization.Current, UiText.Admin_Restored, UserMessages.Date(receipt.StateAt)));
     });
 
     [RelayCommand]
@@ -127,7 +127,7 @@ public sealed partial class RecoveryViewModel : ObservableObject, ILoadablePage
     /// <summary>Die beiden Teile stehen nur bis „Beide Teile notiert“ auf dem Bildschirm.</summary>
     public bool KeyVisible => KeyPart1 is not null;
 
-    public static string Describe(BackupReceipt receipt) => string.Format(CultureInfo.GetCultureInfo("de-DE"), UiText.Admin_Receipt,
+    public static string Describe(BackupReceipt receipt) => string.Format(Localization.Current, UiText.Admin_Receipt,
         UserMessages.Date(receipt.StateAt), receipt.Tokens, receipt.Accounts, receipt.AuditEntries, receipt.HistoryEntries, receipt.Sha256);
 
     [RelayCommand]
@@ -136,8 +136,8 @@ public sealed partial class RecoveryViewModel : ObservableObject, ILoadablePage
         try
         {
             KeyStatus = await _session.Accounts.GetRecoveryKeyCreatedAsync() is { } created
-                ? $"Notfallschlüssel vom {UserMessages.Date(created)} — beide Teile liegen hoffentlich getrennt an sicheren Orten."
-                : "Es gibt noch keinen Notfallschlüssel.";
+                ? string.Format(Localization.Current, UiText.Admin_KeyExists, UserMessages.Date(created))
+                : UiText.Admin_NoKey;
             RetentionDays = await _services.Retention.GetDaysAsync(_session);
         }
         catch (Exception ex) when (ex is MascoroException or UnauthorizedAccessException)
@@ -152,7 +152,7 @@ public sealed partial class RecoveryViewModel : ObservableObject, ILoadablePage
         BackupMessage = BackupError = null;
         if (BackupPassword.Length == 0)
         {
-            BackupError = "Bitte zur Bestätigung das eigene Passwort eingeben.";
+            BackupError = UiText.Admin_ConfirmPassword;
             return;
         }
         try
@@ -161,8 +161,7 @@ public sealed partial class RecoveryViewModel : ObservableObject, ILoadablePage
             if (await _services.Files.PickBackupTargetAsync(name) is not { } path)
                 return;
             var receipt = await _services.Recovery.CreateBackupAsync(path, new Credential(_session.User.UserName, BackupPassword));
-            BackupMessage = "Sicherung erstellt. " + Describe(receipt) +
-                            ". Bitte die Datei offline verwahren (USB-Stick im Tresor, nicht im Netz) und die Prüfsumme notieren.";
+            BackupMessage = string.Format(Localization.Current, UiText.Admin_BackupCreated, Describe(receipt));
             if (!receipt.AuditChainIntact)
                 BackupError = UiText.Admin_ChainBroken;
         }
@@ -216,14 +215,14 @@ public sealed partial class RecoveryViewModel : ObservableObject, ILoadablePage
         KeyMessage = KeyError = null;
         if (RescuePassword != RescuePasswordRepeat)
         {
-            KeyError = "Die Passwörter stimmen nicht überein.";
+            KeyError = UiText.Field_PasswordsDiffer;
             return;
         }
         var name = RescueName.Trim();
         try
         {
             await _session.Accounts.CreateOperatorWithRecoveryKeyAsync(new NewAccount(name, RescuePassword), RescuePart1, RescuePart2);
-            KeyMessage = string.Format(CultureInfo.GetCultureInfo("de-DE"), UiText.Admin_RescueDone, name);
+            KeyMessage = string.Format(Localization.Current, UiText.Admin_RescueDone, name);
             RescueName = "";
         }
         catch (Exception ex) when (ex is MascoroException or UnauthorizedAccessException or ArgumentException or InvalidOperationException)
@@ -242,13 +241,13 @@ public sealed partial class RecoveryViewModel : ObservableObject, ILoadablePage
         RetentionMessage = RetentionError = null;
         if (RetentionDays is not { } value || value != decimal.Truncate(value) || !HistoryRetention.IsValid((int)value))
         {
-            RetentionError = $"Bitte zwischen {HistoryRetention.MinimumDays} und {HistoryRetention.MaximumDays} Tagen wählen.";
+            RetentionError = string.Format(Localization.Current, UiText.Admin_RetentionRange, HistoryRetention.MinimumDays, HistoryRetention.MaximumDays);
             return;
         }
         try
         {
             await _services.Retention.SetDaysAsync(_session, (int)value);
-            RetentionMessage = $"Der Verlauf wird jetzt {(int)value} Tage aufbewahrt. Ältere Einträge werden bei jeder Anmeldung gelöscht.";
+            RetentionMessage = string.Format(Localization.Current, UiText.Admin_RetentionSaved, (int)value);
         }
         catch (Exception ex) when (ex is MascoroException or UnauthorizedAccessException or ArgumentException)
         {

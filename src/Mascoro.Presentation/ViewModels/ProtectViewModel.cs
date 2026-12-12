@@ -41,7 +41,6 @@ public enum ProtectStep
 /// </summary>
 public sealed partial class ProtectViewModel : ObservableObject
 {
-    private static readonly CultureInfo German = CultureInfo.GetCultureInfo("de-DE");
     private readonly IUserSession _session;
     private readonly IAnonymizeDocumentUseCase _useCase;
     private readonly IFileDialogService _files;
@@ -229,18 +228,18 @@ public sealed partial class ProtectViewModel : ObservableObject
                 case AnonymizationReleased released:
                     ProtectedText = released.AnonymizedText;
                     Segments = MarkedText.Split(released.AnonymizedText, released.Originals);
-                    SafeSummary = string.Format(German, UiText.Protect_SafeSummary, released.PlaceholderCount);
+                    SafeSummary = string.Format(Localization.Current, UiText.Protect_SafeSummary, released.PlaceholderCount);
                     LearnedNotice = released.LearnedCount switch
                     {
                         0 => null,
                         1 => UiText.Protect_LearnedNoticeOne,
-                        var n => string.Format(German, UiText.Protect_LearnedNotice, n),
+                        var n => string.Format(Localization.Current, UiText.Protect_LearnedNotice, n),
                     };
                     break;
                 case AnonymizationBlocked blocked:
                     IsBlocked = true;
                     Segments = MarkedText.Split(blocked.Preview, originals: null);
-                    RiskText = string.Format(German, UiText.Protect_RiskText, UserMessages.Percent(blocked.Risk.Value), MaximumRisk(SelectedMode.Mode));
+                    RiskText = string.Format(Localization.Current, UiText.Protect_RiskText, UserMessages.Percent(blocked.Risk.Value), MaximumRisk(SelectedMode.Mode));
                     var findings = blocked.Findings.Count > 0
                         ? blocked.Findings
                         : blocked.SuggestedRedactions.Select(v => new BlockedFinding(v, "")).ToList();

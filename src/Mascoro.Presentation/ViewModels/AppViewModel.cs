@@ -113,7 +113,7 @@ public sealed partial class AppViewModel : ObservableObject, IDisposable
 
     private Task LockIfStillOpenAsync(IUserSession session) =>
         ReferenceEquals(session, _session)
-            ? EndAsync(AuditEventType.SessionExpired, "Grund=15 Minuten ohne Eingabe", "Nach 15 Minuten ohne Eingabe gesperrt — bitte neu anmelden.")
+            ? EndAsync(AuditEventType.SessionExpired, "Grund=15 Minuten ohne Eingabe", UiText.App_LockedIdle)
             : Task.CompletedTask;
 
     private async Task EndAsync(AuditEventType reason, string details, string? notice)

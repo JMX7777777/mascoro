@@ -21,7 +21,6 @@ public sealed partial class RetrieveViewModel : ObservableObject, ILoadablePage
 {
     public static TimeSpan ClipboardLifetime { get; } = TimeSpan.FromSeconds(60);
 
-    private static readonly CultureInfo German = CultureInfo.GetCultureInfo("de-DE");
     private static readonly DocumentChoice Automatic = new(null, UiText.Retrieve_Automatic);
     private readonly IUserSession _session;
     private readonly IDetokenizeUseCase _useCase;
@@ -99,13 +98,13 @@ public sealed partial class RetrieveViewModel : ObservableObject, ILoadablePage
             {
                 0 => UiText.Retrieve_StatusNone,
                 1 => UiText.Retrieve_StatusOne,
-                var n => string.Format(German, UiText.Retrieve_Status, n),
+                var n => string.Format(Localization.Current, UiText.Retrieve_Status, n),
             };
             RepairNotice = result.Repaired switch
             {
                 0 => null,
                 1 => UiText.Retrieve_RepairedOne,
-                var n => string.Format(German, UiText.Retrieve_RepairedMany, n),
+                var n => string.Format(Localization.Current, UiText.Retrieve_RepairedMany, n),
             };
             if (result.Originals.Count > 0)
             {
@@ -127,7 +126,7 @@ public sealed partial class RetrieveViewModel : ObservableObject, ILoadablePage
         VerificationFailure.OtherDocument => UiText.Error_OtherDocument,
         VerificationFailure.CodesMissing => UiText.Error_CodesMissing,
         _ when string.IsNullOrWhiteSpace(failure.Excerpt) => UiText.Error_ChangedMarkNoExcerpt,
-        _ => string.Format(German, UiText.Error_ChangedMark, failure.Excerpt),
+        _ => string.Format(Localization.Current, UiText.Error_ChangedMark, failure.Excerpt),
     };
 
     private void Reset()
@@ -147,7 +146,7 @@ public sealed partial class RetrieveViewModel : ObservableObject, ILoadablePage
     {
         var copied = Result;
         await _clipboard.SetSensitiveTextAsync(copied);
-        CopyNotice = string.Format(German, UiText.Retrieve_CopyNotice, ClipboardLifetime.TotalSeconds.ToString("0", German));
+        CopyNotice = string.Format(Localization.Current, UiText.Retrieve_CopyNotice, ClipboardLifetime.TotalSeconds.ToString("0", Localization.Current));
         _clearTimer?.Dispose();
         _clearTimer = _clock.CreateTimer(_ => _ui.Post(() => _ = ClearIfUnchangedAsync(copied)), null, ClipboardLifetime, Timeout.InfiniteTimeSpan);
     }

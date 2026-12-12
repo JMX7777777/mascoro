@@ -7,18 +7,20 @@ namespace Mascoro.Presentation;
 /// <summary>Texte für die Oberfläche.</summary>
 internal static class UserMessages
 {
-    private static readonly CultureInfo German = CultureInfo.GetCultureInfo("de-DE");
-
     /// <summary>
     /// Meldung für den Bildschirm. Mascoro-Fehler und Berechtigungsfehler sind garantiert ohne personenbezogene Daten;
     /// alles andere könnte Pfade oder Inhalte enthalten und wird darum nicht gezeigt.
     /// </summary>
     public static string For(Exception ex) => ex switch
     {
-        MascoroException or UnauthorizedAccessException => Everyday(ex.Message),
-        ArgumentException argument => Everyday(argument.Message.Split(" (Parameter", 2)[0]),
+        MascoroException or UnauthorizedAccessException => Shown(ex.Message),
+        ArgumentException argument => Shown(argument.Message.Split(" (Parameter", 2)[0]),
         _ => UiText.Error_Unexpected,
     };
+
+    /// <summary>Phase 16: Auf Englisch die Übersetzung der Kern-Meldung; fehlt sie, bleibt der Grund lesbar statt verschwiegen.</summary>
+    private static string Shown(string message) =>
+        Localization.Current.TwoLetterISOLanguageName == "en" ? CoreMessages.ToEnglish(message) ?? Everyday(message) : Everyday(message);
 
     /// <summary>
     /// Phase 15c: Fachwörter der Kern-Meldungen (für Log und Tests technisch) → Alltagssprache. Längere Wendungen zuerst, damit
@@ -49,7 +51,7 @@ internal static class UserMessages
         _ => UiText.Role_Viewer,
     };
 
-    public static string Percent(double value) => (value * 100).ToString("0.0", German) + " %";
+    public static string Percent(double value) => (value * 100).ToString("0.0", Localization.Current) + " %";
 
     public static string ModeTitle(ProcessingMode mode) => mode switch
     {
@@ -63,5 +65,7 @@ internal static class UserMessages
     public static string EventTitle(AuditEventType type) =>
         UiText.ResourceManager.GetString($"Event_{type}", UiText.Culture) ?? type.ToString();
 
-    public static string Date(DateTimeOffset value) => value.ToLocalTime().ToString("dd.MM.yyyy HH:mm", German);
+    /// <summary>Datum mit Uhrzeit — deutsch „12.12.2026 14:30“, englisch „12 Dec 2026 14:30“ (eindeutig in jedem Land).</summary>
+    public static string Date(DateTimeOffset value) =>
+        value.ToLocalTime().ToString(Localization.Current.TwoLetterISOLanguageName == "de" ? "dd.MM.yyyy HH:mm" : "d MMM yyyy HH:mm", Localization.Current);
 }

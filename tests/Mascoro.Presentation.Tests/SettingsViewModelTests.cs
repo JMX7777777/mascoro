@@ -6,6 +6,7 @@ using Mascoro.Core.Domain;
 namespace Mascoro.Presentation.Tests;
 
 /// <summary>Phase 15c — Einstellungen: Aussehen für alle, Mein Konto, Mein Protokoll (Bearbeiter; zog aus der Navigation hierher).</summary>
+[Collection(nameof(Mascoro.Presentation.Tests.Texts.LanguageCollection))]
 public sealed class SettingsViewModelTests
 {
     private readonly FakeAuth _auth = new();
@@ -48,7 +49,27 @@ public sealed class SettingsViewModelTests
         about.License.Should().Contain("MIT");
         about.Components.Should().Contain(c => c.Name.StartsWith("Tesseract OCR") && c.License == "Apache-2.0");
         about.Components.Should().NotContain(c => c.Name == "Komponente" || c.Name.StartsWith("---"), "Kopfzeile und Trennlinie sind keine Bausteine");
-        about.Components.Should().Contain(c => c.Name == "Tesseract-Sprachdaten deu.traineddata (tessdata)", "Code-Zeichen aus der Markdown-Tabelle verschwinden");
+        about.Components.Should().Contain(c => c.Name == "Tesseract deu.traineddata (tessdata)", "Code-Zeichen aus der Markdown-Tabelle verschwinden");
+        about.Components.Should().Contain(c => c.Name.StartsWith("Avalonia") && c.Purpose == "Oberfläche");
+    }
+
+    [Fact]
+    public void About_lists_the_components_in_english_when_english_is_chosen()
+    {
+        // Phase 16: THIRD-PARTY-NOTICES.md hat eine englische Spalte — das Fenster zeigt die Spalte der gewählten Sprache.
+        try
+        {
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.English);
+            var about = new AboutViewModel();
+
+            about.Components.Should().Contain(c => c.Name.StartsWith("Avalonia") && c.Purpose == "User interface");
+            about.Components.Should().OnlyContain(c => !System.Text.RegularExpressions.Regex.IsMatch(c.Name + c.Purpose, "[äöüÄÖÜß]"));
+            about.Components.Should().HaveCount(new AboutViewModel().Components.Count);
+        }
+        finally
+        {
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.German);
+        }
     }
 
     [Fact]
