@@ -157,7 +157,9 @@ For things Mascoro cannot know – project names, order numbers, internal abbrev
 - The check estimates how easily someone could guess the person – an estimate, not a proof.
 - Pictures in documents (e.g. signatures, photos) are not protected – only text.
 - The output is always **text**, not the original format.
-- Name recognition works best for German and English texts; scans are read with German language data.
+- Recognition is tuned for **German documents** (hint words, address formats, German numbers). In English texts the AI model
+  still finds names, and e-mail addresses, phone numbers and IBANs are found as well – but how well English texts are protected
+  has not been measured yet. Check the markers especially carefully there. Scans are read with German language data.
 - Whoever uses Mascoro remains responsible for sharing (GDPR). Mascoro helps, but does not replace data-protection advice.
 
 ## 8. Frequently asked questions

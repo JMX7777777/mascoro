@@ -2,6 +2,17 @@
 
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
+## [1.1.0] – 2026-12-12
+
+### Added
+- English user interface. Choose the language on the welcome page or under Settings → Appearance (Automatic follows the system); the switch takes effect at once, without signing out.
+- Markers follow the screen language (`[Email 1 · K7Q2]` / `[E-Mail 1 · K7Q2]`); getting an answer back understands both. Built-in industry packages have English labels.
+- Messages, dates and numbers, the activity log and the licence list in both languages.
+- English handbooks with English screenshots (`docs/handbook/`); README and website show English pictures.
+
+### Changed
+- German stays the main language; nothing changes for existing German users. The activity log keeps storing details in German (evidence never changes) and translates them only for display.
+
 ## [1.0.1] – 2026-12-12
 
 ### Fixed

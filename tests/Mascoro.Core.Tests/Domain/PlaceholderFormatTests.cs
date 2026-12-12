@@ -36,6 +36,8 @@ public sealed class PlaceholderFormatTests
 
         PlaceholderFormat.Label(EntityType.DateOfBirth, english: true).Should().Be("Birth date");
         PlaceholderFormat.Label(EntityType.Unknown, english: true).Should().Be("Protected item");
+        PlaceholderFormat.Label(EntityType.Email, english: true).Should().Be("Email", "ohne Bindestrich wie im Englischen üblich");
+        PlaceholderFormat.Label(EntityType.Phone, english: true).Should().Be("Phone");
         PlaceholderFormat.Label(EntityType.Person, english: true).Should().Be("Person");
         PlaceholderFormat.Label(EntityType.Phone, english: false).Should().Be("Telefon");
         Enum.GetValues<EntityType>().Select(t => PlaceholderFormat.Label(t, english: true)).Should().OnlyHaveUniqueItems();

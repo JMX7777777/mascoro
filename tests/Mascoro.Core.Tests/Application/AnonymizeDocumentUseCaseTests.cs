@@ -211,9 +211,8 @@ public sealed class AnonymizeDocumentUseCaseTests
 
         var released = (AnonymizationReleased)await UseCase().ExecuteAsync(request, Session(), default);
 
-        released.AnonymizedText.Should().MatchRegex(@"\[Person 1 · [0-9A-Z]{4}\]").And.Contain("[Station 1 · ");
-        if (ReportText.Contains("Prüfprotokoll", StringComparison.Ordinal))
-            released.AnonymizedText.Should().Contain("[Protected item 1 · ").And.NotContain("Geschützte Stelle");
+        released.AnonymizedText.Should().MatchRegex(@"\[Person 1 · [0-9A-Z]{4}\]").And.Contain("[Station 1 · ")
+            .And.Contain("[Protected item 1 · ", "auch nachgeschützte Stellen tragen die englische Bezeichnung").And.NotContain("Geschützte Stelle");
     }
 
     [Fact]
