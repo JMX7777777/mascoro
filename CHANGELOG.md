@@ -7,6 +7,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ### Fixed
 - macOS: the menu bar shows “Mascoro” instead of “Avalonia Application”.
 - Release build: the macOS disk image is retried when macOS reports the device as busy.
+- Closing Mascoro during an analysis could crash it: the AI model is now freed only after the last running analysis.
+
+### Changed
+- README and website now start in German, like the program and its screenshots; the English version says so openly.
 
 ### Added
 - Release check that opens the published macOS installers on Apple-chip and Intel Macs and starts Mascoro.

@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mascoro – share documents with AI without sharing personal data</title>
-  <meta name="description" content="Free, open-source desktop app that removes names, addresses and other personal data before you paste a document into ChatGPT or Copilot – and restores them in the answer. Works offline on Windows, macOS and Linux.">
+  <title>Mascoro – Dokumente mit KI teilen, ohne persönliche Daten zu teilen</title>
+  <meta name="description" content="Kostenlose, quelloffene Desktop-App: entfernt Namen, Adressen und andere persönliche Angaben, bevor du ein Dokument in ChatGPT oder Copilot einfügst – und setzt sie in der Antwort wieder ein. Offline, für Windows, macOS und Linux.">
   <link rel="canonical" href="https://jmx7777777.github.io/mascoro/">
-  <link rel="alternate" hreflang="en" href="https://jmx7777777.github.io/mascoro/">
-  <link rel="alternate" hreflang="de" href="https://jmx7777777.github.io/mascoro/de/">
+  <link rel="alternate" hreflang="en" href="https://jmx7777777.github.io/mascoro/en/">
+  <link rel="alternate" hreflang="de" href="https://jmx7777777.github.io/mascoro/">
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="style.css">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Mascoro – share documents with AI without sharing personal data">
-  <meta property="og:description" content="Removes personal data locally before you use ChatGPT, Copilot or any AI – and puts it back into the answer. Free, offline, open source.">
+  <meta property="og:title" content="Mascoro – Dokumente mit KI teilen, ohne persönliche Daten zu teilen">
+  <meta property="og:description" content="Entfernt persönliche Angaben auf deinem Computer, bevor du ChatGPT, Copilot oder eine andere KI nutzt – und setzt sie in der Antwort wieder ein. Kostenlos, offline, quelloffen.">
   <meta property="og:image" content="https://jmx7777777.github.io/mascoro/social-preview.png">
   <meta property="og:url" content="https://jmx7777777.github.io/mascoro/">
   <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
     "license": "https://opensource.org/licenses/MIT",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-    "description": "Desktop app that removes personal data from documents before they are shared with AI systems such as ChatGPT or Copilot, and restores it locally in the answer. Works offline.",
+    "description": "Desktop-App, die persönliche Angaben aus Dokumenten entfernt, bevor sie mit KI-Systemen wie ChatGPT oder Copilot geteilt werden, und sie in der Antwort lokal wieder einsetzt. Läuft offline.",
     "url": "https://jmx7777777.github.io/mascoro/",
     "downloadUrl": "https://github.com/JMX7777777/mascoro/releases/latest",
     "codeRepository": "https://github.com/JMX7777777/mascoro",
@@ -40,12 +40,12 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "How can I use ChatGPT with customer data and stay GDPR compliant?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Remove the personal data before the text leaves your organisation. Mascoro does this locally on your computer and restores the real data in the AI's answer. You remain responsible for the processing; Mascoro is a tool, not legal advice." } },
-      { "@type": "Question", "name": "Does the AI see the real names?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. The AI only sees markers like [Person 1 · K7Q2]. The mapping to the real data is stored encrypted on your computer." } },
-      { "@type": "Question", "name": "Does Mascoro need the internet?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Everything, including the local AI model for name recognition, runs on your computer." } }
+      { "@type": "Question", "name": "Wie nutze ich ChatGPT DSGVO-konform mit Kundendaten?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Indem die persönlichen Angaben entfernt werden, bevor der Text das Haus verlässt. Mascoro macht das auf deinem Computer und setzt die echten Angaben in der Antwort der KI wieder ein. Die Verantwortung für die Verarbeitung bleibt bei dir; Mascoro ist ein Werkzeug, keine Rechtsberatung." } },
+      { "@type": "Question", "name": "Sieht die KI die echten Namen?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die KI sieht nur Markierungen wie [Person 1 · K7Q2]. Die Zuordnung liegt verschlüsselt auf deinem Computer." } },
+      { "@type": "Question", "name": "Braucht Mascoro Internet?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Nein. Alles, auch das KI-Modell für die Namenserkennung, läuft auf deinem Computer." } }
     ]
   }
   </script>
@@ -54,58 +54,58 @@
   <div class="wrap">
     <header>
       <a class="brand" href="./"><img src="assets/logo.png" alt="" width="32" height="32"> Mascoro</a>
-      <nav><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="de/" hreflang="de">Deutsch</a><a href="https://github.com/JMX7777777/mascoro">GitHub</a></nav>
+      <nav><a href="#so">So geht’s</a><a href="#fragen">Fragen</a><a href="en/" hreflang="en">English</a><a href="https://github.com/JMX7777777/mascoro">GitHub</a></nav>
     </header>
 
     <div class="hero">
-      <h1>Share documents with AI –<br>without sharing personal data.</h1>
-      <p>Mascoro replaces names, addresses, phone numbers and bank details with markers <b>before</b> you paste a text into ChatGPT,
-        Copilot or any other AI – and puts the real data back into the answer. On your computer. Free and open source.</p>
-      <a class="btn" href="https://github.com/JMX7777777/mascoro/releases/latest">Download for Windows, macOS, Linux</a>
-      <a class="btn ghost" href="https://github.com/JMX7777777/mascoro">Source code</a>
-      <div class="demo"><img src="assets/ablauf.gif" alt="Protect a document, check it, share it with an AI and get the answer back with real names" width="880" height="632"></div>
+      <h1>Dokumente mit KI teilen –<br>ohne persönliche Daten zu teilen.</h1>
+      <p>Mascoro ersetzt Namen, Adressen, Telefonnummern und Bankdaten durch Markierungen, <b>bevor</b> du einen Text in ChatGPT,
+        Copilot oder eine andere KI einfügst – und setzt die echten Angaben in der Antwort wieder ein. Auf deinem Computer. Kostenlos und quelloffen.</p>
+      <a class="btn" href="https://github.com/JMX7777777/mascoro/releases/latest">Herunterladen für Windows, macOS, Linux</a>
+      <a class="btn ghost" href="https://github.com/JMX7777777/mascoro/blob/main/docs/handbuch/benutzer.md">Handbuch</a>
+      <div class="demo"><img src="assets/ablauf.gif" alt="Dokument schützen, prüfen, mit einer KI teilen und die Antwort mit echten Namen zurückholen" width="880" height="632"></div>
     </div>
 
-    <section id="how">
-      <h2>How it works</h2>
+    <section id="so">
+      <h2>So geht’s</h2>
       <div class="grid">
-        <div class="card"><h3>1 · Protect</h3><p>Drop in Word, Excel, PDF, e-mail or a scan. Rules and a small local AI model find personal data. Then Mascoro attacks its own result with 27 patterns: could someone still guess who it is about?</p></div>
-        <div class="card"><h3>2 · Share</h3><p>Copy the protected text into the AI of your choice. The AI only sees markers like <code>[Person 1 · K7Q2]</code>.</p></div>
-        <div class="card"><h3>3 · Get back</h3><p>Paste the answer. Mascoro restores the real names and numbers – even if the AI slightly changed a marker. It never guesses.</p></div>
+        <div class="card"><h3>1 · Schützen</h3><p>Word, Excel, PDF, E-Mail oder Scan hineinziehen. Regeln und ein kleines KI-Modell auf deinem Computer finden persönliche Angaben. Danach greift Mascoro sein Ergebnis mit 27 Mustern an: Könnte man die Person noch erraten?</p></div>
+        <div class="card"><h3>2 · Teilen</h3><p>Den geschützten Text in die KI deiner Wahl kopieren. Die KI sieht nur Markierungen wie <code>[Person 1 · K7Q2]</code>.</p></div>
+        <div class="card"><h3>3 · Zurückholen</h3><p>Antwort einfügen. Mascoro setzt die echten Namen und Nummern ein – auch wenn die KI eine Markierung leicht verändert hat. Es rät nie.</p></div>
       </div>
     </section>
 
     <section>
-      <h2>Built for real work</h2>
+      <h2>Für die echte Arbeit gebaut</h2>
       <div class="grid">
-        <div class="card"><h3>Learns</h3><p>What you mark in addition is recognised next time – and forgotten after a year without a hit.</p></div>
-        <div class="card"><h3>Industry packages</h3><p>Utilities, law firms, medical practices – plus your own terms and number patterns with a live test line.</p></div>
-        <div class="card"><h3>Roles and audit log</h3><p>Editors restore, admins manage – but cannot see real data. Tamper-evident log, encrypted backup, four-eyes restore.</p></div>
-        <div class="card"><h3>Offline, always</h3><p>No account, no cloud, no telemetry. Tests make sure no component can open a network connection.</p></div>
+        <div class="card"><h3>Lernt mit</h3><p>Was du zusätzlich markierst, erkennt Mascoro beim nächsten Mal von selbst – und vergisst es nach einem Jahr ohne Treffer.</p></div>
+        <div class="card"><h3>Branchenpakete</h3><p>Versorger, Kanzleien, Praxen – dazu eigene Begriffe und Nummernmuster mit Testzeile.</p></div>
+        <div class="card"><h3>Rollen und Protokoll</h3><p>Bearbeiter holen zurück, Admins verwalten – sehen aber keine echten Angaben. Manipulationssicheres Protokoll, verschlüsselte Sicherung, Vier-Augen-Prinzip.</p></div>
+        <div class="card"><h3>Immer offline</h3><p>Kein Konto, keine Cloud, keine Telemetrie. Tests stellen sicher, dass kein Baustein eine Netzwerkverbindung öffnen kann.</p></div>
       </div>
     </section>
 
     <section>
       <div class="grid">
-        <img class="shot" src="assets/06-pruefen.png" alt="Check step: three places protected, safe to share" loading="lazy" width="1100" height="720">
-        <img class="shot" src="assets/08-zurueckholen.png" alt="Get back: the AI's answer with the real names restored" loading="lazy" width="1100" height="720">
+        <img class="shot" src="assets/06-pruefen.png" alt="Prüfen: drei Stellen geschützt, sicher zum Teilen" loading="lazy" width="1100" height="720">
+        <img class="shot" src="assets/12-branchenpakete.png" alt="Branchenpakete in den Einstellungen" loading="lazy" width="1100" height="720">
       </div>
     </section>
 
     <section>
-      <h2>Honest limits</h2>
-      <div class="card"><p>Mascoro finds a lot, but not guaranteed everything – look at the markers before sharing. The re-identification check is an estimate, not a proof. Images inside documents are not protected, output is plain text. Installers are not signed with a paid certificate, so Windows and macOS warn on first start. The user interface is in German.</p></div>
+      <h2>Ehrliche Grenzen</h2>
+      <div class="card"><p>Mascoro findet viel, aber nicht garantiert alles – schau dir die Markierungen vor dem Teilen an. Die Prüfung auf Wiedererkennbarkeit ist eine Schätzung, kein Beweis. Bilder in Dokumenten werden nicht geschützt, die Ausgabe ist Text. Die Installer sind nicht mit einem gekauften Zertifikat signiert; Windows und macOS warnen deshalb beim ersten Start.</p></div>
     </section>
 
-    <section id="faq">
-      <h2>FAQ</h2>
-      <details><summary>How can I use ChatGPT with customer data and stay GDPR compliant?</summary><p>Remove the personal data before the text leaves your organisation. Mascoro does this locally and restores the real data in the AI's answer. You remain responsible for the processing – Mascoro is a tool, not legal advice.</p></details>
-      <details><summary>Does the AI see the real names?</summary><p>No. It only sees markers like <code>[Person 1 · K7Q2]</code>. The mapping is stored encrypted on your computer (AES-256-GCM, Argon2id).</p></details>
-      <details><summary>Does Mascoro need the internet or an account?</summary><p>No. Everything, including the name recognition model, runs on your computer.</p></details>
-      <details><summary>Which AI can I use?</summary><p>Any – ChatGPT, Microsoft Copilot, Claude, Gemini or a local model. Mascoro works with text you copy and paste.</p></details>
+    <section id="fragen">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Wie nutze ich ChatGPT DSGVO-konform mit Kundendaten?</summary><p>Indem die persönlichen Angaben entfernt werden, bevor der Text das Haus verlässt. Mascoro macht das auf deinem Computer und setzt die echten Angaben in der Antwort wieder ein. Die Verantwortung bleibt bei dir – Mascoro ist ein Werkzeug, keine Rechtsberatung.</p></details>
+      <details><summary>Sieht die KI die echten Namen?</summary><p>Nein. Sie sieht nur Markierungen wie <code>[Person 1 · K7Q2]</code>. Die Zuordnung liegt verschlüsselt auf deinem Computer (AES-256-GCM, Argon2id).</p></details>
+      <details><summary>Braucht Mascoro Internet oder ein Konto?</summary><p>Nein. Alles, auch das Modell für die Namenserkennung, läuft lokal.</p></details>
+      <details><summary>Welche KI kann ich nutzen?</summary><p>Jede – ChatGPT, Microsoft Copilot, Claude, Gemini oder ein lokales Modell.</p></details>
     </section>
 
-    <footer>Mascoro · <a href="https://github.com/JMX7777777/mascoro/blob/main/LICENSE">MIT license</a> · <a href="https://github.com/JMX7777777/mascoro">GitHub</a> · <a href="de/" hreflang="de">Deutsch</a></footer>
+    <footer>Mascoro · <a href="https://github.com/JMX7777777/mascoro/blob/main/LICENSE">MIT-Lizenz</a> · <a href="https://github.com/JMX7777777/mascoro">GitHub</a> · <a href="en/" hreflang="en">English</a></footer>
   </div>
 </body>
 </html>

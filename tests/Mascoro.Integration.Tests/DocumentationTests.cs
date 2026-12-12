@@ -14,7 +14,7 @@ public sealed partial class DocumentationTests
 
     private static readonly string[] Pages =
     [
-        "README.md", "README.de.md", "CONTRIBUTING.md", "SECURITY.md",
+        "README.md", "README.en.md", "CONTRIBUTING.md", "SECURITY.md",
         Path.Combine("docs", "handbuch", "benutzer.md"), Path.Combine("docs", "handbuch", "admin.md"),
         Path.Combine("docs", "handbuch", "installation.md"), Path.Combine("docs", "handbuch", "veroeffentlichen.md"),
     ];
@@ -114,11 +114,25 @@ public sealed partial class DocumentationTests
     }
 
     [Fact]
+    public void German_comes_first_because_the_program_speaks_German()
+    {
+        // Oberfläche und alle Bildschirmfotos sind deutsch — eine englische Startseite mit deutschen Bildern wirkt widersprüchlich (JMX, v1.0.1).
+        var site = Path.Combine(Root, "docs", "site");
+
+        File.ReadAllText(Path.Combine(Root, "README.md")).Should().Contain("Dokumente mit KI teilen").And.Contain("README.en.md");
+        File.ReadAllText(Path.Combine(site, "index.html")).Should().Contain("<html lang=\"de\">").And.Contain("href=\"en/\"");
+        Directory.Exists(Path.Combine(site, "de")).Should().BeFalse("die deutsche Seite ist jetzt die Hauptseite");
+
+        foreach (var english in new[] { Path.Combine(Root, "README.en.md"), Path.Combine(site, "en", "index.html") })
+            File.ReadAllText(english).Should().MatchRegex("(?i)user interface is (currently )?German", $"{english} muss offen sagen, dass Mascoro deutsch spricht");
+    }
+
+    [Fact]
     public void Installer_file_names_in_the_documentation_match_the_current_version()
     {
         // Wer „Mascoro-1.0.0-…“ abtippt, während die neueste Version 1.0.1 heißt, findet die Datei nicht.
         var version = System.Xml.Linq.XDocument.Load(Path.Combine(Root, "Directory.Build.props")).Descendants("Version").Single().Value;
-        var files = new[] { "README.md", "README.de.md", "llms.txt" }.Select(f => Path.Combine(Root, f))
+        var files = new[] { "README.md", "README.en.md", "llms.txt" }.Select(f => Path.Combine(Root, f))
             .Concat(Directory.EnumerateFiles(Path.Combine(Root, "docs", "handbuch"), "*.md"))
             .Concat(Directory.EnumerateFiles(Path.Combine(Root, "docs", "site"), "*.html", SearchOption.AllDirectories));
 
@@ -137,7 +151,7 @@ public sealed partial class DocumentationTests
     public void Full_text_for_language_models_is_up_to_date()
     {
         var full = File.ReadAllText(Path.Combine(Root, "llms-full.txt")).ReplaceLineEndings("\n");
-        string[] sources = ["llms.txt", "README.md", "README.de.md", "docs/handbuch/benutzer.md", "docs/handbuch/admin.md", "docs/handbuch/installation.md"];
+        string[] sources = ["llms.txt", "README.md", "README.en.md", "docs/handbuch/benutzer.md", "docs/handbuch/admin.md", "docs/handbuch/installation.md"];
 
         foreach (var source in sources)
         {

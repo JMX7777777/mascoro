@@ -85,7 +85,7 @@ def site_assets() -> None:
         shutil.copyfile(SHOTS / f"{name}-hell.png", assets / f"{name}.png")
 
 
-LLMS_SOURCES = ["llms.txt", "README.md", "README.de.md", "docs/handbuch/benutzer.md", "docs/handbuch/admin.md", "docs/handbuch/installation.md"]
+LLMS_SOURCES = ["llms.txt", "README.md", "README.en.md", "docs/handbuch/benutzer.md", "docs/handbuch/admin.md", "docs/handbuch/installation.md"]
 
 
 def llms_full() -> None:

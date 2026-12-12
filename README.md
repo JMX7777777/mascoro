@@ -1,99 +1,102 @@
 <p align="center">
-  <img src="src/Mascoro.UI/Assets/mascoro-128.png" alt="Mascoro logo" width="96">
+  <img src="src/Mascoro.UI/Assets/mascoro-128.png" alt="Mascoro-Logo" width="96">
 </p>
 
 <h1 align="center">Mascoro</h1>
 
-<p align="center"><b>Share documents with AI — without sharing personal data.</b></p>
+<p align="center"><b>Dokumente mit KI teilen – ohne persönliche Daten zu teilen.</b></p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-informational">
-  <img alt="Works offline" src="https://img.shields.io/badge/works-100%25%20offline-success">
+  <a href="LICENSE"><img alt="Lizenz: MIT" src="https://img.shields.io/badge/Lizenz-MIT-blue"></a>
+  <img alt="Systeme" src="https://img.shields.io/badge/Systeme-Windows%20%7C%20macOS%20%7C%20Linux-informational">
+  <img alt="Offline" src="https://img.shields.io/badge/l%C3%A4uft-100%25%20offline-success">
   <a href="https://github.com/JMX7777777/mascoro/actions/workflows/release.yml"><img alt="Tests" src="https://github.com/JMX7777777/mascoro/actions/workflows/release.yml/badge.svg"></a>
 </p>
 
-<p align="center"><a href="README.de.md">🇩🇪 Deutsche Fassung</a></p>
+<p align="center"><a href="README.en.md">🇬🇧 English version</a></p>
 
-Mascoro replaces names, addresses, phone numbers, bank details and other personal data with markers like
-`[Person 1 · K7Q2]` **before** you paste a text into ChatGPT, Copilot or any other AI. When the answer comes back, Mascoro puts the
-real data back in — locally. Nothing leaves your computer.
+Mascoro ersetzt Namen, Adressen, Telefonnummern, Bankdaten und andere persönliche Angaben durch Markierungen wie
+`[Person 1 · K7Q2]`, **bevor** du einen Text in ChatGPT, Copilot oder eine andere KI einfügst. Kommt die Antwort zurück, setzt
+Mascoro die echten Angaben wieder ein – auf deinem Computer. Nichts verlässt das Gerät.
 
-![Protect, check, share, get back](docs/handbuch/bilder/ablauf.gif)
+![Schützen, prüfen, teilen, zurückholen](docs/handbuch/bilder/ablauf.gif)
 
 ## Download
 
 | Windows | macOS | Linux |
 |---|---|---|
-| [Installer (.exe)](https://github.com/JMX7777777/mascoro/releases/latest) — x64 and ARM64, no admin rights needed | [Disk image (.dmg)](https://github.com/JMX7777777/mascoro/releases/latest) — Apple silicon and Intel | [.deb](https://github.com/JMX7777777/mascoro/releases/latest) or [AppImage](https://github.com/JMX7777777/mascoro/releases/latest) — x64 and ARM64 |
+| [Installer (.exe)](https://github.com/JMX7777777/mascoro/releases/latest) – x64 und ARM64, ohne Admin-Rechte | [Disk-Image (.dmg)](https://github.com/JMX7777777/mascoro/releases/latest) – Apple-Chip und Intel | [.deb](https://github.com/JMX7777777/mascoro/releases/latest) oder [AppImage](https://github.com/JMX7777777/mascoro/releases/latest) – x64 und ARM64 |
 
-The installers are not signed with a paid certificate, so Windows and macOS show a warning on first start —
-see the [installation guide](docs/handbuch/installation.md) (German) for the two clicks it takes. Checksums: `SHA256SUMS.txt` in every release.
+Die Installer sind nicht mit einem gekauften Zertifikat signiert. Windows und macOS warnen deshalb beim ersten Start – wie es
+trotzdem geht, steht im [Installationshandbuch](docs/handbuch/installation.md). Prüfsummen: `SHA256SUMS.txt` in jedem Release.
 
-## How it works
+## So funktioniert es
 
-1. **Protect** – drop a Word, Excel, PDF, e-mail or scanned file into Mascoro. It finds personal data with rules **and** a small
-   local AI model, then attacks its own result to check whether someone could still guess who it is about.
-2. **Share** – copy the protected text into the AI of your choice and ask your question.
-3. **Get back** – paste the AI's answer. Mascoro restores the real names and numbers, even if the AI slightly changed a marker.
+1. **Schützen** – Word-, Excel-, PDF-, E-Mail- oder Scan-Datei hineinziehen. Mascoro findet persönliche Angaben mit Regeln **und**
+   einem kleinen KI-Modell auf deinem Computer und greift danach sein eigenes Ergebnis an: Könnte man die Person noch erraten?
+2. **Teilen** – den geschützten Text in die KI deiner Wahl kopieren und die Frage stellen.
+3. **Zurückholen** – die Antwort der KI einfügen. Mascoro setzt die echten Namen und Nummern ein, auch wenn die KI eine Markierung
+   leicht verändert hat.
 
-The mapping between markers and real data is stored **encrypted on your computer** (AES-256-GCM, keys derived with Argon2id).
+Die Zuordnung zwischen Markierungen und echten Angaben liegt **verschlüsselt auf deinem Computer** (AES-256-GCM, Schlüssel aus Argon2id).
 
-## Why Mascoro
+## Warum Mascoro
 
-| | Mascoro | Manual redaction | Cloud "PII filters" |
+| | Mascoro | Von Hand schwärzen | „PII-Filter“ in der Cloud |
 |---|---|---|---|
-| Data stays on your device | ✔ | ✔ | ✘ |
-| Gets the real data back into the AI's answer | ✔ | ✘ | partly |
-| Checks the result for re-identification (27 attack patterns) | ✔ | ✘ | rarely |
-| Learns what you mark additionally | ✔ | ✘ | varies |
-| Industry packages (utilities, law firms, medical practices) + your own terms | ✔ | ✘ | varies |
-| Roles, tamper-evident audit log, four-eyes backup restore | ✔ | ✘ | varies |
-| Free and open source | ✔ | ✔ | rarely |
+| Daten bleiben auf dem Gerät | ✔ | ✔ | ✘ |
+| Echte Angaben zurück in die KI-Antwort | ✔ | ✘ | teils |
+| Prüft das Ergebnis auf Wiedererkennbarkeit (27 Angriffsmuster) | ✔ | ✘ | selten |
+| Lernt, was du zusätzlich markierst | ✔ | ✘ | unterschiedlich |
+| Branchenpakete (Versorger, Kanzleien, Praxen) + eigene Begriffe | ✔ | ✘ | unterschiedlich |
+| Rollen, manipulationssicheres Protokoll, Sicherung nach Vier-Augen-Prinzip | ✔ | ✘ | unterschiedlich |
+| Kostenlos und quelloffen | ✔ | ✔ | selten |
 
-## Features
+## Funktionen
 
-- Reads **Word, Excel, PDF, text, CSV, RTF, e-mail (.eml)** and **scans** (OCR with Tesseract, offline)
-- Three security levels: at most 10 %, 5 % or 1 % estimated chance to guess the person
-- **Roles**: editor (protects and restores), admin (accounts, backup — cannot restore real data), read-only
-- **Learns**: values you mark in addition are recognised automatically next time — forgotten after a year without a hit
-- **Industry packages** and **your own terms** with a live test line; import packages as JSON
-- **Tamper-evident audit log** with compliance report; **encrypted backup** with four-eyes restore and a two-part emergency key
-- Three looks: light, dark, warm — plus automatic
-- German user interface; documentation in German
+- Liest **Word, Excel, PDF, Text, CSV, RTF, E-Mail (.eml)** und **Scans** (Texterkennung mit Tesseract, offline)
+- Drei Sicherheitsstufen: höchstens 10 %, 5 % oder 1 % geschätzte Chance, die Person zu erraten
+- **Rollen**: Bearbeiter (schützt und holt zurück), Admin (Konten, Sicherung – kann nicht zurückholen), Nur lesen
+- **Lernt**: zusätzlich markierte Werte erkennt Mascoro beim nächsten Mal von selbst – vergessen nach einem Jahr ohne Treffer
+- **Branchenpakete** und **eigene Begriffe** mit Testzeile; Pakete als JSON einspielen
+- **Manipulationssicheres Protokoll** mit KRITIS-Bericht; **verschlüsselte Sicherung** mit Vier-Augen-Wiederherstellung und
+  zweiteiligem Notfallschlüssel
+- Drei Stile: Hell, Dunkel, Warm – dazu Automatisch
 
-## Honest limits
+## Ehrliche Grenzen
 
-- Mascoro finds a lot, but **not guaranteed everything**. Look at the markers before sharing.
-- The re-identification check is an estimate, not a proof.
-- Images inside documents (photos, signatures) are not protected — text only. Output is plain text, not the original format.
-- No signed installers, no auto-update (by design: Mascoro never goes online).
-- Not a certification. The [compliance matrix](docs/compliance/compliance-matrix.md) maps GDPR, NIS2, ISO 27001/27019 requirements
-  to what Mascoro does — and what the operator still has to do.
+- Mascoro findet viel, aber **nicht garantiert alles**. Schau dir die Markierungen vor dem Teilen an.
+- Die Prüfung auf Wiedererkennbarkeit ist eine Schätzung, kein Beweis.
+- Bilder in Dokumenten (Fotos, Unterschriften) werden nicht geschützt – nur Text. Ausgabe ist Text, nicht das Originalformat.
+- Keine signierten Installer, keine automatischen Updates (Absicht: Mascoro geht nie ins Internet).
+- Keine Zertifizierung. Die [Compliance-Matrix](docs/compliance/compliance-matrix.md) ordnet Anforderungen aus DSGVO, NIS2,
+  ISO 27001/27019 zu: was Mascoro leistet – und was der Betreiber selbst tun muss.
 
-## FAQ
+## Häufige Fragen
 
-**How can I use ChatGPT with customer data and stay GDPR compliant?**
-Remove the personal data before it leaves your organisation. Mascoro does that locally and gives you the real data back in the answer.
-You remain responsible for the processing — Mascoro is a tool, not legal advice.
+**Wie nutze ich ChatGPT DSGVO-konform mit Kundendaten?**
+Indem die persönlichen Angaben entfernt werden, bevor der Text das Haus verlässt. Mascoro macht das auf deinem Computer und setzt die
+echten Angaben in der Antwort wieder ein. Die Verantwortung für die Verarbeitung bleibt bei dir – Mascoro ist ein Werkzeug, keine
+Rechtsberatung.
 
-**Does the AI ever see the real names?** No. It only sees markers like `[Person 1 · K7Q2]`.
+**Sieht die KI jemals die echten Namen?** Nein. Sie sieht nur Markierungen wie `[Person 1 · K7Q2]`.
 
-**Does Mascoro need the internet or an account?** No. Everything, including the name recognition model, runs on your computer.
+**Braucht Mascoro Internet oder ein Konto bei einem Anbieter?** Nein. Alles, auch das Modell für die Namenserkennung, läuft lokal.
 
-**Which AI can I use?** Any — ChatGPT, Microsoft Copilot, Claude, Gemini, a local model. Mascoro only works with text you copy and paste.
+**Welche KI kann ich nutzen?** Jede – ChatGPT, Microsoft Copilot, Claude, Gemini, ein lokales Modell. Mascoro arbeitet mit Text,
+den du kopierst und einfügst.
 
-## Documentation (German)
+## Dokumentation
 
-- [User guide](docs/handbuch/benutzer.md) · [Admin guide](docs/handbuch/admin.md) · [Installation](docs/handbuch/installation.md)
-- [Architecture](docs/architecture.md) · [Security concept](docs/security-concept.md) · [Threat model](docs/threat-model.md)
-- [Compliance matrix](docs/compliance/compliance-matrix.md) · [DPIA template](docs/compliance/dsfa-vorlage.md)
+- [Handbuch für Bearbeiter](docs/handbuch/benutzer.md) · [Handbuch für Admins](docs/handbuch/admin.md) · [Installation](docs/handbuch/installation.md)
+- [Architektur](docs/architecture.md) · [Sicherheitskonzept](docs/security-concept.md) · [Bedrohungsmodell](docs/threat-model.md)
+- [Compliance-Matrix](docs/compliance/compliance-matrix.md) · [Vorlage Datenschutz-Folgenabschätzung](docs/compliance/dsfa-vorlage.md)
 
-## Contributing
+## Mitmachen
 
-Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: please follow [SECURITY.md](SECURITY.md)
-instead of opening a public issue.
+Fehlermeldungen und Verbesserungen sind willkommen – siehe [CONTRIBUTING.md](CONTRIBUTING.md). Sicherheitslücken bitte nach
+[SECURITY.md](SECURITY.md) melden, nicht als öffentliches Issue.
 
-## License
+## Lizenz
 
-[MIT](LICENSE). Third-party components and their licenses: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[MIT](LICENSE). Mitgelieferte Fremdkomponenten und ihre Lizenzen: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

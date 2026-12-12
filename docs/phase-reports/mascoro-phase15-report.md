@@ -25,7 +25,7 @@ Dieser Bericht ist zugleich die **Abschlussprüfung nach Masterplan** (Sicherhei
 
 - **Bilder entstehen aus der echten Oberfläche** (Headless-Test, 17 Bildschirme × 3 Stile) — nach jeder Änderung neu erzeugbar.
   Vorführ-GIF, Vorschaubild, Webseiten-Bilder und `llms-full.txt` baut `scripts/make-media.py` (Python + Pillow) daraus.
-- **README auf Englisch** (Reichweite), vollständige deutsche Fassung `README.de.md`; Handbücher auf Deutsch wie die Oberfläche.
+- **README und Webseite zuerst auf Deutsch** (seit v1.0.1, Entscheidung JMX: englische Startseite mit deutschen Bildschirmfotos wirkte widersprüchlich); englische Fassung `README.en.md` bzw. `/en/` sagt offen „user interface is currently German“. Handbücher auf Deutsch wie die Oberfläche.
 - **Webseite** `docs/site/` über einen eigenen Pages-Workflow: zwei statische Seiten (EN/DE), JSON-LD `SoftwareApplication` + `FAQPage`,
   `sitemap.xml`, `robots.txt`. Sie lädt **nichts** von fremden Servern (Test) — passend zum Datenschutz-Versprechen.
 - **Sicherheitsmeldungen über GitHubs private Meldefunktion** statt einer E-Mail-Adresse — nichts Persönliches im Repo.
@@ -95,7 +95,7 @@ Neu in Phase 15 und geprüft:
 ## 8. Neue und geänderte Dateien (15g)
 
 - Neu: `docs/handbuch/{benutzer,admin,installation,veroeffentlichen}.md`, `docs/handbuch/beispiel-paket.json`, `docs/handbuch/bilder/` (51 PNG + GIF),
-  `README.md`, `README.de.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, `CITATION.cff`, `llms.txt`, `llms-full.txt`,
+  `README.md`, `README.en.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, `CITATION.cff`, `llms.txt`, `llms-full.txt`,
   `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/workflows/pages.yml`, `docs/site/**`, `scripts/make-media.py`,
   `Directory.Build.props`, `AboutViewModel`, `AboutView`, `tests/Mascoro.Integration.Tests/DocumentationTests.cs`
 - Geändert: `SettingsViewModel` (Reiter), `UiText.resx`, `App.axaml` (`Button.link`), `SettingsView` (Umbruch), `SqliteLearnedTerms` +
