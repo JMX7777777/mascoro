@@ -47,7 +47,12 @@ jobs:
       - name: Tests (ohne Rauchtest — braucht einen Bildschirm)
         # --blame-crash: stürzt ein Testprozess ab, steht in Sequence_*.xml, welcher Test zuletzt lief.
         # MASCORO_FUZZ_TRACE: der Fuzzing-Test legt die gerade geprüfte Datei ab — nach einem Absturz ist sie die Spur.
-        run: dotnet test Mascoro.sln -c Release --filter "Category!=Smoke" --blame-crash --results-directory TestResults
+        # KI-Tests getrennt: Auf Prozessoren mit AMX (z. B. Intel Xeon 6975P) nutzt die KI-Laufzeit AMX; danach stürzt .NET
+        # beim Umwandeln eines Speicherzugriffsfehlers in eine NullReferenceException ab (PDFsharp, kaputte PDF im Fuzzing) —
+        # ein Fehler der Laufzeit, nicht von Mascoro. Getrennte Prozesse = verlässliche Tests. Details: Bericht P11.
+        run: |
+          dotnet test Mascoro.sln -c Release --filter "Category!=Smoke&Category!=Model" --blame-crash --results-directory TestResults
+          dotnet test Mascoro.sln -c Release --filter "Category=Model" --blame-crash --results-directory TestResults
         env:
           MASCORO_FUZZ_TRACE: ${{ github.workspace }}/TestResults/fuzz
       - name: Absturz-Protokoll sichern

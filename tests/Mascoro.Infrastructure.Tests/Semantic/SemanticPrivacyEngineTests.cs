@@ -24,10 +24,10 @@ public sealed class SemanticPrivacyEngineTests
         // Die native Sitzung darf dann erst nach der letzten Rechnung freigegeben werden, sonst stürzt der Prozess ab.
         var engine = new SemanticPrivacyEngine();
         await engine.AnalyzeContextAsync(Doc("Kazimierz Wróblewski"));   // Modell laden
-        var text = string.Join(" ", Enumerable.Repeat("Gestern hat Kazimierz Wróblewski die Anlage abgenommen.", 600));
+        var text = string.Join(" ", Enumerable.Repeat("Gestern hat Kazimierz Wróblewski die Anlage abgenommen.", 120));
 
         var running = engine.AnalyzeContextAsync(Doc(text));
-        await Task.Delay(200);
+        await Task.Delay(30);
         engine.Dispose();
         var result = await running;
 

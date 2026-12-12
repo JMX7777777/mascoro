@@ -8,6 +8,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - macOS: the menu bar shows “Mascoro” instead of “Avalonia Application”.
 - Release build: the macOS disk image is retried when macOS reports the device as busy.
 - Closing Mascoro during an analysis could crash it: the AI model is now freed only after the last running analysis.
+- Release tests: AI tests run in a separate process. On Linux with Intel AMX processors the .NET runtime crashed after AI use when converting a null access into an exception (known limitation, see report P11).
 
 ### Changed
 - README and website now start in German, like the program and its screenshots; the English version says so openly.

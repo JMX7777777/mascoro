@@ -91,6 +91,7 @@ Neu in Phase 15 und geprüft:
 | P8 | Oberfläche nur Deutsch | gering | README/Webseite sagen es; Übersetzung über `UiText.resx` vorbereitet |
 | P9 | Alte Einstellungen zurückspielen (Sicherung) setzt auch Paketwahl zurück | gering | gewollt (ganzer Stand); Protokoll zeigt `VaultRestored` |
 | P10 | Bilder im Handbuch zeigen Beispieldaten aus Tests — Oberflächenänderung ohne neue Bilder macht sie alt | gering | Anzahl/Stile per Test geprüft; Neu-Erzeugen in der Betreuer-Checkliste |
+| P11 | **Linux auf Prozessoren mit AMX** (z. B. Intel Xeon 6975P): Hat die KI einmal gerechnet (ONNX nutzt AMX), stürzt .NET beim nächsten hardwareseitigen Nullzugriff ab, statt eine NullReferenceException zu werfen — nachgewiesen auf GitHub (KI + Fuzzing 15/16 Abstürze, getrennt 0/32; Absturz in PDFsharp `PdfPages.GetKids` bei kaputter PDF, Fehlerbehandlung in `libcoreclr`). Folge: Programm endet statt „Datei nicht lesbar“ (Fail-Closed bleibt, nichts wird geteilt). Windows/macOS/ARM nicht betroffen | niedrig | CI trennt KI-Tests; Datei-Leser in eigenem Prozess (Parser-Sandbox, O2) behebt es grundsätzlich; Meldung an .NET/ONNX Runtime |
 
 ## 8. Neue und geänderte Dateien (15g)
 
