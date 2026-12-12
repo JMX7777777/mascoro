@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             xmlns:ui="using:Mascoro.UI"
+             x:Class="Mascoro.UI.Views.AppearanceView" x:DataType="vm:AppearanceViewModel">
+    <StackPanel Spacing="12">
+        <TextBlock Text="{x:Static p:UiText.Appearance_Hint}" TextWrapping="Wrap" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+        <ListBox x:Name="StyleChoices" ItemsSource="{Binding Choices}" SelectedItem="{Binding Selected}" Background="Transparent">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate><WrapPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:StyleChoice">
+                    <StackPanel Width="168" Spacing="8" Margin="4">
+                        <!-- Vorschau-Kachel in den Farben des Stils -->
+                        <Border Height="96" CornerRadius="{Binding Preview.CardRadius, Converter={x:Static ui:RadiusConverter.Instance}}"
+                                Background="{Binding Preview.Background, Converter={x:Static ui:HexBrushConverter.Instance}}"
+                                BorderBrush="{DynamicResource MascoroLineBrush}" BorderThickness="1" ClipToBounds="True">
+                            <Grid ColumnDefinitions="40,*">
+                                <Border Background="{Binding Preview.Sidebar, Converter={x:Static ui:HexBrushConverter.Instance}}" />
+                                <StackPanel Grid.Column="1" Margin="10" Spacing="6">
+                                    <Border Height="8" Width="70" HorizontalAlignment="Left" CornerRadius="4"
+                                            Background="{Binding Preview.Text, Converter={x:Static ui:HexBrushConverter.Instance}}" />
+                                    <Border Height="8" Width="50" HorizontalAlignment="Left" CornerRadius="4"
+                                            Background="{Binding Preview.MutedText, Converter={x:Static ui:HexBrushConverter.Instance}}" />
+                                    <Border Height="18" Width="60" HorizontalAlignment="Left" Margin="0,6,0,0"
+                                            CornerRadius="{Binding Preview.ButtonRadius, Converter={x:Static ui:RadiusConverter.Instance}}"
+                                            Background="{Binding Preview.Accent, Converter={x:Static ui:HexBrushConverter.Instance}}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Description}" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </StackPanel>
+</UserControl>

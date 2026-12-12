@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mascoro.Core\Mascoro.Core.csproj" />
+    <ProjectReference Include="..\..\src\Mascoro.Application\Mascoro.Application.csproj" />
+    <ProjectReference Include="..\..\src\Mascoro.Infrastructure\Mascoro.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Mascoro.Security\Mascoro.Security.csproj" />
+    <!-- Phase 15: nur Bau-Reihenfolge — OfflineGuaranteeTests liest die gebaute Oberfläche (frischer Ordner, GitHub Actions) -->
+    <ProjectReference Include="..\..\src\Mascoro.UI\Mascoro.UI.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+    <PackageReference Include="FluentAssertions" Version="7.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Prüfkataloge 1–3 (verknüpft, nicht kopiert) für die Messung des Angriffstests -->
+    <Compile Include="..\Mascoro.Infrastructure.Tests\Detection\AnnotatedText.cs" Link="Catalogs\AnnotatedText.cs" />
+    <Compile Include="..\Mascoro.Infrastructure.Tests\Detection\DsgvoCatalog.cs" Link="Catalogs\DsgvoCatalog.cs" />
+    <Compile Include="..\Mascoro.Infrastructure.Tests\Detection\DvgwCatalog.cs" Link="Catalogs\DvgwCatalog.cs" />
+    <Compile Include="..\Mascoro.Infrastructure.Tests\Detection\HoldoutCatalog.cs" Link="Catalogs\HoldoutCatalog.cs" />
+    <Compile Include="..\Mascoro.Infrastructure.Tests\Semantic\SemanticCatalog.cs" Link="Catalogs\SemanticCatalog.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Künstlicher Scan aus Phase 7 (verknüpft) für den Pipeline-Test mit Texterkennung -->
+    <None Include="..\Mascoro.Infrastructure.Tests\Ocr\Fixtures\pruefprotokoll_300dpi.png" Link="Fixtures\pruefprotokoll_300dpi.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

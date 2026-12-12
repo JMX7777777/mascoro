@@ -1,0 +1,76 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             xmlns:views="using:Mascoro.UI.Views"
+             x:Class="Mascoro.UI.Views.RecoveryView" x:DataType="vm:RecoveryViewModel">
+    <ScrollViewer>
+        <StackPanel Spacing="12" MaxWidth="720" HorizontalAlignment="Left">
+            <TextBlock Text="{x:Static p:UiText.Admin_Recovery_Title}" FontSize="28" FontWeight="SemiBold" />
+            <Border x:Name="HelpText" Background="{DynamicResource MascoroHelpBackgroundBrush}" CornerRadius="10" Padding="14,10">
+                <TextBlock Text="{x:Static p:UiText.Help_Recovery}" TextWrapping="Wrap" />
+            </Border>
+
+            <!-- Sichern -->
+            <TextBlock Text="{x:Static p:UiText.Admin_Backup_Title}" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock TextWrapping="Wrap"
+                       Text="{x:Static p:UiText.Admin_Backup_Hint}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBox x:Name="BackupPassword" Width="280" PlaceholderText="{x:Static p:UiText.Admin_Backup_Password}" PasswordChar="●" Text="{Binding BackupPassword}" />
+                <Button x:Name="BackupButton" Content="{x:Static p:UiText.Admin_Backup_Button}" Classes="accent" Command="{Binding BackupCommand}" />
+            </StackPanel>
+            <SelectableTextBlock x:Name="BackupMessage" Text="{Binding BackupMessage}" Foreground="{DynamicResource MascoroSuccessBrush}" TextWrapping="Wrap" IsVisible="{Binding BackupMessage, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <TextBlock x:Name="BackupError" Text="{Binding BackupError}" Foreground="{DynamicResource MascoroDangerBrush}" TextWrapping="Wrap" IsVisible="{Binding BackupError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+            <!-- Einspielen -->
+            <Border Height="1" Background="{DynamicResource MascoroLineBrush}" Margin="0,8" />
+            <views:RestoreView DataContext="{Binding Restore}" />
+
+            <!-- Notfallschlüssel -->
+            <Border Height="1" Background="{DynamicResource MascoroLineBrush}" Margin="0,8" />
+            <TextBlock Text="{x:Static p:UiText.Admin_Key_Title}" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock TextWrapping="Wrap"
+                       Text="{x:Static p:UiText.Admin_Key_Hint}" />
+            <TextBlock x:Name="KeyStatus" Text="{Binding KeyStatus}" TextWrapping="Wrap" Opacity="0.8" />
+            <TextBlock Text="{x:Static p:UiText.Admin_Key_CreateTitle}" FontWeight="SemiBold" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBox x:Name="KeyWitnessName" Width="200" PlaceholderText="{x:Static p:UiText.Admin_Key_WitnessName}" Text="{Binding WitnessName}" />
+                <TextBox Width="220" PlaceholderText="{x:Static p:UiText.Admin_Key_WitnessPassword}" PasswordChar="●" Text="{Binding WitnessPassword}" />
+                <Button x:Name="CreateKeyButton" Content="{x:Static p:UiText.Admin_Key_Create}" Command="{Binding CreateKeyCommand}" />
+            </StackPanel>
+            <Border x:Name="KeyParts" IsVisible="{Binding KeyVisible}" BorderBrush="{DynamicResource MascoroDangerBrush}" BorderThickness="2" CornerRadius="6" Padding="12">
+                <StackPanel Spacing="8">
+                    <TextBlock TextWrapping="Wrap" FontWeight="SemiBold"
+                               Text="{x:Static p:UiText.Admin_Key_NoteNow}" />
+                    <TextBlock Text="{x:Static p:UiText.Admin_Key_Part1}" />
+                    <SelectableTextBlock x:Name="KeyPart1" Text="{Binding KeyPart1}" FontFamily="Consolas,Menlo,DejaVu Sans Mono,monospace" FontSize="16" />
+                    <TextBlock Text="{x:Static p:UiText.Admin_Key_Part2}" />
+                    <SelectableTextBlock x:Name="KeyPart2" Text="{Binding KeyPart2}" FontFamily="Consolas,Menlo,DejaVu Sans Mono,monospace" FontSize="16" />
+                    <Button Content="{x:Static p:UiText.Admin_Key_Noted}" Command="{Binding KeyNotedCommand}" />
+                </StackPanel>
+            </Border>
+            <TextBlock Text="{x:Static p:UiText.Admin_Rescue_Title}" FontWeight="SemiBold" />
+            <TextBox PlaceholderText="{x:Static p:UiText.Admin_Rescue_Name}" Text="{Binding RescueName}" />
+            <TextBox PlaceholderText="{x:Static p:UiText.Admin_Rescue_Password}" PasswordChar="●" Text="{Binding RescuePassword}" />
+            <TextBox PlaceholderText="{x:Static p:UiText.Admin_Rescue_Repeat}" PasswordChar="●" Text="{Binding RescuePasswordRepeat}" />
+            <TextBox PlaceholderText="{x:Static p:UiText.Admin_Rescue_Part1}" Text="{Binding RescuePart1}" />
+            <TextBox PlaceholderText="{x:Static p:UiText.Admin_Rescue_Part2}" Text="{Binding RescuePart2}" />
+            <Button x:Name="RescueButton" Content="{x:Static p:UiText.Admin_Rescue_Button}" Command="{Binding RescueCommand}" />
+            <TextBlock x:Name="KeyMessage" Text="{Binding KeyMessage}" Foreground="{DynamicResource MascoroSuccessBrush}" TextWrapping="Wrap" IsVisible="{Binding KeyMessage, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <TextBlock x:Name="KeyError" Text="{Binding KeyError}" Foreground="{DynamicResource MascoroDangerBrush}" TextWrapping="Wrap" IsVisible="{Binding KeyError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+            <!-- Aufbewahrungsfrist -->
+            <Border Height="1" Background="{DynamicResource MascoroLineBrush}" Margin="0,8" />
+            <TextBlock Text="{x:Static p:UiText.Admin_Retention_Title}" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock TextWrapping="Wrap"
+                       Text="{x:Static p:UiText.Admin_Retention_Hint}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <NumericUpDown x:Name="RetentionDays" Value="{Binding RetentionDays}" Minimum="1" Maximum="3650" Increment="1" FormatString="0" Width="160" />
+                <TextBlock Text="{x:Static p:UiText.Admin_Retention_Days}" VerticalAlignment="Center" />
+                <Button x:Name="SaveRetentionButton" Content="{x:Static p:UiText.Admin_Retention_Save}" Command="{Binding SaveRetentionCommand}" />
+            </StackPanel>
+            <TextBlock x:Name="RetentionMessage" Text="{Binding RetentionMessage}" Foreground="{DynamicResource MascoroSuccessBrush}" TextWrapping="Wrap" IsVisible="{Binding RetentionMessage, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <TextBlock Text="{Binding RetentionError}" Foreground="{DynamicResource MascoroDangerBrush}" TextWrapping="Wrap" IsVisible="{Binding RetentionError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Phase 14: alle Sicherheitsregeln der .NET-Codeanalyse (CA2100, CA3075, CA5350 …) — Verstöße brechen den Build ab -->
+    <AnalysisModeSecurity>All</AnalysisModeSecurity>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mascoro.Infrastructure.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mascoro.Core\Mascoro.Core.csproj" />
+    <ProjectReference Include="..\Mascoro.Application\Mascoro.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="libphonenumber-csharp" Version="9.0.44" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+    <!-- Dateien lesen/bereinigen (Phase 4) — alle plattformunabhängig, nur verwaltete Bibliotheken -->
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.5.1" />
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+    <PackageReference Include="MimeKit.Core" Version="5.0.0" />
+    <!-- Outlook-.msg-Container (Compound File); MPL-2.0, unverändert genutzt -->
+    <PackageReference Include="OpenMcdf" Version="3.4.0" />
+    <!-- ACHTUNG: bei 6.2.4 bleiben — ab 6.5.0 steht PDFsharp unter AGPL-3.0 (6.2.x: MIT). -->
+    <!-- Sicherheit: PDFsharp 6.2.4 zieht System.Security.Cryptography.Pkcs 8.0.1 nach (bekannte Lücken
+         GHSA-846f-f764-76mx „hoch“, GHSA-2fmv-rv2c-59x7). Abgesicherte Version erzwingen. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
+    <PackageReference Include="PDFsharp" Version="[6.2.4]" />
+    <!-- ONNX Runtime for local AI inference -->
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.21.0" />
+  </ItemGroup>
+
+</Project>

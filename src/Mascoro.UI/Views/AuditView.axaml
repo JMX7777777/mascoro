@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             x:Class="Mascoro.UI.Views.AuditView" x:DataType="vm:AuditViewModel">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Spacing="10" Margin="0,0,0,12">
+            <TextBlock Text="{x:Static p:UiText.Audit_Title}" FontSize="28" FontWeight="SemiBold" />
+            <Border x:Name="HelpText" Background="{DynamicResource MascoroHelpBackgroundBrush}" CornerRadius="10" Padding="14,10">
+                <TextBlock Text="{x:Static p:UiText.Help_Audit}" TextWrapping="Wrap" />
+            </Border>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="{x:Static p:UiText.Audit_From}" VerticalAlignment="Center" />
+                <CalendarDatePicker x:Name="FromDate" SelectedDate="{Binding FromDate}" />
+                <TextBlock Text="{x:Static p:UiText.Audit_To}" VerticalAlignment="Center" />
+                <CalendarDatePicker x:Name="ToDate" SelectedDate="{Binding ToDate}" />
+                <Button x:Name="LoadAuditButton" Content="{x:Static p:UiText.Audit_Show}" Command="{Binding LoadCommand}" />
+                <Button x:Name="ExportCsvButton" Content="{x:Static p:UiText.Audit_Export}" Command="{Binding ExportCsvCommand}" />
+            </StackPanel>
+            <TextBlock x:Name="ChainStatus" Text="{Binding ChainStatus}" FontWeight="SemiBold" TextWrapping="Wrap"
+                       Foreground="{DynamicResource MascoroSuccessBrush}" IsVisible="{Binding ChainIntact}" />
+            <TextBlock Text="{Binding ChainStatus}" FontWeight="SemiBold" TextWrapping="Wrap"
+                       Foreground="{DynamicResource MascoroDangerBrush}" IsVisible="{Binding !ChainIntact}" />
+            <TextBlock Text="{Binding Error}" Foreground="{DynamicResource MascoroDangerBrush}" TextWrapping="Wrap"
+                       IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <TextBlock Text="{Binding Notice}" TextWrapping="Wrap"
+                       IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+            <Border x:Name="ReportPanel" IsVisible="{Binding CanCreateReport}" Padding="12" CornerRadius="6"
+                    BorderThickness="1" BorderBrush="{DynamicResource MascoroLineBrush}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{x:Static p:UiText.Admin_ReportTitle}" FontSize="18" FontWeight="SemiBold" />
+                    <TextBlock TextWrapping="Wrap" Opacity="0.8"
+                               Text="{x:Static p:UiText.Admin_ReportHint}" />
+                    <TextBox x:Name="EarlierAnchor" Text="{Binding EarlierAnchor}" PlaceholderText="{x:Static p:UiText.Admin_ReportAnchor}" />
+                    <Button x:Name="CreateReportButton" Content="{x:Static p:UiText.Admin_ReportCreate}" Command="{Binding CreateReportCommand}" />
+                    <TextBlock Text="{Binding AnchorStatus}" TextWrapping="Wrap" FontWeight="SemiBold"
+                               IsVisible="{Binding AnchorStatus, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    <SelectableTextBlock x:Name="NewAnchor" Text="{Binding NewAnchor}" FontFamily="monospace" TextWrapping="Wrap"
+                                         IsVisible="{Binding NewAnchor, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </StackPanel>
+            </Border>
+            <TextBlock Text="{x:Static p:UiText.Audit_Empty}" Opacity="0.7" IsVisible="{Binding IsEmpty}" />
+        </StackPanel>
+
+        <ListBox x:Name="AuditList" ItemsSource="{Binding Entries}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:AuditRow">
+                    <Grid ColumnDefinitions="140,190,150,*">
+                        <TextBlock Text="{Binding Time}" Opacity="0.7" />
+                        <TextBlock Grid.Column="1" Text="{Binding Event}" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="2" Text="{Binding User}" />
+                        <TextBlock Grid.Column="3" Text="{Binding Details}" Opacity="0.8" TextTrimming="CharacterEllipsis" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</UserControl>

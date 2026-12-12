@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:ui="using:Mascoro.UI"
+             xmlns:controls="using:Mascoro.UI.Controls"
+             xmlns:p="using:Mascoro.Presentation"
+             x:Class="Mascoro.UI.Views.ShellView" x:DataType="vm:ShellViewModel">
+    <Grid ColumnDefinitions="240,*">
+        <Border Grid.Column="0" Background="{DynamicResource MascoroSidebarBrush}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="20,22,20,16">
+                    <controls:LogoMark x:Name="Logo" Width="30" Height="30" Foreground="{DynamicResource MascoroAccentBrush}" />
+                    <TextBlock Text="{x:Static p:UiText.App_Name}" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom" Margin="16" Spacing="8">
+                    <TextBlock Text="{Binding UserSummary}" Opacity="0.8" />
+                    <Button x:Name="SignOutButton" Content="{x:Static p:UiText.Shell_SignOut}" Command="{Binding SignOutCommand}" />
+                </StackPanel>
+                <ListBox x:Name="Navigation" Background="Transparent"
+                         ItemsSource="{Binding NavigationItems}" SelectedItem="{Binding SelectedItem}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:NavigationItem">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <ic:SymbolIcon Symbol="{Binding Section, Converter={x:Static ui:SectionIconConverter.Instance}}" FontSize="20" />
+                                <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+        <DockPanel Grid.Column="1" Margin="32,24">
+            <Border DockPanel.Dock="Top" Margin="0,0,0,12" Padding="12" CornerRadius="6"
+                    Background="{DynamicResource MascoroWarningBackgroundBrush}" BorderBrush="{DynamicResource MascoroWarningBrush}" BorderThickness="1"
+                    IsVisible="{Binding FailedAttemptsNotice, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <TextBlock Text="{Binding FailedAttemptsNotice}" TextWrapping="Wrap" />
+            </Border>
+            <TransitioningContentControl x:Name="PageHost" Content="{Binding CurrentPage}">
+                <TransitioningContentControl.PageTransition>
+                    <CrossFade Duration="0:0:0.2" />
+                </TransitioningContentControl.PageTransition>
+            </TransitioningContentControl>
+        </DockPanel>
+    </Grid>
+</UserControl>

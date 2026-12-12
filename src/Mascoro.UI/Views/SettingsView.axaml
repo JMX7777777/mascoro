@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             x:Class="Mascoro.UI.Views.SettingsView" x:DataType="vm:SettingsViewModel">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{x:Static p:UiText.Settings_Title}" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,12" />
+        <Border x:Name="HelpText" DockPanel.Dock="Top" Margin="0,0,0,12" Background="{DynamicResource MascoroHelpBackgroundBrush}" CornerRadius="10" Padding="14,10">
+            <TextBlock Text="{x:Static p:UiText.Help_Settings}" TextWrapping="Wrap" />
+        </Border>
+        <ListBox x:Name="SettingsTabs" DockPanel.Dock="Top" ItemsSource="{Binding Tabs}" SelectedItem="{Binding Selected}"
+                 Background="Transparent" Margin="0,0,0,16">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate><WrapPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:SettingsTab"><TextBlock Text="{Binding Title}" Margin="8,2" /></DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <ContentControl Content="{Binding Selected.Page}" />
+    </DockPanel>
+</UserControl>

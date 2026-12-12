@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             xmlns:controls="using:Mascoro.UI.Controls"
+             x:Class="Mascoro.UI.Views.OnboardingView" x:DataType="vm:OnboardingViewModel">
+    <UserControl.Styles>
+        <Style Selector="Ellipse.dot">
+            <Setter Property="Width" Value="10" />
+            <Setter Property="Height" Value="10" />
+            <Setter Property="Fill" Value="{DynamicResource MascoroLineBrush}" />
+        </Style>
+        <Style Selector="Ellipse.dot.current">
+            <Setter Property="Width" Value="26" />
+            <Setter Property="Fill" Value="{DynamicResource MascoroAccentBrush}" />
+        </Style>
+    </UserControl.Styles>
+    <ScrollViewer>
+        <Border MaxWidth="720" Margin="32" Padding="40,32" HorizontalAlignment="Center" VerticalAlignment="Center"
+                Background="{DynamicResource MascoroCardBrush}" CornerRadius="{DynamicResource MascoroCardRadius}"
+                BorderBrush="{DynamicResource MascoroLineBrush}" BorderThickness="1">
+            <StackPanel Spacing="20">
+                <!-- Schritt 1: Willkommen -->
+                <StackPanel Spacing="16" IsVisible="{Binding IsWelcome}" HorizontalAlignment="Center">
+                    <controls:LogoMark x:Name="WelcomeLogo" Width="96" Height="96" HorizontalAlignment="Center"
+                                       Foreground="{DynamicResource MascoroAccentBrush}" />
+                    <TextBlock Text="{x:Static p:UiText.Onboarding_WelcomeTitle}" FontSize="30" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="{x:Static p:UiText.Onboarding_WelcomeText}" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="520"
+                               Foreground="{DynamicResource MascoroMutedTextBrush}" FontSize="15" />
+                </StackPanel>
+
+                <!-- Schritte 2 und 3 -->
+                <StackPanel Spacing="12" IsVisible="{Binding !IsWelcome}">
+                    <TextBlock x:Name="OnboardingTitle" FontSize="26" FontWeight="SemiBold" Text="{Binding Title}" />
+                    <ContentControl Content="{Binding CurrentPage}" />
+                </StackPanel>
+
+                <!-- Fortschritt + Zurück/Weiter -->
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Button x:Name="OnboardingBack" Content="{x:Static p:UiText.Onboarding_Back}" Command="{Binding BackCommand}"
+                            IsVisible="{Binding BackCommand.CanExecute}" />
+                    <ItemsControl x:Name="OnboardingDots" Grid.Column="1" ItemsSource="{Binding Dots}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6" /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:OnboardingDot">
+                                <Ellipse Classes="dot" Classes.current="{Binding IsCurrent}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button x:Name="OnboardingNext" Grid.Column="2" Classes="accent" Content="{x:Static p:UiText.Onboarding_Next}"
+                            Command="{Binding NextCommand}" IsVisible="{Binding NextCommand.CanExecute}" />
+                </Grid>
+                <Button x:Name="OnboardingRestore" Classes="link" HorizontalAlignment="Center" Content="{x:Static p:UiText.Onboarding_Restore}"
+                        Command="{Binding OpenRestoreCommand}" />
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>

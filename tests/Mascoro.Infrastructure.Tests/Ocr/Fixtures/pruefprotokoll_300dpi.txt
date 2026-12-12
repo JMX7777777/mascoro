@@ -1,0 +1,7 @@
+Prüfprotokoll Gas-Druckregelanlage nach DVGW G 495
+Station: GDRM Nordtor, Netzabschnitt HD-07
+Prüfer: Jonas Wennekamp, Stadtwerke Musterstadt GmbH
+Eingangsdruck: 4,2 bar   Ausgangsdruck: 23 mbar
+Sicherheitsabsperrventil (SAV) Ansprechdruck: 45 mbar
+Dichtheitsprüfung bestanden, Leckrate 0,3 l/h
+Nächste Prüfung: 14.08.2027

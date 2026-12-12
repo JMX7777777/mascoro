@@ -1,0 +1,17 @@
+# Zeilenenden im Repo einheitlich (LF); Shell-Skripte immer LF, sonst bricht Bash ab.
+* text=auto
+*.sh text eol=lf
+*.desktop text eol=lf
+*.template text eol=lf
+*.ps1 text eol=crlf
+*.iss text eol=crlf
+*.png binary
+*.gif binary
+*.ico binary
+*.icns binary
+*.bmp binary
+*.jpg binary
+*.tif binary
+*.pdf binary
+*.docx binary
+*.xlsx binary

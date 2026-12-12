@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Phase 14: alle Sicherheitsregeln der .NET-Codeanalyse (CA2100, CA3075, CA5350 …) — Verstöße brechen den Build ab -->
+    <AnalysisModeSecurity>All</AnalysisModeSecurity>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <!-- ViewModels ohne WinUI-Abhängigkeit, damit sie normal testbar sind.
+       Spricht nur mit dem Application-Layer (project-structure.md §6). -->
+  <ItemGroup>
+    <ProjectReference Include="..\Mascoro.Application\Mascoro.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+  </ItemGroup>
+
+  <!-- Phase 15c: alle Bildschirmtexte zentral (Deutsch), stark typisiert und öffentlich für x:Static im AXAML -->
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\UiText.resx">
+      <LogicalName>Mascoro.Presentation.UiText.resources</LogicalName>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Mascoro.Presentation</StronglyTypedNamespace>
+      <StronglyTypedClassName>UiText</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)UiText.Designer.cs</StronglyTypedFileName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+    <!-- Phase 15g: „Über Mascoro“ zeigt Lizenz und Fremdkomponenten aus genau diesen Dateien (eine Quelle) -->
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="Mascoro.Presentation.LICENSE" />
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="Mascoro.Presentation.THIRD-PARTY-NOTICES.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mascoro.Presentation.Tests" />
+    <InternalsVisibleTo Include="Mascoro.UI.Tests" />
+  </ItemGroup>
+
+</Project>

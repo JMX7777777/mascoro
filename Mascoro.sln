@@ -1,0 +1,94 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.0.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mascoro.Core", "src\Mascoro.Core\Mascoro.Core.csproj", "{A1B2C3D4-0001-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mascoro.Application", "src\Mascoro.Application\Mascoro.Application.csproj", "{A1B2C3D4-0002-0000-0000-000000000002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mascoro.Infrastructure", "src\Mascoro.Infrastructure\Mascoro.Infrastructure.csproj", "{A1B2C3D4-0003-0000-0000-000000000003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mascoro.Security", "src\Mascoro.Security\Mascoro.Security.csproj", "{A1B2C3D4-0004-0000-0000-000000000004}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mascoro.UI", "src\Mascoro.UI\Mascoro.UI.csproj", "{A1B2C3D4-0005-0000-0000-000000000005}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mascoro.Core.Tests", "tests\Mascoro.Core.Tests\Mascoro.Core.Tests.csproj", "{A1B2C3D4-0006-0000-0000-000000000006}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mascoro.Integration.Tests", "tests\Mascoro.Integration.Tests\Mascoro.Integration.Tests.csproj", "{A1B2C3D4-0007-0000-0000-000000000007}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mascoro.Security.Tests", "tests\Mascoro.Security.Tests\Mascoro.Security.Tests.csproj", "{7B069AD9-F775-4B60-95A3-1301EC2DB580}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mascoro.Presentation", "src\Mascoro.Presentation\Mascoro.Presentation.csproj", "{75A91058-43D1-40D2-9825-586FDD8A1D86}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mascoro.Presentation.Tests", "tests\Mascoro.Presentation.Tests\Mascoro.Presentation.Tests.csproj", "{F1214A25-FCA1-4B3B-84BA-B0648641EF48}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mascoro.UI.SmokeTests", "tests\Mascoro.UI.SmokeTests\Mascoro.UI.SmokeTests.csproj", "{9FD590FF-3DCF-4426-9447-E6F4548E2DDE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mascoro.UI.Tests", "tests\Mascoro.UI.Tests\Mascoro.UI.Tests.csproj", "{AFA82BA2-C2A8-46A3-8388-361AE5EAE603}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mascoro.Infrastructure.Tests", "tests\Mascoro.Infrastructure.Tests\Mascoro.Infrastructure.Tests.csproj", "{774D44ED-1DA1-4CCE-B2AB-F5E64E1EB6CB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A1B2C3D4-0001-0000-0000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-0001-0000-0000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-0001-0000-0000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-0001-0000-0000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1B2C3D4-0002-0000-0000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-0002-0000-0000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-0002-0000-0000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-0002-0000-0000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1B2C3D4-0003-0000-0000-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-0003-0000-0000-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-0003-0000-0000-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-0003-0000-0000-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1B2C3D4-0004-0000-0000-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-0004-0000-0000-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-0004-0000-0000-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-0004-0000-0000-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1B2C3D4-0005-0000-0000-000000000005}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-0005-0000-0000-000000000005}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-0005-0000-0000-000000000005}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-0005-0000-0000-000000000005}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1B2C3D4-0006-0000-0000-000000000006}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-0006-0000-0000-000000000006}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-0006-0000-0000-000000000006}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-0006-0000-0000-000000000006}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1B2C3D4-0007-0000-0000-000000000007}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-0007-0000-0000-000000000007}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-0007-0000-0000-000000000007}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-0007-0000-0000-000000000007}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7B069AD9-F775-4B60-95A3-1301EC2DB580}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7B069AD9-F775-4B60-95A3-1301EC2DB580}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7B069AD9-F775-4B60-95A3-1301EC2DB580}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7B069AD9-F775-4B60-95A3-1301EC2DB580}.Release|Any CPU.Build.0 = Release|Any CPU
+		{75A91058-43D1-40D2-9825-586FDD8A1D86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{75A91058-43D1-40D2-9825-586FDD8A1D86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{75A91058-43D1-40D2-9825-586FDD8A1D86}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{75A91058-43D1-40D2-9825-586FDD8A1D86}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F1214A25-FCA1-4B3B-84BA-B0648641EF48}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F1214A25-FCA1-4B3B-84BA-B0648641EF48}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F1214A25-FCA1-4B3B-84BA-B0648641EF48}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F1214A25-FCA1-4B3B-84BA-B0648641EF48}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9FD590FF-3DCF-4426-9447-E6F4548E2DDE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9FD590FF-3DCF-4426-9447-E6F4548E2DDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9FD590FF-3DCF-4426-9447-E6F4548E2DDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9FD590FF-3DCF-4426-9447-E6F4548E2DDE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AFA82BA2-C2A8-46A3-8388-361AE5EAE603}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AFA82BA2-C2A8-46A3-8388-361AE5EAE603}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AFA82BA2-C2A8-46A3-8388-361AE5EAE603}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AFA82BA2-C2A8-46A3-8388-361AE5EAE603}.Release|Any CPU.Build.0 = Release|Any CPU
+		{774D44ED-1DA1-4CCE-B2AB-F5E64E1EB6CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{774D44ED-1DA1-4CCE-B2AB-F5E64E1EB6CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{774D44ED-1DA1-4CCE-B2AB-F5E64E1EB6CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{774D44ED-1DA1-4CCE-B2AB-F5E64E1EB6CB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

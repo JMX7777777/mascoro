@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:common="using:Mascoro.Application.Common"
+             xmlns:ui="using:Mascoro.UI"
+             x:Class="Mascoro.UI.Views.AccountView" x:DataType="vm:AccountViewModel">
+    <ScrollViewer>
+        <StackPanel Spacing="12" MaxWidth="640" HorizontalAlignment="Left">
+            <TextBlock Text="{x:Static p:UiText.Account_Title}" FontSize="28" FontWeight="SemiBold" />
+            <Border x:Name="HelpText" Background="{DynamicResource MascoroHelpBackgroundBrush}" CornerRadius="10" Padding="14,10">
+                <TextBlock Text="{Binding Help}" TextWrapping="Wrap" />
+            </Border>
+            <TextBlock Text="{Binding Message}" Foreground="{DynamicResource MascoroSuccessBrush}" IsVisible="{Binding Message, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <TextBlock Text="{Binding Error}" Foreground="{DynamicResource MascoroDangerBrush}" TextWrapping="Wrap" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+            <StackPanel Spacing="8" IsVisible="{Binding IsAdmin}">
+                <ListBox x:Name="AccountList" ItemsSource="{Binding Accounts}" SelectedItem="{Binding SelectedAccount}" MaxHeight="220">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="common:AccountInfo">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <TextBlock Text="{Binding UserName}" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Role, Converter={x:Static ui:RoleTitleConverter.Instance}}" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <Button Content="{x:Static p:UiText.Account_Delete}" Command="{Binding DeleteCommand}" />
+
+                <TextBlock Text="{x:Static p:UiText.Account_New}" FontWeight="SemiBold" Margin="0,12,0,0" />
+                <TextBox PlaceholderText="{x:Static p:UiText.Account_UserName}" Text="{Binding NewUserName}" />
+                <TextBox PlaceholderText="{x:Static p:UiText.Account_Password}" PasswordChar="●" Text="{Binding NewPassword}" />
+                <TextBox PlaceholderText="{x:Static p:UiText.Account_PasswordRepeat}" PasswordChar="●" Text="{Binding NewPasswordRepeat}" />
+                <ComboBox x:Name="RoleSelector" ItemsSource="{Binding Roles}" SelectedItem="{Binding NewRole}" MinWidth="200">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate><TextBlock Text="{Binding Converter={x:Static ui:RoleTitleConverter.Instance}}" /></DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <StackPanel Spacing="8" IsVisible="{Binding NeedsWitness}">
+                    <TextBlock TextWrapping="Wrap" Text="{x:Static p:UiText.Account_WitnessHint}" />
+                    <TextBox PlaceholderText="{x:Static p:UiText.Account_WitnessName}" Text="{Binding WitnessName}" />
+                    <TextBox PlaceholderText="{x:Static p:UiText.Account_WitnessPassword}" PasswordChar="●" Text="{Binding WitnessPassword}" />
+                </StackPanel>
+                <Button Content="{x:Static p:UiText.Account_Create}" Classes="accent" Command="{Binding CreateCommand}" />
+            </StackPanel>
+
+            <TextBlock Text="{x:Static p:UiText.Account_ChangeTitle}" FontWeight="SemiBold" Margin="0,12,0,0" />
+            <TextBox PlaceholderText="{x:Static p:UiText.Account_CurrentPassword}" PasswordChar="●" Text="{Binding CurrentPassword}" />
+            <TextBox PlaceholderText="{x:Static p:UiText.Account_NewPassword}" PasswordChar="●" Text="{Binding ChangedPassword}" />
+            <TextBox PlaceholderText="{x:Static p:UiText.Account_NewPasswordRepeat}" PasswordChar="●" Text="{Binding ChangedPasswordRepeat}" />
+            <Button Content="{x:Static p:UiText.Account_ChangeButton}" Command="{Binding ChangePasswordCommand}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

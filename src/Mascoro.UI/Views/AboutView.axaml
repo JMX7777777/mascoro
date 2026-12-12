@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             xmlns:controls="using:Mascoro.UI.Controls"
+             x:Class="Mascoro.UI.Views.AboutView" x:DataType="vm:AboutViewModel">
+    <StackPanel Spacing="12" MaxWidth="720" HorizontalAlignment="Left">
+        <StackPanel Orientation="Horizontal" Spacing="14">
+            <controls:LogoMark Width="56" Height="56" Foreground="{DynamicResource MascoroAccentBrush}" />
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{x:Static p:UiText.App_Name}" FontSize="24" FontWeight="SemiBold" />
+                <TextBlock x:Name="AboutVersion" Text="{Binding VersionText}" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+            </StackPanel>
+        </StackPanel>
+        <Border x:Name="AboutHelpText" Background="{DynamicResource MascoroHelpBackgroundBrush}" CornerRadius="10" Padding="14,10">
+            <TextBlock Text="{x:Static p:UiText.Help_About}" TextWrapping="Wrap" />
+        </Border>
+        <TextBlock Text="{x:Static p:UiText.About_Components}" FontSize="16" FontWeight="SemiBold" />
+        <ItemsControl x:Name="AboutComponents" ItemsSource="{Binding Components}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:AboutComponent">
+                    <Grid ColumnDefinitions="*,120" Margin="0,3">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Name}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Purpose}" Foreground="{DynamicResource MascoroMutedTextBrush}" TextWrapping="Wrap" FontSize="12" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding License}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Expander Header="{x:Static p:UiText.About_LicenseTitle}">
+            <SelectableTextBlock x:Name="AboutLicense" Text="{Binding License}" TextWrapping="Wrap" FontSize="12" />
+        </Expander>
+    </StackPanel>
+</UserControl>

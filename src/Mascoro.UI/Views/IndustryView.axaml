@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             x:Class="Mascoro.UI.Views.IndustryView" x:DataType="vm:IndustryViewModel">
+    <StackPanel Spacing="12">
+        <Border x:Name="HelpText" Background="{DynamicResource MascoroHelpBackgroundBrush}" CornerRadius="10" Padding="14,10">
+            <TextBlock Text="{x:Static p:UiText.Industry_Help}" TextWrapping="Wrap" />
+        </Border>
+        <ItemsControl x:Name="IndustryChoices" ItemsSource="{Binding Choices}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><StackPanel Spacing="8" /></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:IndustryChoice">
+                    <CheckBox IsChecked="{Binding IsSelected}">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Description}" Foreground="{DynamicResource MascoroMutedTextBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </CheckBox>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

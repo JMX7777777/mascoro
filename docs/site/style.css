@@ -1,0 +1,30 @@
+:root { --ink:#111827; --muted:#4b5563; --bg:#f8fafc; --card:#fff; --line:#e5e7eb; --accent:#2563eb; --accent-ink:#fff; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink:#f3f4f6; --muted:#9ca3af; --bg:#0f1117; --card:#181b24; --line:#2a2f3b; --accent:#7c83ff; --accent-ink:#0f1117; }
+}
+* { box-sizing: border-box; }
+body { margin:0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+header { padding: 20px 0; display:flex; align-items:center; justify-content:space-between; }
+header .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; color:var(--ink); text-decoration:none; }
+header nav a { margin-left: 18px; color: var(--muted); text-decoration:none; }
+.hero { padding: 48px 0 24px; text-align:center; }
+.hero h1 { font-size: clamp(32px, 5vw, 52px); line-height:1.15; margin: 0 0 16px; }
+.hero p { font-size: 20px; color: var(--muted); max-width: 720px; margin: 0 auto 28px; }
+.btn { display:inline-block; padding: 12px 22px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); text-decoration:none; font-weight:600; margin: 4px; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.demo { margin: 36px auto 0; max-width: 880px; border-radius: 14px; overflow:hidden; border:1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+.demo img { display:block; width:100%; height:auto; }
+section { padding: 48px 0; }
+h2 { font-size: 30px; margin: 0 0 20px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.card h3 { margin: 0 0 8px; font-size: 19px; }
+.card p { margin: 0; color: var(--muted); }
+.shot { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); }
+table { width:100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow:hidden; }
+th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align:left; }
+details { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 12px; }
+summary { font-weight: 600; cursor: pointer; }
+footer { padding: 36px 0 48px; color: var(--muted); font-size: 15px; text-align:center; }

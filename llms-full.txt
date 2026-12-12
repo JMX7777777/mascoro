@@ -1,0 +1,650 @@
+<!-- Quelle: llms.txt -->
+# Mascoro
+
+> Mascoro is a free, open-source (MIT) desktop app for Windows, macOS and Linux that removes personal data (names, addresses, phone numbers, e-mail, bank details, customer and case numbers) from documents before they are pasted into ChatGPT, Microsoft Copilot or any other AI, and restores the real data in the AI's answer. Everything runs offline on the user's computer.
+
+Mascoro is meant for people who want to use AI with documents that contain personal data — offices, law firms, medical practices, utilities, public administration — while keeping to the GDPR. It replaces each value with a marker like `[Person 1 · K7Q2]`, stores the mapping encrypted (AES-256-GCM, Argon2id) on the device, checks the protected text with 27 re-identification attack patterns, and blocks sharing if a person could still be guessed. The user interface is in German.
+
+Key facts:
+- Input: Word, Excel, PDF, text, CSV, RTF, e-mail (.eml), scans (offline OCR with Tesseract). Output: plain text.
+- Detection: rules, a local multilingual BERT model (ONNX) for names, learned terms, industry packages (utilities, law firms, medical practices), user-defined terms.
+- Restoring tolerates small changes the AI makes to markers; it never guesses.
+- Roles with separate keys (editor, admin, read-only); the admin cannot restore real data. Tamper-evident audit log, encrypted backup, four-eyes restore, two-part emergency key.
+- No account, no cloud, no telemetry, no network access.
+- Limits: not guaranteed to find everything; the risk check is an estimate; images inside documents are not protected; installers are not code-signed.
+
+## Docs
+- [README](https://github.com/JMX7777777/mascoro/blob/main/README.md): overview, download, features, limits, FAQ
+- [User guide (German)](https://github.com/JMX7777777/mascoro/blob/main/docs/handbuch/benutzer.md): protect, check, share, restore
+- [Admin guide (German)](https://github.com/JMX7777777/mascoro/blob/main/docs/handbuch/admin.md): accounts, packages, backup, emergency key, retention
+- [Installation (German)](https://github.com/JMX7777777/mascoro/blob/main/docs/handbuch/installation.md): Windows, macOS, Linux, checksums
+- [Security concept](https://github.com/JMX7777777/mascoro/blob/main/docs/security-concept.md): cryptography and fail-closed design
+- [Compliance matrix](https://github.com/JMX7777777/mascoro/blob/main/docs/compliance/compliance-matrix.md): GDPR, NIS2, ISO 27001/27019 mapping
+
+## Optional
+- [Full description for language models](https://jmx7777777.github.io/mascoro/llms-full.txt)
+- [Releases](https://github.com/JMX7777777/mascoro/releases)
+- [Architecture](https://github.com/JMX7777777/mascoro/blob/main/docs/architecture.md)
+
+<!-- Quelle: README.md -->
+<p align="center">
+  <img src="src/Mascoro.UI/Assets/mascoro-128.png" alt="Mascoro logo" width="96">
+</p>
+
+<h1 align="center">Mascoro</h1>
+
+<p align="center"><b>Share documents with AI — without sharing personal data.</b></p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-informational">
+  <img alt="Works offline" src="https://img.shields.io/badge/works-100%25%20offline-success">
+  <a href="https://github.com/JMX7777777/mascoro/actions/workflows/release.yml"><img alt="Tests" src="https://github.com/JMX7777777/mascoro/actions/workflows/release.yml/badge.svg"></a>
+</p>
+
+<p align="center"><a href="README.de.md">🇩🇪 Deutsche Fassung</a></p>
+
+Mascoro replaces names, addresses, phone numbers, bank details and other personal data with markers like
+`[Person 1 · K7Q2]` **before** you paste a text into ChatGPT, Copilot or any other AI. When the answer comes back, Mascoro puts the
+real data back in — locally. Nothing leaves your computer.
+
+![Protect, check, share, get back](docs/handbuch/bilder/ablauf.gif)
+
+## Download
+
+| Windows | macOS | Linux |
+|---|---|---|
+| [Installer (.exe)](https://github.com/JMX7777777/mascoro/releases/latest) — x64 and ARM64, no admin rights needed | [Disk image (.dmg)](https://github.com/JMX7777777/mascoro/releases/latest) — Apple silicon and Intel | [.deb](https://github.com/JMX7777777/mascoro/releases/latest) or [AppImage](https://github.com/JMX7777777/mascoro/releases/latest) — x64 and ARM64 |
+
+The installers are not signed with a paid certificate, so Windows and macOS show a warning on first start —
+see the [installation guide](docs/handbuch/installation.md) (German) for the two clicks it takes. Checksums: `SHA256SUMS.txt` in every release.
+
+## How it works
+
+1. **Protect** – drop a Word, Excel, PDF, e-mail or scanned file into Mascoro. It finds personal data with rules **and** a small
+   local AI model, then attacks its own result to check whether someone could still guess who it is about.
+2. **Share** – copy the protected text into the AI of your choice and ask your question.
+3. **Get back** – paste the AI's answer. Mascoro restores the real names and numbers, even if the AI slightly changed a marker.
+
+The mapping between markers and real data is stored **encrypted on your computer** (AES-256-GCM, keys derived with Argon2id).
+
+## Why Mascoro
+
+| | Mascoro | Manual redaction | Cloud "PII filters" |
+|---|---|---|---|
+| Data stays on your device | ✔ | ✔ | ✘ |
+| Gets the real data back into the AI's answer | ✔ | ✘ | partly |
+| Checks the result for re-identification (27 attack patterns) | ✔ | ✘ | rarely |
+| Learns what you mark additionally | ✔ | ✘ | varies |
+| Industry packages (utilities, law firms, medical practices) + your own terms | ✔ | ✘ | varies |
+| Roles, tamper-evident audit log, four-eyes backup restore | ✔ | ✘ | varies |
+| Free and open source | ✔ | ✔ | rarely |
+
+## Features
+
+- Reads **Word, Excel, PDF, text, CSV, RTF, e-mail (.eml)** and **scans** (OCR with Tesseract, offline)
+- Three security levels: at most 10 %, 5 % or 1 % estimated chance to guess the person
+- **Roles**: editor (protects and restores), admin (accounts, backup — cannot restore real data), read-only
+- **Learns**: values you mark in addition are recognised automatically next time — forgotten after a year without a hit
+- **Industry packages** and **your own terms** with a live test line; import packages as JSON
+- **Tamper-evident audit log** with compliance report; **encrypted backup** with four-eyes restore and a two-part emergency key
+- Three looks: light, dark, warm — plus automatic
+- German user interface; documentation in German
+
+## Honest limits
+
+- Mascoro finds a lot, but **not guaranteed everything**. Look at the markers before sharing.
+- The re-identification check is an estimate, not a proof.
+- Images inside documents (photos, signatures) are not protected — text only. Output is plain text, not the original format.
+- No signed installers, no auto-update (by design: Mascoro never goes online).
+- Not a certification. The [compliance matrix](docs/compliance/compliance-matrix.md) maps GDPR, NIS2, ISO 27001/27019 requirements
+  to what Mascoro does — and what the operator still has to do.
+
+## FAQ
+
+**How can I use ChatGPT with customer data and stay GDPR compliant?**
+Remove the personal data before it leaves your organisation. Mascoro does that locally and gives you the real data back in the answer.
+You remain responsible for the processing — Mascoro is a tool, not legal advice.
+
+**Does the AI ever see the real names?** No. It only sees markers like `[Person 1 · K7Q2]`.
+
+**Does Mascoro need the internet or an account?** No. Everything, including the name recognition model, runs on your computer.
+
+**Which AI can I use?** Any — ChatGPT, Microsoft Copilot, Claude, Gemini, a local model. Mascoro only works with text you copy and paste.
+
+## Documentation (German)
+
+- [User guide](docs/handbuch/benutzer.md) · [Admin guide](docs/handbuch/admin.md) · [Installation](docs/handbuch/installation.md)
+- [Architecture](docs/architecture.md) · [Security concept](docs/security-concept.md) · [Threat model](docs/threat-model.md)
+- [Compliance matrix](docs/compliance/compliance-matrix.md) · [DPIA template](docs/compliance/dsfa-vorlage.md)
+
+## Contributing
+
+Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: please follow [SECURITY.md](SECURITY.md)
+instead of opening a public issue.
+
+## License
+
+[MIT](LICENSE). Third-party components and their licenses: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+<!-- Quelle: README.de.md -->
+<p align="center">
+  <img src="src/Mascoro.UI/Assets/mascoro-128.png" alt="Mascoro-Logo" width="96">
+</p>
+
+<h1 align="center">Mascoro</h1>
+
+<p align="center"><b>Dokumente mit KI teilen – ohne persönliche Daten zu teilen.</b></p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="Lizenz: MIT" src="https://img.shields.io/badge/Lizenz-MIT-blue"></a>
+  <img alt="Systeme" src="https://img.shields.io/badge/Systeme-Windows%20%7C%20macOS%20%7C%20Linux-informational">
+  <img alt="Offline" src="https://img.shields.io/badge/l%C3%A4uft-100%25%20offline-success">
+  <a href="https://github.com/JMX7777777/mascoro/actions/workflows/release.yml"><img alt="Tests" src="https://github.com/JMX7777777/mascoro/actions/workflows/release.yml/badge.svg"></a>
+</p>
+
+<p align="center"><a href="README.md">🇬🇧 English version</a></p>
+
+Mascoro ersetzt Namen, Adressen, Telefonnummern, Bankdaten und andere persönliche Angaben durch Markierungen wie
+`[Person 1 · K7Q2]`, **bevor** du einen Text in ChatGPT, Copilot oder eine andere KI einfügst. Kommt die Antwort zurück, setzt
+Mascoro die echten Angaben wieder ein – auf deinem Computer. Nichts verlässt das Gerät.
+
+![Schützen, prüfen, teilen, zurückholen](docs/handbuch/bilder/ablauf.gif)
+
+## Download
+
+| Windows | macOS | Linux |
+|---|---|---|
+| [Installer (.exe)](https://github.com/JMX7777777/mascoro/releases/latest) – x64 und ARM64, ohne Admin-Rechte | [Disk-Image (.dmg)](https://github.com/JMX7777777/mascoro/releases/latest) – Apple-Chip und Intel | [.deb](https://github.com/JMX7777777/mascoro/releases/latest) oder [AppImage](https://github.com/JMX7777777/mascoro/releases/latest) – x64 und ARM64 |
+
+Die Installer sind nicht mit einem gekauften Zertifikat signiert. Windows und macOS warnen deshalb beim ersten Start – wie es
+trotzdem geht, steht im [Installationshandbuch](docs/handbuch/installation.md). Prüfsummen: `SHA256SUMS.txt` in jedem Release.
+
+## So funktioniert es
+
+1. **Schützen** – Word-, Excel-, PDF-, E-Mail- oder Scan-Datei hineinziehen. Mascoro findet persönliche Angaben mit Regeln **und**
+   einem kleinen KI-Modell auf deinem Computer und greift danach sein eigenes Ergebnis an: Könnte man die Person noch erraten?
+2. **Teilen** – den geschützten Text in die KI deiner Wahl kopieren und die Frage stellen.
+3. **Zurückholen** – die Antwort der KI einfügen. Mascoro setzt die echten Namen und Nummern ein, auch wenn die KI eine Markierung
+   leicht verändert hat.
+
+Die Zuordnung zwischen Markierungen und echten Angaben liegt **verschlüsselt auf deinem Computer** (AES-256-GCM, Schlüssel aus Argon2id).
+
+## Warum Mascoro
+
+| | Mascoro | Von Hand schwärzen | „PII-Filter“ in der Cloud |
+|---|---|---|---|
+| Daten bleiben auf dem Gerät | ✔ | ✔ | ✘ |
+| Echte Angaben zurück in die KI-Antwort | ✔ | ✘ | teils |
+| Prüft das Ergebnis auf Wiedererkennbarkeit (27 Angriffsmuster) | ✔ | ✘ | selten |
+| Lernt, was du zusätzlich markierst | ✔ | ✘ | unterschiedlich |
+| Branchenpakete (Versorger, Kanzleien, Praxen) + eigene Begriffe | ✔ | ✘ | unterschiedlich |
+| Rollen, manipulationssicheres Protokoll, Sicherung nach Vier-Augen-Prinzip | ✔ | ✘ | unterschiedlich |
+| Kostenlos und quelloffen | ✔ | ✔ | selten |
+
+## Funktionen
+
+- Liest **Word, Excel, PDF, Text, CSV, RTF, E-Mail (.eml)** und **Scans** (Texterkennung mit Tesseract, offline)
+- Drei Sicherheitsstufen: höchstens 10 %, 5 % oder 1 % geschätzte Chance, die Person zu erraten
+- **Rollen**: Bearbeiter (schützt und holt zurück), Admin (Konten, Sicherung – kann nicht zurückholen), Nur lesen
+- **Lernt**: zusätzlich markierte Werte erkennt Mascoro beim nächsten Mal von selbst – vergessen nach einem Jahr ohne Treffer
+- **Branchenpakete** und **eigene Begriffe** mit Testzeile; Pakete als JSON einspielen
+- **Manipulationssicheres Protokoll** mit KRITIS-Bericht; **verschlüsselte Sicherung** mit Vier-Augen-Wiederherstellung und
+  zweiteiligem Notfallschlüssel
+- Drei Stile: Hell, Dunkel, Warm – dazu Automatisch
+
+## Ehrliche Grenzen
+
+- Mascoro findet viel, aber **nicht garantiert alles**. Schau dir die Markierungen vor dem Teilen an.
+- Die Prüfung auf Wiedererkennbarkeit ist eine Schätzung, kein Beweis.
+- Bilder in Dokumenten (Fotos, Unterschriften) werden nicht geschützt – nur Text. Ausgabe ist Text, nicht das Originalformat.
+- Keine signierten Installer, keine automatischen Updates (Absicht: Mascoro geht nie ins Internet).
+- Keine Zertifizierung. Die [Compliance-Matrix](docs/compliance/compliance-matrix.md) ordnet Anforderungen aus DSGVO, NIS2,
+  ISO 27001/27019 zu: was Mascoro leistet – und was der Betreiber selbst tun muss.
+
+## Häufige Fragen
+
+**Wie nutze ich ChatGPT DSGVO-konform mit Kundendaten?**
+Indem die persönlichen Angaben entfernt werden, bevor der Text das Haus verlässt. Mascoro macht das auf deinem Computer und setzt die
+echten Angaben in der Antwort wieder ein. Die Verantwortung für die Verarbeitung bleibt bei dir – Mascoro ist ein Werkzeug, keine
+Rechtsberatung.
+
+**Sieht die KI jemals die echten Namen?** Nein. Sie sieht nur Markierungen wie `[Person 1 · K7Q2]`.
+
+**Braucht Mascoro Internet oder ein Konto bei einem Anbieter?** Nein. Alles, auch das Modell für die Namenserkennung, läuft lokal.
+
+**Welche KI kann ich nutzen?** Jede – ChatGPT, Microsoft Copilot, Claude, Gemini, ein lokales Modell. Mascoro arbeitet mit Text,
+den du kopierst und einfügst.
+
+## Dokumentation
+
+- [Handbuch für Bearbeiter](docs/handbuch/benutzer.md) · [Handbuch für Admins](docs/handbuch/admin.md) · [Installation](docs/handbuch/installation.md)
+- [Architektur](docs/architecture.md) · [Sicherheitskonzept](docs/security-concept.md) · [Bedrohungsmodell](docs/threat-model.md)
+- [Compliance-Matrix](docs/compliance/compliance-matrix.md) · [Vorlage Datenschutz-Folgenabschätzung](docs/compliance/dsfa-vorlage.md)
+
+## Mitmachen
+
+Fehlermeldungen und Verbesserungen sind willkommen – siehe [CONTRIBUTING.md](CONTRIBUTING.md). Sicherheitslücken bitte nach
+[SECURITY.md](SECURITY.md) melden, nicht als öffentliches Issue.
+
+## Lizenz
+
+[MIT](LICENSE). Mitgelieferte Fremdkomponenten und ihre Lizenzen: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+<!-- Quelle: docs/handbuch/benutzer.md -->
+# Mascoro – Handbuch für Bearbeiter
+
+Mascoro ersetzt Namen, Adressen, Telefonnummern, Bankdaten und andere persönliche Angaben durch Markierungen wie
+`[Person 1 · K7Q2]`, **bevor** du einen Text mit einer KI wie ChatGPT oder Copilot teilst. Die Antwort der KI bekommst du danach
+mit den echten Angaben zurück. Alles passiert auf deinem Computer – Mascoro schickt nichts ins Internet.
+
+> Die Bilder zeigen den Stil „Hell“. In „Dunkel“ und „Warm“ sieht alles gleich aufgebaut aus.
+
+![Ablauf in vier Schritten](bilder/ablauf.gif)
+
+## Inhalt
+
+1. [Erster Start](#1-erster-start)
+2. [Anmelden](#2-anmelden)
+3. [Schützen in drei Schritten](#3-schützen-in-drei-schritten)
+4. [Zurückholen](#4-zurückholen)
+5. [Verlauf](#5-verlauf)
+6. [Einstellungen](#6-einstellungen)
+7. [Was Mascoro kann – und was nicht](#7-was-mascoro-kann--und-was-nicht)
+8. [Häufige Fragen](#8-häufige-fragen)
+
+## 1. Erster Start
+
+Beim allerersten Start führt dich Mascoro durch vier kurze Schritte:
+
+| Schritt | Was passiert |
+|---|---|
+| Willkommen | Kurze Erklärung, was Mascoro macht. |
+| Aussehen | Wähle „Hell“, „Dunkel“, „Warm“ oder „Automatisch“ (folgt deinem System). Die Wahl wirkt sofort. |
+| Branche | Optional: Gas & Wasser, Kanzlei oder Praxis. Namen, Adressen, Telefonnummern und Bankdaten schützt Mascoro ohnehin immer. |
+| Konten anlegen | Ein **Admin** und ein **Bearbeiter**, jeweils mit eigenem Passwort (mindestens 12 Zeichen). |
+
+![Willkommen](bilder/01-willkommen-hell.png)
+![Branche wählen](bilder/03-branche-hell.png)
+
+Hast du Mascoro schon einmal benutzt und eine Sicherung? Dann wähle unten **„Schon einmal benutzt? Aus Sicherung wiederherstellen …“**
+(siehe [Admin-Handbuch](admin.md#sicherung-einspielen)).
+
+## 2. Anmelden
+
+Jede Person meldet sich mit **eigenem** Namen und Passwort an. Was du darfst, hängt von deiner Rolle ab:
+
+| Rolle | Darf |
+|---|---|
+| **Bearbeiter** | Dokumente schützen, Antworten zurückholen, Verlauf, eigene Begriffe |
+| **Admin** | Konten, Protokoll, Sicherung, Branchenpakete – kann selbst **nicht** zurückholen |
+| **Nur lesen** | Verlauf ansehen |
+
+Nach 15 Minuten ohne Eingabe sperrt sich Mascoro von selbst. Nach mehreren falschen Passwörtern wartet Mascoro immer länger,
+bevor es den nächsten Versuch erlaubt.
+
+![Anmelden](bilder/04-anmelden-hell.png)
+
+## 3. Schützen in drei Schritten
+
+### Schritt 1 – Datei
+
+Ziehe eine Datei in das Fenster, wähle sie mit **„Datei auswählen …“** oder füge Text mit **„Text einfügen“** ein.
+Mascoro liest Word, Excel, PDF, Text, E-Mails (`.eml`) und Scans (Bilder, gescannte PDFs).
+
+![Schützen](bilder/05-schuetzen-hell.png)
+
+Unter **„Weitere Optionen“** wählst du die **Sicherheitsstufe**:
+
+| Stufe | Wofür | Höchstens … Chance, die Person zu erraten |
+|---|---|---|
+| Normal | die meisten Dokumente | 10 % |
+| Streng | vertrauliche Dokumente | 5 % |
+| Höchste Sicherheit | besonders schützenswerte Unterlagen | 1 % |
+
+In jeder Stufe sucht Mascoro **alles**; die Stufe entscheidet nur, wie streng die anschließende Prüfung ist.
+
+### Schritt 2 – Prüfen
+
+Mascoro markiert, was es gefunden hat, und prüft danach selbst, ob man die Person trotzdem noch erkennen könnte (etwa über
+Ort + Beruf). Fahre mit der Maus über eine Markierung, um zu sehen, was dahinter steckt – das siehst nur du.
+
+![Prüfen](bilder/06-pruefen-hell.png)
+
+- **„Sicher zum Teilen“** – du kannst weiter.
+- **„Hieran könnte man die Person noch erkennen“** – Mascoro zeigt Stellen mit **„auch schützen“**. Wähle sie aus und klicke
+  **„Schützen und neu prüfen“**. Eine eigene Stelle markierst du mit dem Feld **„Wort oder Zahl aus dem Dokument“** und **„Hinzufügen“**.
+  Gesperrt bleibt gesperrt – es gibt keinen Knopf „trotzdem teilen“.
+
+Was du zusätzlich schützt, **merkt sich Mascoro** und erkennt es künftig von selbst – auch mit Endung („Müllers“). Du siehst es
+unter Einstellungen → [Gelernte Begriffe](#gelernte-begriffe).
+
+### Schritt 3 – Teilen
+
+1. **„Geschützten Text kopieren“**
+2. In ChatGPT, Copilot oder eine andere KI einfügen und deine Frage stellen.
+3. Die Antwort der KI kopieren und **„Antwort zurückholen“**.
+
+![Teilen](bilder/07-teilen-hell.png)
+
+## 4. Zurückholen
+
+Füge die Antwort der KI ein und klicke **„Echte Angaben einsetzen“**. Mascoro erkennt am Code (z. B. `K7Q2`) automatisch, zu welchem
+Dokument die Antwort gehört.
+
+![Zurückholen](bilder/08-zurueckholen-hell.png)
+
+- Hat die KI eine Markierung leicht verändert (`[person 1 · k7q2]`, fehlende Klammer), repariert Mascoro sie und sagt es dir.
+- Ist eine Markierung so verändert, dass sie nicht mehr eindeutig ist, bricht Mascoro ab, statt zu raten.
+- Fehlt der Code ganz (`[Person 1]`), wähle das Dokument unter **„Zu welchem Dokument gehört die Antwort?“**.
+- **„Ergebnis kopieren“**: Die Zwischenablage wird nach 60 Sekunden geleert und der Text erscheint nicht im Zwischenablage-Verlauf.
+
+## 5. Verlauf
+
+Alle Texte, die du geschützt hast – so, wie sie an die KI gegangen sind, **ohne** echte Angaben. Der Admin legt fest, wie lange sie
+aufbewahrt werden (Standard 90 Tage).
+
+![Verlauf](bilder/09-verlauf-hell.png)
+
+## 6. Einstellungen
+
+![Einstellungen](bilder/10-einstellungen-hell.png)
+
+| Reiter | Inhalt |
+|---|---|
+| Aussehen | Stil wählen |
+| Mein Konto | eigenes Passwort ändern |
+| Mein Protokoll | was du wann gemacht hast (ohne Inhalte), als CSV speicherbar |
+| Gelernte Begriffe | was Mascoro sich gemerkt hat |
+| Branchenpakete | welche Pakete an sind (ändern kann nur der Admin) |
+| Eigene Begriffe | Begriffe, die in deinem Betrieb immer geschützt werden |
+| Über Mascoro | Version und Lizenzen |
+
+### Gelernte Begriffe
+
+Jeder Begriff mit Datum „gemerkt am“ und „zuletzt gesehen“. Mit **„Begriff löschen“** vergisst Mascoro ihn sofort. Was ein Jahr
+lang in keinem Text mehr vorkommt, vergisst Mascoro von selbst.
+
+![Gelernte Begriffe](bilder/11-gelernte-begriffe-hell.png)
+
+### Eigene Begriffe
+
+Für Dinge, die Mascoro nicht kennen kann – Projektnamen, Auftragsnummern, interne Kürzel:
+
+1. **Bezeichnung** eingeben, z. B. „Projekt“ oder „Auftrag“. So heißt die Markierung später: `[Auftrag 1 · K7Q2]`.
+2. Art wählen:
+   - **Wörter** – mit Komma getrennt, z. B. „Sonnenhof, Blaue Lagune“.
+   - **Nummer** – „beginnt mit `AU-` dann `5` Ziffern“.
+   - **Freier Ausdruck** – für Fachleute (regulärer Ausdruck; ohne Rückverweise und Vor-/Rückschau).
+3. In **„Ausprobieren“** einen Beispieltext eingeben – Mascoro zeigt sofort die Treffer.
+4. **„Hinzufügen“**.
+
+![Eigene Begriffe](bilder/13-eigene-begriffe-hell.png)
+
+## 7. Was Mascoro kann – und was nicht
+
+- Mascoro findet sehr viel, aber **nicht garantiert alles**. Schau dir im Schritt „Prüfen“ die Markierungen an, bevor du teilst.
+- Die Prüfung schätzt, wie leicht jemand die Person erraten könnte – eine Schätzung, kein Beweis.
+- Bilder in Dokumenten (z. B. Unterschriften, Fotos) werden nicht geschützt – nur Text.
+- Ausgabe ist immer **Text**, nicht das Originalformat.
+- Wer Mascoro benutzt, bleibt für die Weitergabe verantwortlich (DSGVO). Mascoro hilft dabei, ersetzt aber keine Datenschutzberatung.
+
+## 8. Häufige Fragen
+
+**Sieht die KI meine echten Daten?** Nein. Die KI sieht nur Markierungen wie `[Person 1 · K7Q2]`. Die Zuordnung zu den echten
+Angaben liegt verschlüsselt auf deinem Computer.
+
+**Braucht Mascoro Internet?** Nein. Auch die Namenserkennung (ein kleines KI-Modell) läuft auf deinem Computer.
+
+**Ich habe mein Passwort vergessen.** Der Admin kann dir ein neues Konto anlegen. Weiß *kein* Bearbeiter mehr sein Passwort, hilft der
+Notfallschlüssel (siehe [Admin-Handbuch](admin.md#notfallschlüssel)).
+
+**Warum darf der Admin nicht zurückholen?** Absicht: Wer Konten verwaltet, soll die echten Angaben nicht sehen können. Der Admin
+besitzt den Schlüssel dafür gar nicht.
+
+<!-- Quelle: docs/handbuch/admin.md -->
+# Mascoro – Handbuch für Admins
+
+Der Admin richtet Mascoro ein und hält es in Betrieb: Konten, Branchenpakete, Protokoll, Sicherung, Notfallschlüssel und Fristen.
+Der Admin kann **keine** Antworten zurückholen – er besitzt den Schlüssel dafür gar nicht (Rollentrennung).
+
+## Inhalt
+
+1. [Rollen und Schlüssel](#rollen-und-schlüssel)
+2. [Konten](#konten)
+3. [Branchenpakete](#branchenpakete)
+4. [Eigene Begriffe](#eigene-begriffe)
+5. [Protokoll und KRITIS-Bericht](#protokoll-und-kritis-bericht)
+6. [Sicherung](#sicherung)
+7. [Sicherung einspielen](#sicherung-einspielen)
+8. [Notfallschlüssel](#notfallschlüssel)
+9. [Fristen und Löschen](#fristen-und-löschen)
+10. [Betrieb – Checkliste](#betrieb--checkliste)
+
+## Rollen und Schlüssel
+
+Jedes Konto bekommt beim Anlegen nur die Schlüssel seiner Rolle, verpackt mit dem eigenen Passwort (Argon2id). Es gibt keinen
+Generalschlüssel.
+
+| Rolle | Schützen/Zurückholen | Konten | Pakete schalten | Eigene Begriffe | Protokoll | Sicherung | Verlauf |
+|---|---|---|---|---|---|---|---|
+| Admin | – | ✔ | ✔ | ✔ | alles | ✔ | ✔ |
+| Bearbeiter | ✔ | eigenes Passwort | ansehen | ✔ | eigene Einträge | – | ✔ |
+| Nur lesen | – | eigenes Passwort | – | – | – | – | ✔ |
+
+## Konten
+
+Navigation → **Konten**. Hier legst du Konten an, löschst sie und änderst dein eigenes Passwort.
+
+![Konten](bilder/15-konten-hell.png)
+
+- **Neuer Bearbeiter nur zu zweit:** Ein vorhandener Bearbeiter bestätigt mit Name und Passwort („Vier-Augen“). Nur er besitzt
+  die Schlüssel, die der neue Bearbeiter braucht.
+- Der letzte Admin und der letzte Bearbeiter lassen sich nicht löschen.
+- Passwörter: mindestens 12 Zeichen, nirgends sonst benutzt.
+
+## Branchenpakete
+
+Einstellungen → **Branchenpakete**. Der Grundschutz (Namen, Adressen, Telefonnummern, E-Mail, Bankdaten …) gilt immer. Pakete ergänzen
+Fachwissen:
+
+| Paket | Schützt zusätzlich |
+|---|---|
+| Gas & Wasser | Stationen, Leitungsabschnitte, Druckwerte, Zählernummern, Flurstücke |
+| Kanzlei | Aktenzeichen von Gerichten |
+| Praxis | Versichertennummern der Krankenkassen |
+
+![Branchenpakete](bilder/12-branchenpakete-hell.png)
+
+**Paket aus Datei hinzufügen …** spielt ein eigenes Paket (JSON, höchstens 1 MB) ein. Gleiche Kennung ersetzt die ältere Fassung.
+Beispiel (auch als Datei: [beispiel-paket.json](beispiel-paket.json)):
+
+```json
+{
+  "id": "steuerbuero",
+  "name": "Steuerbüro",
+  "version": "1.0",
+  "description": "Mandanten- und Steuernummern",
+  "entries": [
+    { "label": "Mandant", "kind": "pattern", "pattern": "\\bM-\\d{6}\\b", "hints": ["Mandant", "Mandantennr"] },
+    { "label": "Steuernummer", "kind": "pattern", "pattern": "\\b\\d{2,3}/\\d{3}/\\d{5}\\b" },
+    { "label": "Projekt", "kind": "words", "values": ["Sonnenhof", "Blaue Lagune"] }
+  ],
+  "neverRedact": ["AO", "UStG"]
+}
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `id` | Kleinbuchstaben, Ziffern, Bindestriche; nicht `gas-wasser`, `kanzlei`, `praxis` |
+| `label` | Bezeichnung in der Markierung, ein oder zwei Wörter, höchstens 30 Zeichen |
+| `kind` | `words` (feste Wörter, je ≥ 3 Zeichen) oder `pattern` (regulärer Ausdruck) |
+| `hints` | optional: Muster zählt nur, wenn eines dieser Wörter höchstens 40 Zeichen davor steht |
+| `neverRedact` | Kürzel, die mit Nummer nie geschützt werden (z. B. Normen „DIN 1988“) |
+
+Muster laufen mit einer Technik, die auch bei bösartigen Mustern nicht hängen bleibt (linear, mit Zeitlimit). Nicht erlaubt sind
+Rückverweise, Vor-/Rückschau und Muster, die leeren Text treffen; höchstens 500 Muster je Paket.
+
+Die Paketwahl ist **signiert** gespeichert. Verändert jemand sie außerhalb von Mascoro, bricht das Schützen mit einem Hinweis ab –
+dann eine Sicherung einspielen.
+
+## Eigene Begriffe
+
+Einstellungen → **Eigene Begriffe** – für Admin und Bearbeiter. Bedienung wie im [Benutzer-Handbuch](benutzer.md#eigene-begriffe).
+Im Protokoll steht nur „Eigene Begriffe: +1 Muster“, nie der Begriff selbst.
+
+## Protokoll und KRITIS-Bericht
+
+Navigation → **Protokoll**. Wer hat wann was gemacht – ohne Inhalte, ohne Dateinamen. Die Einträge sind verkettet und signiert;
+niemand kann sie unbemerkt ändern oder löschen.
+
+![Protokoll](bilder/16-protokoll-hell.png)
+
+- **Als CSV-Datei speichern** – enthält Benutzernamen, nur intern weitergeben.
+- **KRITIS-Bericht erstellen und speichern** – Kennzahlen des Zeitraums als HTML (im Browser als PDF druckbar).
+  Der Bericht enthält einen **Prüfanker**. Lege ihn mit dem Bericht ab und gib ihn beim nächsten Bericht ein: So fällt auf, wenn das
+  Protokoll zwischendurch abgeschnitten oder eine alte Sicherung eingespielt wurde.
+
+## Sicherung
+
+Navigation → **Sicherung**. Eine Datei mit allem (Zuordnungen, Konten, Protokoll, Verlauf, Einstellungen) – weiter verschlüsselt.
+
+![Sicherung](bilder/17-sicherung-hell.png)
+
+- Am besten auf einen USB-Stick, der danach **offline** verwahrt wird.
+- Die Quittung nennt Stand, Anzahl der Einträge und eine Prüfsumme (SHA-256) – mit der Sicherung ablegen.
+- Die Sicherung enthält die Konten mit ihren damaligen Passwörtern. Lege Löschfristen für alte Sicherungen fest.
+
+## Sicherung einspielen
+
+Auf dem Anmelde- oder Einführungsbildschirm: **„Aus Sicherung wiederherstellen …“**. Nur **zu zweit**: ein Admin und ein Bearbeiter,
+angemeldet mit ihren Passwörtern *aus der Sicherung*. Mascoro prüft die Sicherung vollständig, bevor es sie übernimmt; der alte Stand
+bleibt als `vault.db.pre-restore-<Zeit>` liegen.
+
+## Notfallschlüssel
+
+Für den Fall, dass **kein Bearbeiter** mehr sein Passwort weiß – sonst wären die Zuordnungen verloren.
+
+1. Sicherung → **Neuen Notfallschlüssel erstellen** – ein Bearbeiter bestätigt.
+2. Der Schlüssel hat **zwei Teile für zwei verschiedene Personen**. Sie werden nur dieses eine Mal angezeigt: ausdrucken oder
+   abschreiben und getrennt verwahren (z. B. zwei Tresore).
+3. Im Notfall: **„Notfall: neues Bearbeiter-Konto mit beiden Teilen anlegen“** – Admin + beide Teile.
+
+## Fristen und Löschen
+
+| Was | Frist | Einstellbar |
+|---|---|---|
+| Verlauf (geschützte Texte) | Standard 90 Tage, 1–3650 | Sicherung → Aufbewahrungsfrist |
+| Gelernte Begriffe | 365 Tage ohne Treffer | nein; einzeln löschbar (Bearbeiter) |
+| Zuordnungen nach einer Sperre | sofort gelöscht | – |
+| Protokoll | nie gelöscht | – |
+
+Gelöschtes wird in der Datenbank überschrieben (`secure_delete`).
+
+## Betrieb – Checkliste
+
+- [ ] Mindestens zwei Bearbeiter-Konten (Ausfall, Urlaub)
+- [ ] Notfallschlüssel erstellt, Teile getrennt verwahrt
+- [ ] Sicherung regelmäßig (z. B. wöchentlich) auf Offline-Datenträger, Wiederherstellung einmal geübt
+- [ ] Löschfristen für alte Sicherungen festgelegt
+- [ ] KRITIS-Bericht regelmäßig, Prüfanker abgelegt
+- [ ] Festplattenverschlüsselung des Geräts an (BitLocker, FileVault, LUKS)
+- [ ] Mehrfaktor-Anmeldung am Gerät bzw. im Firmennetz (Mascoro selbst hat keine)
+- [ ] Optional: ausgehende Verbindungen für Mascoro in der Firewall sperren. Mascoro braucht kein Netz; die Regel sichert
+      zusätzlich die mitgelieferten Fremdbausteine ab (Windows: „Windows Defender Firewall mit erweiterter Sicherheit“ →
+      Ausgehende Regeln → Programm `%LOCALAPPDATA%\Programs\Mascoro\Mascoro.UI.exe` → Verbindung blockieren)
+- [ ] Zwischenablage-Verlauf und -Synchronisierung per Richtlinie aus (Windows: Win+V-Verlauf, Cloud-Zwischenablage).
+      Mascoro bittet das System darum, fremde Verlaufs-Werkzeuge können das aber übergehen
+- [ ] Datenschutz-Folgenabschätzung: Vorlage `docs/compliance/dsfa-vorlage.md`
+- [ ] Prüf-Unterlagen: `docs/compliance/compliance-matrix.md` (DSGVO, NIS2, ISO 27001/27019, B3S)
+
+**Wo liegen die Daten?** Im App-Datenordner des Benutzers: Windows `%LOCALAPPDATA%\Mascoro`, macOS
+`~/Library/Application Support/Mascoro`, Linux `~/.local/share/Mascoro`. Deinstallieren lässt sie liegen (unter Windows nach Rückfrage).
+
+<!-- Quelle: docs/handbuch/installation.md -->
+# Mascoro installieren
+
+Mascoro ist kostenlos und läuft auf Windows, macOS und Linux (jeweils Intel/AMD und ARM). Die Installer enthalten das KI-Modell für
+die Namenserkennung – nach der Installation braucht Mascoro **kein Internet**.
+
+Download: Seite **Releases** des Projekts auf GitHub. Zu jeder Datei steht eine Prüfsumme in `SHA256SUMS.txt`.
+
+> **Warum warnt mein System?** Die Installer sind nicht mit einem gekauften Zertifikat signiert (Mascoro ist kostenlos). Windows
+> und macOS warnen deshalb beim ersten Start. Prüfe die Prüfsumme und folge den Schritten unten.
+
+## Prüfsumme kontrollieren (empfohlen)
+
+| System | Befehl |
+|---|---|
+| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.0.0-windows-x64-setup.exe -Algorithm SHA256` |
+| macOS | `shasum -a 256 Mascoro-1.0.0-macos-arm64.dmg` |
+| Linux | `sha256sum mascoro_1.0.0_amd64.deb` |
+
+Die Ausgabe muss mit der Zeile in `SHA256SUMS.txt` übereinstimmen.
+
+## Windows
+
+1. `Mascoro-<Version>-windows-x64-setup.exe` herunterladen (ARM-Geräte wie Surface Pro X: `…-arm64-setup.exe`).
+2. Doppelklicken. Erscheint **„Der Computer wurde durch Windows geschützt“** (SmartScreen):
+   **„Weitere Informationen“** → **„Trotzdem ausführen“**.
+3. Der Installer braucht **keine Administratorrechte**; er installiert nach `%LOCALAPPDATA%\Programs\Mascoro` und legt einen
+   Startmenü-Eintrag an.
+
+Die Texterkennung für Scans (Tesseract, mit deutschen Sprachdaten) ist enthalten.
+
+**Deinstallieren:** Einstellungen → Apps → Mascoro. Mascoro fragt danach, ob auch deine Daten gelöscht werden sollen –
+**Voreinstellung „Nein“**. Ohne Sicherung sind gelöschte Daten für immer verloren.
+
+## macOS
+
+1. `Mascoro-<Version>-macos-arm64.dmg` (Apple-Chip M1/M2/…) oder `…-macos-x64.dmg` (Intel) herunterladen.
+2. Öffnen und **Mascoro** in den Ordner **Programme** ziehen.
+3. Beim ersten Start meldet macOS, dass der Entwickler nicht verifiziert ist (Gatekeeper):
+   im Finder **Rechtsklick auf Mascoro → Öffnen → Öffnen**. Bei neueren macOS-Versionen alternativ:
+   Systemeinstellungen → Datenschutz & Sicherheit → **„Dennoch öffnen“**.
+4. Für Scans Tesseract über [Homebrew](https://brew.sh) installieren: `brew install tesseract tesseract-lang`.
+   Ohne Tesseract funktioniert alles außer Scans; Mascoro sagt dann, was fehlt.
+
+## Linux
+
+### Debian, Ubuntu, Linux Mint (.deb)
+
+```bash
+sudo apt install ./mascoro_1.0.0_amd64.deb      # ARM: mascoro_1.0.0_arm64.deb
+```
+
+`apt` installiert Tesseract mit deutschen Sprachdaten und die nötigen Bibliotheken automatisch. Start über das Anwendungsmenü oder
+mit `mascoro`. Entfernen: `sudo apt remove mascoro` (deine Daten in `~/.local/share/Mascoro` bleiben).
+
+### Andere Distributionen (AppImage)
+
+```bash
+chmod +x Mascoro-1.0.0-linux-x86_64.AppImage
+./Mascoro-1.0.0-linux-x86_64.AppImage
+```
+
+Für Scans Tesseract über die Paketverwaltung installieren, z. B. `sudo dnf install tesseract tesseract-langpack-deu` (Fedora) oder
+`sudo pacman -S tesseract tesseract-data-deu` (Arch). Manche Systeme brauchen für AppImages zusätzlich `libfuse2`.
+
+## Aktualisieren
+
+Neue Version einfach über die alte installieren. Deine Daten (Zuordnungen, Konten, Protokoll, Verlauf) bleiben erhalten. Vorher
+sicherheitshalber eine Sicherung erstellen (Admin → Sicherung).
+
+## Aus dem Quellcode bauen
+
+Voraussetzungen: [.NET SDK](https://dotnet.microsoft.com) in der Version aus `global.json`, Tesseract mit deutschen Sprachdaten.
+
+```bash
+git clone https://github.com/JMX7777777/mascoro.git
+cd mascoro
+bash scripts/download-models.sh          # Windows: powershell -File scripts\download-models.ps1
+dotnet run --project src/Mascoro.UI
+```
+
+Installer selbst bauen: `scripts/publish.ps1` (Windows, braucht Inno Setup 6) bzw. `bash scripts/publish.sh` (Linux/macOS).
+Tests: `dotnet test Mascoro.sln`.
+
+---
+
+Mascoro selbst veröffentlichen (für Betreuer): [veroeffentlichen.md](veroeffentlichen.md).

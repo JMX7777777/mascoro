@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Plattformunabhängige Desktop-App (Avalonia): Windows, macOS, Linux -->
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Phase 14: alle Sicherheitsregeln der .NET-Codeanalyse (CA2100, CA3075, CA5350 …) — Verstöße brechen den Build ab -->
+    <AnalysisModeSecurity>All</AnalysisModeSecurity>
+    <Deterministic>true</Deterministic>
+    <RootNamespace>Mascoro.UI</RootNamespace>
+    <!-- Nur unter Windows ausgewertet (asInvoker, keine Admin-Rechte) -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Programm-Symbol unter Windows (Explorer, Taskleiste) -->
+    <ApplicationIcon>Assets\mascoro.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mascoro.Core\Mascoro.Core.csproj" />
+    <ProjectReference Include="..\Mascoro.Application\Mascoro.Application.csproj" />
+    <ProjectReference Include="..\Mascoro.Infrastructure\Mascoro.Infrastructure.csproj" />
+    <ProjectReference Include="..\Mascoro.Security\Mascoro.Security.csproj" />
+    <ProjectReference Include="..\Mascoro.Presentation\Mascoro.Presentation.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <!-- Schrift + Symbole mitgeliefert, damit sie auf jedem System gleich aussehen -->
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+    <PackageReference Include="FluentIcons.Avalonia" Version="2.1.345" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+  </ItemGroup>
+
+</Project>

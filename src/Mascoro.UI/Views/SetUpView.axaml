@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             x:Class="Mascoro.UI.Views.SetUpView" x:DataType="vm:SetUpViewModel">
+    <StackPanel Spacing="12">
+        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MascoroMutedTextBrush}" Text="{x:Static p:UiText.SetUp_Hint}" />
+        <Grid ColumnDefinitions="*,24,*">
+            <StackPanel Spacing="8">
+                <TextBlock Text="{x:Static p:UiText.SetUp_Admin}" FontWeight="SemiBold" />
+                <TextBox x:Name="AdminName" PlaceholderText="{x:Static p:UiText.Field_UserName}" Text="{Binding AdminName}" />
+                <TextBox x:Name="AdminPassword" PlaceholderText="{x:Static p:UiText.Field_Password}" PasswordChar="●" Text="{Binding AdminPassword}" />
+                <TextBox x:Name="AdminPasswordRepeat" PlaceholderText="{x:Static p:UiText.Field_PasswordRepeat}" PasswordChar="●" Text="{Binding AdminPasswordRepeat}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="8">
+                <TextBlock Text="{x:Static p:UiText.SetUp_Operator}" FontWeight="SemiBold" />
+                <TextBox x:Name="OperatorName" PlaceholderText="{x:Static p:UiText.Field_UserName}" Text="{Binding OperatorName}" />
+                <TextBox x:Name="OperatorPassword" PlaceholderText="{x:Static p:UiText.Field_Password}" PasswordChar="●" Text="{Binding OperatorPassword}" />
+                <TextBox x:Name="OperatorPasswordRepeat" PlaceholderText="{x:Static p:UiText.Field_PasswordRepeat}" PasswordChar="●" Text="{Binding OperatorPasswordRepeat}" />
+            </StackPanel>
+        </Grid>
+        <TextBlock Text="{Binding Error}" Foreground="{DynamicResource MascoroDangerBrush}" TextWrapping="Wrap"
+                   IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <Button x:Name="SetUpButton" Content="{x:Static p:UiText.SetUp_Button}" Classes="accent" HorizontalAlignment="Right" Command="{Binding SetUpCommand}" />
+    </StackPanel>
+</UserControl>

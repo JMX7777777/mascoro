@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             x:Class="Mascoro.UI.Views.LearnedTermsView" x:DataType="vm:LearnedTermsViewModel">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Spacing="12" MaxWidth="720" HorizontalAlignment="Left" Margin="0,0,0,12">
+            <TextBlock Text="{x:Static p:UiText.Learned_Title}" FontSize="20" FontWeight="SemiBold" />
+            <Border x:Name="LearnedHelpText" Background="{DynamicResource MascoroHelpBackgroundBrush}" CornerRadius="10" Padding="14,10">
+                <TextBlock Text="{x:Static p:UiText.Help_Learned}" TextWrapping="Wrap" />
+            </Border>
+            <TextBlock Text="{Binding Message}" Foreground="{DynamicResource MascoroSuccessBrush}" TextWrapping="Wrap"
+                       IsVisible="{Binding Message, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <TextBlock Text="{Binding Error}" Foreground="{DynamicResource MascoroDangerBrush}" TextWrapping="Wrap"
+                       IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <TextBlock x:Name="LearnedEmpty" Text="{x:Static p:UiText.Learned_Empty}" Foreground="{DynamicResource MascoroMutedTextBrush}"
+                       TextWrapping="Wrap" IsVisible="{Binding IsEmpty}" />
+            <Button x:Name="DeleteLearnedButton" Content="{x:Static p:UiText.Learned_Delete}" Command="{Binding DeleteCommand}" />
+        </StackPanel>
+        <ListBox x:Name="LearnedTermsList" ItemsSource="{Binding Terms}" SelectedItem="{Binding Selected}" MaxWidth="720" HorizontalAlignment="Left">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:LearnedTermRow">
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="{Binding Value}" FontWeight="SemiBold" />
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="{x:Static p:UiText.Learned_LearnedOn}" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+                            <TextBlock Text="{Binding Learned}" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+                            <TextBlock Text="·" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+                            <TextBlock Text="{x:Static p:UiText.Learned_LastSeen}" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+                            <TextBlock Text="{Binding LastSeen}" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</UserControl>

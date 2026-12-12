@@ -1,0 +1,190 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:controls="using:Mascoro.UI.Controls"
+             x:Class="Mascoro.UI.Views.ProtectView" x:DataType="vm:ProtectViewModel">
+    <UserControl.Styles>
+        <Style Selector="Border.step">
+            <Setter Property="Padding" Value="14,6" />
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Background" Value="{DynamicResource MascoroSidebarBrush}" />
+        </Style>
+        <Style Selector="Border.step TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource MascoroMutedTextBrush}" />
+        </Style>
+        <Style Selector="Border.step.active">
+            <Setter Property="Background" Value="{DynamicResource MascoroAccentBrush}" />
+        </Style>
+        <Style Selector="Border.step.active TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource MascoroOnAccentBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Border.card">
+            <Setter Property="Padding" Value="20" />
+            <Setter Property="CornerRadius" Value="{DynamicResource MascoroCardRadius}" />
+            <Setter Property="Background" Value="{DynamicResource MascoroCardBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MascoroLineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Border.appear">
+            <Setter Property="Transitions">
+                <Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.2" /></Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border.appear[IsVisible=False]"><Setter Property="Opacity" Value="0" /></Style>
+        <Style Selector="Border.appear[IsVisible=True]"><Setter Property="Opacity" Value="1" /></Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <StackPanel Spacing="16" MaxWidth="900">
+            <TextBlock Text="{x:Static p:UiText.Protect_Title}" FontSize="28" FontWeight="SemiBold" />
+            <Border x:Name="HelpText" Classes="help" Background="{DynamicResource MascoroHelpBackgroundBrush}" CornerRadius="10" Padding="14,10">
+                <TextBlock Text="{x:Static p:UiText.Help_Protect}" TextWrapping="Wrap" />
+            </Border>
+
+            <!-- Schritt-Anzeige -->
+            <StackPanel x:Name="StepIndicator" Orientation="Horizontal" Spacing="8">
+                <Border Classes="step" Classes.active="{Binding IsFileStep}"><TextBlock Text="{x:Static p:UiText.Protect_StepFile}" /></Border>
+                <Border Classes="step" Classes.active="{Binding IsCheckStep}"><TextBlock Text="{x:Static p:UiText.Protect_StepCheck}" /></Border>
+                <Border Classes="step" Classes.active="{Binding IsShareStep}"><TextBlock Text="{x:Static p:UiText.Protect_StepShare}" /></Border>
+            </StackPanel>
+
+            <!-- Schritt 1: Datei -->
+            <Border x:Name="DropZone" Classes="card appear" IsVisible="{Binding IsFileStep}" DragDrop.AllowDrop="True"
+                    BorderBrush="{DynamicResource MascoroAccentBrush}" BorderThickness="2" Padding="32">
+                <StackPanel Spacing="12" HorizontalAlignment="Center">
+                    <ic:SymbolIcon Symbol="DocumentArrowUp" FontSize="48" Foreground="{DynamicResource MascoroAccentBrush}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{x:Static p:UiText.Protect_DropHint}" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="{x:Static p:UiText.Protect_DropOr}" Foreground="{DynamicResource MascoroMutedTextBrush}" HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                        <Button x:Name="ChooseFileButton" Classes="accent" Content="{x:Static p:UiText.Protect_ChooseFile}" Command="{Binding ChooseFileCommand}" />
+                        <Button x:Name="PasteTextButton" Content="{x:Static p:UiText.Protect_PasteText}" Command="{Binding PasteTextCommand}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                        <ic:SymbolIcon Symbol="LockClosed" FontSize="16" Foreground="{DynamicResource MascoroSuccessBrush}" />
+                        <TextBlock x:Name="LocalHint" Text="{x:Static p:UiText.Protect_LocalHint}" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+                    </StackPanel>
+                    <TextBlock Text="{x:Static p:UiText.Protect_Formats}" Foreground="{DynamicResource MascoroMutedTextBrush}" FontSize="12" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" />
+            <TextBlock x:Name="Error" Text="{Binding Error}" Foreground="{DynamicResource MascoroDangerBrush}" TextWrapping="Wrap"
+                       IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+            <!-- Weitere Optionen (Sicherheitsstufe) -->
+            <Expander x:Name="MoreOptions" Header="{x:Static p:UiText.Protect_MoreOptions}" IsExpanded="{Binding ShowMoreOptions}"
+                      IsVisible="{Binding !IsShareStep}" HorizontalAlignment="Stretch">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{x:Static p:UiText.Protect_Level}" FontWeight="SemiBold" />
+                    <ComboBox x:Name="ModeSelector" MinWidth="260" ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ModeOption"><TextBlock Text="{Binding Title}" /></DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock x:Name="ModeSummary" Text="{Binding ModeSummary}" TextWrapping="Wrap" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+                    <Border x:Name="HighestWarning" IsVisible="{Binding IsHighest}" Background="{DynamicResource MascoroWarningBackgroundBrush}"
+                            BorderBrush="{DynamicResource MascoroWarningBrush}" BorderThickness="1" CornerRadius="8" Padding="12">
+                        <TextBlock TextWrapping="Wrap" Text="{x:Static p:UiText.Protect_HighestWarning}" />
+                    </Border>
+                    <Button x:Name="RunButton" Content="{x:Static p:UiText.Protect_Rerun}" Command="{Binding RunCommand}" IsVisible="{Binding IsCheckStep}" />
+                </StackPanel>
+            </Expander>
+
+            <!-- Schritt 2: Prüfen -->
+            <StackPanel Spacing="16" IsVisible="{Binding IsCheckStep}">
+                <Border x:Name="SafeCard" Classes="card appear" IsVisible="{Binding IsSafe}"
+                        Background="{DynamicResource MascoroSuccessBackgroundBrush}" BorderBrush="{DynamicResource MascoroSuccessBrush}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <ic:SymbolIcon Symbol="ShieldCheckmark" FontSize="26" Foreground="{DynamicResource MascoroSuccessBrush}" />
+                            <TextBlock x:Name="SafeSummary" Text="{Binding SafeSummary}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Text="{x:Static p:UiText.Protect_SafeHint}" TextWrapping="Wrap" />
+                        <TextBlock x:Name="LearnedNotice" Text="{Binding LearnedNotice}" TextWrapping="Wrap" FontStyle="Italic"
+                                   IsVisible="{Binding LearnedNotice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="BlockedCard" Classes="card appear" IsVisible="{Binding IsBlocked}"
+                        Background="{DynamicResource MascoroWarningBackgroundBrush}" BorderBrush="{DynamicResource MascoroWarningBrush}">
+                    <StackPanel Spacing="10">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <ic:SymbolIcon Symbol="Warning" FontSize="26" Foreground="{DynamicResource MascoroWarningBrush}" />
+                            <TextBlock Text="{x:Static p:UiText.Protect_BlockedTitle}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <TextBlock x:Name="RiskText" Text="{Binding RiskText}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Funde + eigene Stellen ("auch schützen") -->
+                <StackPanel Spacing="8">
+                    <ItemsControl x:Name="Findings" ItemsSource="{Binding Findings}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FindingViewModel">
+                                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,2">
+                                    <CheckBox IsChecked="{Binding IsSelected}" Content="{x:Static p:UiText.Protect_AlsoProtect}" />
+                                    <TextBlock Text="{Binding Value}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Reason}" Foreground="{DynamicResource MascoroMutedTextBrush}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBox x:Name="OwnMark" Width="300" PlaceholderText="{x:Static p:UiText.Protect_OwnMarkPlaceholder}" Text="{Binding ExtraRedaction}"
+                                 ToolTip.Tip="{x:Static p:UiText.Protect_OwnMark}" />
+                        <Button Content="{x:Static p:UiText.Protect_Add}" Command="{Binding AddRedactionCommand}" />
+                        <Button x:Name="RedactButton" Content="{x:Static p:UiText.Protect_RedactAndRun}" Classes="accent" Command="{Binding RedactAndRunCommand}"
+                                IsVisible="{Binding IsBlocked}" />
+                        <Button x:Name="RecheckButton" Content="{x:Static p:UiText.Protect_RedactAndRun}" Command="{Binding RedactAndRunCommand}"
+                                IsVisible="{Binding IsSafe}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Classes="card">
+                    <controls:MarkedTextBlock x:Name="MarkedDocument" Segments="{Binding Segments}" LineHeight="26" />
+                </Border>
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="ShareButton" Classes="accent" Content="{x:Static p:UiText.Protect_Share}" Command="{Binding ShareCommand}" />
+                    <Button x:Name="StartOverButton" Content="{x:Static p:UiText.Protect_StartOver}" Command="{Binding StartOverCommand}" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Schritt 3: Teilen -->
+            <StackPanel Spacing="12" IsVisible="{Binding IsShareStep}">
+                <UniformGrid Columns="3">
+                    <Border Classes="card appear" Margin="0,0,8,0">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="1" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource MascoroAccentBrush}" />
+                            <TextBlock Text="{x:Static p:UiText.Protect_ShareCopy}" FontWeight="SemiBold" />
+                            <TextBlock Text="{x:Static p:UiText.Protect_ShareCopyHint}" TextWrapping="Wrap" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+                            <Button x:Name="CopyButton" Classes="accent" Content="{x:Static p:UiText.Protect_ShareCopy}" Command="{Binding CopyCommand}" />
+                            <TextBlock Text="{Binding CopyNotice}" Foreground="{DynamicResource MascoroSuccessBrush}"
+                                       IsVisible="{Binding CopyNotice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Classes="card appear" Margin="4,0">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="2" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource MascoroAccentBrush}" />
+                            <TextBlock Text="{x:Static p:UiText.Protect_SharePaste}" FontWeight="SemiBold" />
+                            <TextBlock Text="{x:Static p:UiText.Protect_SharePasteHint}" TextWrapping="Wrap" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Classes="card appear" Margin="8,0,0,0">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="3" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource MascoroAccentBrush}" />
+                            <TextBlock Text="{x:Static p:UiText.Protect_ShareBack}" FontWeight="SemiBold" />
+                            <TextBlock Text="{x:Static p:UiText.Protect_ShareBackHint}" TextWrapping="Wrap" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+                            <Button x:Name="GoToRetrieveButton" Content="{x:Static p:UiText.Protect_GoToRetrieve}" Command="{Binding GoToRetrieveCommand}" />
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+                <TextBox x:Name="ProtectedText" Text="{Binding ProtectedText}" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="240" />
+                <Button Content="{x:Static p:UiText.Protect_StartOver}" Command="{Binding StartOverCommand}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

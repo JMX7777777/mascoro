@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Mascoro.Presentation"
+        xmlns:views="using:Mascoro.UI.Views"
+        x:Class="Mascoro.UI.MainWindow"
+        x:DataType="vm:AppViewModel"
+        Title="{Binding Title}"
+        Icon="/Assets/mascoro.ico"
+        Width="1100" Height="720" MinWidth="760" MinHeight="520"
+        Background="{DynamicResource MascoroBackgroundBrush}" Foreground="{DynamicResource MascoroTextBrush}">
+
+    <Window.DataTemplates>
+        <DataTemplate DataType="vm:OnboardingViewModel"><views:OnboardingView /></DataTemplate>
+        <DataTemplate DataType="vm:SetUpViewModel"><views:SetUpView /></DataTemplate>
+        <DataTemplate DataType="vm:SignInViewModel"><views:SignInView /></DataTemplate>
+        <DataTemplate DataType="vm:ShellViewModel"><views:ShellView /></DataTemplate>
+        <DataTemplate DataType="vm:ProtectViewModel"><views:ProtectView /></DataTemplate>
+        <DataTemplate DataType="vm:RetrieveViewModel"><views:RetrieveView /></DataTemplate>
+        <DataTemplate DataType="vm:HistoryViewModel"><views:HistoryView /></DataTemplate>
+        <DataTemplate DataType="vm:AuditViewModel"><views:AuditView /></DataTemplate>
+        <DataTemplate DataType="vm:AccountViewModel"><views:AccountView /></DataTemplate>
+        <DataTemplate DataType="vm:LearnedTermsViewModel"><views:LearnedTermsView /></DataTemplate>
+        <DataTemplate DataType="vm:IndustryViewModel"><views:IndustryView /></DataTemplate>
+        <DataTemplate DataType="vm:PackagesViewModel"><views:PackagesView /></DataTemplate>
+        <DataTemplate DataType="vm:OwnTermsViewModel"><views:OwnTermsView /></DataTemplate>
+        <DataTemplate DataType="vm:AboutViewModel"><ScrollViewer><views:AboutView /></ScrollViewer></DataTemplate>
+        <DataTemplate DataType="vm:RecoveryViewModel"><views:RecoveryView /></DataTemplate>
+        <DataTemplate DataType="vm:SettingsViewModel"><views:SettingsView /></DataTemplate>
+        <DataTemplate DataType="vm:AppearanceViewModel"><views:AppearanceView /></DataTemplate>
+        <DataTemplate DataType="vm:RestoreViewModel">
+            <ScrollViewer><views:RestoreView Margin="32" HorizontalAlignment="Center" /></ScrollViewer>
+        </DataTemplate>
+    </Window.DataTemplates>
+
+    <ContentControl Content="{Binding Current}" />
+</Window>

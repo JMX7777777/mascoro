@@ -1,0 +1,12 @@
+{
+  "id": "steuerbuero",
+  "name": "Steuerbüro",
+  "version": "1.0",
+  "description": "Mandanten- und Steuernummern",
+  "entries": [
+    { "label": "Mandant", "kind": "pattern", "pattern": "\\bM-\\d{6}\\b", "hints": ["Mandant", "Mandantennr"] },
+    { "label": "Steuernummer", "kind": "pattern", "pattern": "\\b\\d{2,3}/\\d{3}/\\d{5}\\b" },
+    { "label": "Projekt", "kind": "words", "values": ["Sonnenhof", "Blaue Lagune"] }
+  ],
+  "neverRedact": ["AO", "UStG"]
+}

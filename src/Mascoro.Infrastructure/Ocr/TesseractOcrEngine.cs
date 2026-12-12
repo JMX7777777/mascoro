@@ -1,0 +1,119 @@
+using System.Text;
+using System.Text.RegularExpressions;
+using Mascoro.Core.Engines;
+using Mascoro.Core.Exceptions;
+
+namespace Mascoro.Infrastructure.Ocr;
+
+/// <summary>
+/// Texterkennung für Scans mit Tesseract (eigener Prozess, offline). Unterstützt PNG, JPEG, TIFF (auch mehrseitig),
+/// BMP und gescannte PDFs. Vor dem Start werden Dateigröße, Format und Pixelmaße geprüft (Schutz vor Bildbomben).
+/// Seitenbilder aus PDFs landen nur kurz in einem privaten Arbeitsordner, der danach immer gelöscht wird.
+/// Entscheidung JMX 2026-12-04: nur Tesseract (kein Windows-OCR) — gleiche Ergebnisse auf allen Systemen.
+/// </summary>
+public sealed partial class TesseractOcrEngine : IOcrEngine
+{
+    public static IReadOnlyList<string> SupportedExtensions { get; } = [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".pdf"];
+
+    private readonly OcrOptions _options;
+    private readonly string? _workingRoot;
+
+    public TesseractOcrEngine(OcrOptions? options = null)
+        : this(options ?? new OcrOptions(), workingRoot: null)
+    {
+    }
+
+    /// <param name="workingRoot">Nur für Tests: Ort der privaten Arbeitsordner (Standard: System-Temp).</param>
+    internal TesseractOcrEngine(OcrOptions options, string? workingRoot)
+    {
+        _options = options ?? throw new ArgumentNullException(nameof(options));
+        _workingRoot = workingRoot;
+    }
+
+    /// <summary>Ob Tesseract gefunden wird (wird bei jedem Aufruf neu gesucht — eine spätere Installation zählt sofort).</summary>
+    public bool IsAvailable => TesseractLocator.Find(_options.TesseractPath) is not null;
+
+    public bool CanProcess(string filePath) =>
+        !string.IsNullOrWhiteSpace(filePath)
+        && SupportedExtensions.Contains(Path.GetExtension(filePath), StringComparer.OrdinalIgnoreCase);
+
+    public async Task<string> ExtractTextFromImageAsync(string imagePath, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(imagePath);
+        if (!Path.IsPathFullyQualified(imagePath))
+            throw new ArgumentException("Es wird ein absoluter Pfad erwartet.", nameof(imagePath));
+        cancellationToken.ThrowIfCancellationRequested();
+
+        if (!CanProcess(imagePath))
+            throw new DocumentProcessingException($"Dateiformat '{Path.GetExtension(imagePath).ToLowerInvariant()}' wird von der Texterkennung nicht unterstützt.");
+
+        var info = new FileInfo(imagePath);
+        if (!info.Exists)
+            throw new DocumentProcessingException("Die Datei wurde nicht gefunden.");
+        if (info.Length > _options.MaxFileSizeBytes)
+            throw new DocumentProcessingException($"Die Datei ist zu groß für die Texterkennung (Grenze {_options.MaxFileSizeBytes / 1024:N0} KiB).");
+
+        if (info.Extension.Equals(".pdf", StringComparison.OrdinalIgnoreCase))
+            return await RecognizePdfAsync(imagePath, cancellationToken).ConfigureAwait(false);
+
+        var pages = Inspect(imagePath);
+        return Normalize(await TesseractRunner.RunAsync(Locate(), imagePath, _options, pages, cancellationToken).ConfigureAwait(false));
+    }
+
+    private async Task<string> RecognizePdfAsync(string pdfPath, CancellationToken cancellationToken)
+    {
+        var workingDirectory = PrivateWorkingDirectory.Create(_workingRoot);
+        try
+        {
+            var images = await Task.Run(() => PdfScanImages.Extract(pdfPath, workingDirectory, _options, cancellationToken), cancellationToken)
+                .ConfigureAwait(false);
+            if (images.Count == 0)
+                return "";
+
+            var executable = Locate();
+            var text = new StringBuilder();
+            foreach (var image in images)
+            {
+                var pages = Inspect(image); // Maße des echten Bildinhalts, nicht nur der PDF-Angabe
+                var pageText = Normalize(await TesseractRunner.RunAsync(executable, image, _options, pages, cancellationToken).ConfigureAwait(false));
+                if (pageText.Length > 0)
+                    text.Append(text.Length > 0 ? "\n\n" : "").Append(pageText);
+            }
+            return text.ToString();
+        }
+        finally
+        {
+            PrivateWorkingDirectory.TryDelete(workingDirectory);
+        }
+    }
+
+    /// <summary>Prüft Format und Pixelmaße; liefert die Seitenzahl.</summary>
+    private int Inspect(string path)
+    {
+        ImageInfo image;
+        using (var stream = File.OpenRead(path))
+            image = ImageInspector.Inspect(stream, _options.MaxPages);
+
+        if (image.Pages.Any(p => (long)p.Width * p.Height > _options.MaxPixelsPerPage))
+            throw new DocumentProcessingException(
+                $"Das Bild ist zu groß für die Texterkennung (Grenze {_options.MaxPixelsPerPage / 1_000_000:N0} Mio. Pixel je Seite).");
+        return image.Pages.Count;
+    }
+
+    private string Locate() =>
+        TesseractLocator.Find(_options.TesseractPath)
+        ?? throw new DocumentProcessingException(
+            "Texterkennung nicht möglich: Tesseract ist nicht installiert (Windows: UB-Mannheim-Installer, macOS: brew install tesseract tesseract-lang, Linux: tesseract-ocr tesseract-ocr-deu).");
+
+    /// <summary>Einheitliche Zeilenumbrüche, kein Seitenvorschub, höchstens eine Leerzeile am Stück.</summary>
+    internal static string Normalize(string raw)
+    {
+        var lines = raw.Replace("\r\n", "\n").Replace('\r', '\n').Replace('\f', '\n')
+            .Split('\n')
+            .Select(line => line.TrimEnd());
+        return MultipleBlankLines().Replace(string.Join('\n', lines), "\n\n").Trim();
+    }
+
+    [GeneratedRegex(@"\n{3,}")]
+    private static partial Regex MultipleBlankLines();
+}

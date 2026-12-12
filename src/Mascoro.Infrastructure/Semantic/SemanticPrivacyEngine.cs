@@ -1,0 +1,121 @@
+using Mascoro.Core.Domain;
+using Mascoro.Core.Engines;
+using Mascoro.Core.Exceptions;
+using Mascoro.Infrastructure.Detection;
+using Microsoft.ML.OnnxRuntime;
+
+namespace Mascoro.Infrastructure.Semantic;
+
+/// <summary>
+/// KI-Erkennung (Phase 8): ein lokales Erkennungsmodell (mehrsprachiges BERT, ≈ 180 MB, CPU, offline) findet Namen,
+/// die keine Regel findet — ohne „Herr“/„Kunde:“ davor und nicht im Namensverzeichnis. Ergänzt die Regeln der
+/// DSGVO-/DVGW-Engine; deren Fundstellen bleiben erhalten (eine längere, umschließende Fundstelle ersetzt eine kürzere).
+/// Fail-Closed: fehlt das Modell oder wurde es verändert, wird abgebrochen statt ohne KI weiterzumachen.
+/// Das Modell wird beim ersten Aufruf geprüft und geladen, danach wiederverwendet (threadsicher).
+/// </summary>
+public sealed class SemanticPrivacyEngine : ISemanticPrivacyEngine, IDisposable
+{
+    private readonly SemanticOptions _options;
+    private readonly string _directory;
+    private readonly Lock _gate = new();
+    private OnnxTokenClassifier? _classifier;
+    private NerTagger? _tagger;
+    private bool _disposed;
+
+    public SemanticPrivacyEngine(SemanticOptions? options = null)
+    {
+        _options = options ?? new SemanticOptions();
+        _directory = _options.ModelDirectory
+            ?? NerModelFiles.Locate(NerModelFiles.BundledDirectory(AppContext.BaseDirectory), NerModelFiles.DefaultDirectory(), NerModelFiles.Manifest);
+    }
+
+    /// <summary>Sind die Modelldateien vorhanden? (Geprüft wird ihr Inhalt erst beim Laden.)</summary>
+    public bool IsAvailable => NerModelFiles.IsPresent(_directory, NerModelFiles.Manifest);
+
+    public string ModelVersion => NerModelFiles.Version;
+
+    public Task<Document> AnalyzeContextAsync(Document document, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.Run(() =>
+        {
+            var recognizer = new NerRecognizer(Load(), _options);
+            return DetectionPipeline.RunAsync(document, [recognizer], cancellationToken);
+        }, cancellationToken);
+    }
+
+    public Task<IReadOnlyList<PrivacyRisk>> AssessRisksAsync(Document document, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.Run(() =>
+        {
+            try
+            {
+                return SemanticRiskAnalyzer.Analyze(document, Load(), cancellationToken);
+            }
+            catch (OnnxRuntimeException)
+            {
+                throw new AnonymizationPipelineException("Die KI-Risikoanalyse ist fehlgeschlagen.");
+            }
+        }, cancellationToken);
+    }
+
+    private NerTagger Load()
+    {
+        lock (_gate)
+        {
+            ObjectDisposedException.ThrowIf(_disposed, this);
+            if (_tagger is not null)
+                return _tagger;
+
+            NerModelFiles.Verify(_directory, NerModelFiles.Manifest);
+            try
+            {
+                var tokenizer = WordPieceTokenizer.Load(Path.Combine(_directory, NerModelFiles.VocabularyFile));
+                _classifier = new OnnxTokenClassifier(Path.Combine(_directory, NerModelFiles.ModelFile));
+                return _tagger = new NerTagger(tokenizer, _classifier);
+            }
+            catch (Exception e) when (e is OnnxRuntimeException or InvalidDataException or IOException)
+            {
+                throw new AnonymizationPipelineException("Das KI-Erkennungsmodell konnte nicht geladen werden.");
+            }
+        }
+    }
+
+    public void Dispose()
+    {
+        lock (_gate)
+        {
+            _disposed = true;
+            _classifier?.Dispose();
+            _classifier = null;
+            _tagger = null;
+        }
+    }
+
+    /// <summary>Übersetzt Modell-Fundstellen in Kandidaten der gemeinsamen Erkennungs-Pipeline.</summary>
+    private sealed class NerRecognizer(NerTagger tagger, SemanticOptions options) : Recognizer
+    {
+        public override IEnumerable<Candidate> Find(string text, CancellationToken cancellationToken)
+        {
+            IReadOnlyList<NerSpan> spans;
+            try
+            {
+                spans = tagger.Find(text, Math.Min(options.PersonThreshold, options.SingleWordPersonThreshold), cancellationToken);
+            }
+            catch (OnnxRuntimeException)
+            {
+                // Ohne InnerException: Fehlermeldungen dürfen keinen Dokumenttext tragen.
+                throw new AnonymizationPipelineException("Die KI-Erkennung ist fehlgeschlagen.");
+            }
+
+            foreach (var span in spans.Where(s => s.Kind == NerKind.Person))
+            {
+                if (PersonSpanFilter.Refine(text, span, options.SingleWordPersonThreshold, options.PersonThreshold) is { } refined)
+                    yield return new Candidate(EntityType.Person, refined.Start, refined.End);
+            }
+        }
+    }
+}

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mascoro.Infrastructure\Mascoro.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="FluentAssertions" Version="7.0.0" />
+    <!-- Nur für Tests: erzeugt echte Outlook-.msg-Dateien -->
+    <PackageReference Include="MsgKit" Version="3.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- OCR-Testbilder (künstliche Scans) mit erwartetem Text -->
+    <None Include="Ocr\Fixtures\*.png;Ocr\Fixtures\*.jpg;Ocr\Fixtures\*.bmp;Ocr\Fixtures\*.tif;Ocr\Fixtures\*.txt" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Referenz-Zerlegung des NER-Modells (erzeugt mit Semantic/make_tokenizer_reference.py) -->
+    <None Include="Semantic\tokenizer_reference.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

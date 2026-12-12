@@ -1,0 +1,88 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:controls="using:Mascoro.UI.Controls"
+             x:Class="Mascoro.UI.Views.RetrieveView" x:DataType="vm:RetrieveViewModel">
+    <UserControl.Styles>
+        <Style Selector="Border.card">
+            <Setter Property="Padding" Value="20" />
+            <Setter Property="CornerRadius" Value="{DynamicResource MascoroCardRadius}" />
+            <Setter Property="Background" Value="{DynamicResource MascoroCardBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MascoroLineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Border.appear">
+            <Setter Property="Transitions">
+                <Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.2" /></Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border.appear[IsVisible=False]"><Setter Property="Opacity" Value="0" /></Style>
+        <Style Selector="Border.appear[IsVisible=True]"><Setter Property="Opacity" Value="1" /></Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <StackPanel Spacing="16" MaxWidth="1100">
+            <TextBlock Text="{x:Static p:UiText.Retrieve_Title}" FontSize="28" FontWeight="SemiBold" />
+            <Border x:Name="HelpText" Background="{DynamicResource MascoroHelpBackgroundBrush}" CornerRadius="10" Padding="14,10">
+                <TextBlock Text="{x:Static p:UiText.Help_Retrieve}" TextWrapping="Wrap" />
+            </Border>
+
+            <StackPanel Spacing="6">
+                <TextBlock Text="{x:Static p:UiText.Retrieve_Document}" />
+                <ComboBox x:Name="DocumentSelector" MinWidth="420" ItemsSource="{Binding Documents}" SelectedItem="{Binding SelectedDocument}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:DocumentChoice"><TextBlock Text="{Binding Title}" /></DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+
+            <Grid ColumnDefinitions="*,16,*">
+                <!-- links: Antwort der KI -->
+                <Border Grid.Column="0" Classes="card">
+                    <StackPanel Spacing="10">
+                        <DockPanel>
+                            <Button x:Name="PasteButton" DockPanel.Dock="Right" Content="{x:Static p:UiText.Retrieve_Paste}" Command="{Binding PasteCommand}" />
+                            <TextBlock Text="{x:Static p:UiText.Retrieve_AnswerTitle}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <TextBox x:Name="AiAnswer" Text="{Binding AiAnswer}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="160" MaxHeight="320"
+                                 PlaceholderText="{x:Static p:UiText.Retrieve_AnswerPlaceholder}" IsVisible="{Binding !HasResult}" />
+                        <controls:MarkedTextBlock x:Name="AnswerMarked" Segments="{Binding AnswerSegments}" LineHeight="26" IsVisible="{Binding HasResult}" />
+                        <Button x:Name="RetrieveButton" Content="{x:Static p:UiText.Retrieve_Run}" Classes="accent" Command="{Binding RunCommand}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- rechts: mit echten Angaben -->
+                <Border Grid.Column="2" x:Name="ResultCard" Classes="card appear" IsVisible="{Binding HasResult}">
+                    <StackPanel Spacing="10">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ic:SymbolIcon Symbol="CheckmarkCircle" FontSize="20" Foreground="{DynamicResource MascoroSuccessBrush}" />
+                            <TextBlock Text="{x:Static p:UiText.Retrieve_ResultTitle}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock x:Name="Status" Text="{Binding Status}" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+                        <controls:MarkedTextBlock x:Name="ResultMarked" Segments="{Binding ResultSegments}" RealValues="True" LineHeight="26" />
+                        <TextBox x:Name="ResultText" Text="{Binding Result}" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="320"
+                                 IsVisible="{Binding !ResultSegments.Count}" />
+                        <Button x:Name="CopyButton" Classes="accent" Content="{x:Static p:UiText.Retrieve_Copy}" Command="{Binding CopyCommand}" />
+                        <TextBlock Text="{Binding CopyNotice}" Foreground="{DynamicResource MascoroMutedTextBrush}" TextWrapping="Wrap"
+                                   IsVisible="{Binding CopyNotice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border x:Name="RepairNotice" IsVisible="{Binding RepairNotice, Converter={x:Static ObjectConverters.IsNotNull}}"
+                    Background="{DynamicResource MascoroHelpBackgroundBrush}" CornerRadius="10" Padding="14,10">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <ic:SymbolIcon Symbol="Wrench" FontSize="18" Foreground="{DynamicResource MascoroAccentBrush}" />
+                    <TextBlock Text="{Binding RepairNotice}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+            <Border x:Name="ErrorCard" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}"
+                    Background="{DynamicResource MascoroWarningBackgroundBrush}" BorderBrush="{DynamicResource MascoroWarningBrush}" BorderThickness="1"
+                    CornerRadius="10" Padding="14,10">
+                <TextBlock x:Name="Error" Text="{Binding Error}" TextWrapping="Wrap" />
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Phase 14: alle Sicherheitsregeln der .NET-Codeanalyse (CA2100, CA3075, CA5350 …) — Verstöße brechen den Build ab -->
+    <AnalysisModeSecurity>All</AnalysisModeSecurity>
+    <Deterministic>true</Deterministic>
+    <!-- No unsafe blocks - security-critical code must be verifiable -->
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Vault mit Master-Passwort (ohne Konten) gibt es nur noch für Tests -->
+    <InternalsVisibleTo Include="Mascoro.Security.Tests" />
+    <InternalsVisibleTo Include="Mascoro.Integration.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mascoro.Core\Mascoro.Core.csproj" />
+    <ProjectReference Include="..\Mascoro.Application\Mascoro.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+    <!-- libsodium binding for AES-256-GCM + Argon2id (>= 1.4.1 wegen win-arm64) -->
+    <PackageReference Include="Sodium.Core" Version="1.4.1" />
+  </ItemGroup>
+
+</Project>

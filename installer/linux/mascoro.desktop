@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Mascoro
+GenericName=Datenschutz vor der KI
+Comment=Persönliche Daten schützen, bevor ein Text an eine KI geht
+Exec=mascoro
+Icon=mascoro
+Terminal=false
+Categories=Office;Security;
+Keywords=Datenschutz;DSGVO;KI;Anonymisieren;
+StartupWMClass=Mascoro.UI

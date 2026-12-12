@@ -1,0 +1,18 @@
+name: Idee / Feature request
+description: Vorschlag für eine Verbesserung oder ein Branchenpaket. / Suggest an improvement or an industry package.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem soll gelöst werden? / Which problem should be solved?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Vorschlag / Proposal
+  - type: textarea
+    id: examples
+    attributes:
+      label: Beispiele (erfunden!) / Examples (invented!)

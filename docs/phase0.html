@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mascoro — Phase 0 Architekturdokumente</title>
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #22263a;
+  --border: #2e3350;
+  --accent: #4f8ef7;
+  --accent2: #7c3aed;
+  --green: #22c55e;
+  --yellow: #eab308;
+  --red: #ef4444;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --code-bg: #161b2e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+
+header {
+  background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.logo {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 900; color: white; flex-shrink: 0;
+}
+header h1 { font-size: 18px; font-weight: 700; }
+header p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.badge {
+  margin-left: auto;
+  background: rgba(79,142,247,0.15);
+  border: 1px solid rgba(79,142,247,0.3);
+  color: var(--accent);
+  padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;
+}
+
+nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  display: flex; gap: 0; overflow-x: auto;
+}
+nav button {
+  background: none; border: none; color: var(--muted);
+  padding: 14px 20px; font-size: 14px; font-weight: 500;
+  cursor: pointer; border-bottom: 2px solid transparent;
+  white-space: nowrap; transition: all 0.2s;
+}
+nav button:hover { color: var(--text); }
+nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+main { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+
+.tab { display: none; }
+.tab.active { display: block; }
+
+h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+h3 { font-size: 16px; font-weight: 600; margin: 24px 0 12px; color: var(--text); border-left: 3px solid var(--accent); padding-left: 10px; }
+h4 { font-size: 14px; font-weight: 600; margin: 18px 0 8px; color: var(--accent); }
+p { line-height: 1.7; color: #cbd5e1; margin-bottom: 12px; font-size: 14px; }
+.subtitle { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 12px 0;
+  color: #a5b4fc;
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+th { background: var(--surface2); color: var(--muted); text-align: left; padding: 10px 14px; font-weight: 600; border-bottom: 1px solid var(--border); }
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 16px 0;
+}
+.card-title { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+
+.risk-pill {
+  display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700;
+}
+.risk-kritisch { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.risk-hoch { background: rgba(234,179,8,0.15); color: #fbbf24; border: 1px solid rgba(234,179,8,0.3); }
+.risk-mittel { background: rgba(79,142,247,0.15); color: #60a5fa; border: 1px solid rgba(79,142,247,0.3); }
+
+.phase-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 16px 0; }
+.phase-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 12px;
+}
+.phase-num { color: var(--accent); font-weight: 700; font-size: 11px; margin-bottom: 4px; }
+.phase-name { font-weight: 600; margin-bottom: 4px; }
+.phase-crit { color: var(--muted); font-size: 11px; }
+.phase-done { border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.05); }
+.phase-done .phase-num { color: var(--green); }
+
+blockquote {
+  border-left: 3px solid var(--accent2);
+  padding: 10px 16px;
+  background: rgba(124,58,237,0.08);
+  border-radius: 0 8px 8px 0;
+  margin: 16px 0;
+  font-style: italic;
+  color: #c4b5fd;
+  font-size: 14px;
+}
+
+.principles {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin: 16px 0;
+}
+.principle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+.principle-icon { font-size: 20px; margin-bottom: 6px; }
+.principle-name { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+.principle-desc { color: var(--muted); font-size: 11px; line-height: 1.4; }
+
+.toc { background: var(--surface2); border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; }
+.toc-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+.toc a { display: block; color: var(--accent); font-size: 13px; text-decoration: none; padding: 3px 0; }
+.toc a:hover { color: white; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🔒</div>
+  <div>
+    <h1>AI Privacy Gateway Ultra Enterprise</h1>
+    <p>Phase 0 — Architekturdokumente · Stand 2026-12-04</p>
+  </div>
+  <span class="badge">Phase 0 ✓</span>
+</header>
+
+<nav>
+  <button class="active" onclick="show('arch', this)">🏗 Architektur</button>
+  <button onclick="show('threat', this)">⚔️ Bedrohungsmodell</button>
+  <button onclick="show('security', this)">🛡 Sicherheitskonzept</button>
+  <button onclick="show('structure', this)">📁 Projektstruktur</button>
+  <button onclick="show('plan', this)">📋 Phase 1 Plan</button>
+</nav>
+
+<main>
+
+<!-- ==================== ARCHITEKTUR ==================== -->
+<div id="arch" class="tab active">
+  <h2>Gesamtarchitektur</h2>
+  <p class="subtitle">Windows-Desktop-Applikation (WinUI 3 / .NET 9) für KRITIS-Betreiber im Gas- und Wasserfach</p>
+
+  <div class="principles">
+    <div class="principle"><div class="principle-icon">🔐</div><div class="principle-name">Zero Trust</div><div class="principle-desc">Jede Komponente authentifiziert jede andere. Kein implizites Vertrauen.</div></div>
+    <div class="principle"><div class="principle-icon">🕵️</div><div class="principle-name">Privacy by Design</div><div class="principle-desc">Tokenisierung vor jeder Ausgabe. Kein Klartextdurchfluss ohne Autorisierung.</div></div>
+    <div class="principle"><div class="principle-icon">🔒</div><div class="principle-name">Security by Design</div><div class="principle-desc">AES-256-GCM, Argon2id, signierte Tokens — von Anfang an.</div></div>
+    <div class="principle"><div class="principle-icon">📴</div><div class="principle-name">Offline First</div><div class="principle-desc">Alle Engines laufen lokal. Netzwerk nur für bereinigte Dokumente.</div></div>
+    <div class="principle"><div class="principle-icon">🏢</div><div class="principle-name">Enterprise Ready</div><div class="principle-desc">RBAC, Audit Logs, Compliance Reports, Richtlinienverwaltung.</div></div>
+  </div>
+
+  <h3>Schichtenarchitektur</h3>
+  <pre>┌─────────────────────────────────────────────────────────────┐
+│               Mascoro.UI (WinUI 3)                             │
+│   Standard | Erweitert | Kritische Infrastruktur            │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+┌─────────────────────▼───────────────────────────────────────┐
+│               Mascoro.Application Layer                        │
+│   DocumentProcessor · PrivacyOrchestrator · AuditService   │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+┌─────────────────────▼───────────────────────────────────────┐
+│                  Mascoro.Core (Engines)                        │
+│                                                             │
+│  FileEngine  MetaSanitizer  DsgvoEngine  DvgwEngine         │
+│  TokenEngine  OcrEngine  SemanticPrivacy  AttackSimulator   │
+│  RecoveryEngine                                             │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+┌─────────────────────▼───────────────────────────────────────┐
+│   Mascoro.Infrastructure          │  Mascoro.Security             │
+│   Vault (SQLite+AES-256-GCM)  │  ZeroTrust · RBAC          │
+│   Audit Log · Config           │  Crypto · PolicyEnforcer   │
+└─────────────────────────────────────────────────────────────┘</pre>
+
+  <h3>Anonymisierungsfluss</h3>
+  <pre>Originaldokument
+   → [1] FileEngine: Extraktion
+   → [2] MetaSanitizer: Metadaten entfernt
+   → [3] OcrEngine: (nur Scans)
+   → [4] DsgvoEngine: PII-Erkennung
+   → [5] DvgwEngine: Betriebsdaten-Erkennung
+   → [6] SemanticPrivacyEngine: Kontextrisiken
+   → [7] AttackSimulator: Red-Team-Validierung
+   → [8] TokenEngine: PV::UUIDv7::HASH
+   → [9] Vault: verschlüsselt gespeichert
+   → Tokenisiertes Dokument → Externe KI</pre>
+
+  <h3>Token-Format</h3>
+  <pre>PV::018f4e2a-1b3c-7d8e-9f0a-1b2c3d4e5f6a::SGVsbG9Xb3JsZA==
+       └─── UUIDv7 (zeitgeordnet) ──────────┘  └─ HMAC-SHA256 ─┘
+
+Eigenschaften:
+  ✓ Eindeutig pro Entität
+  ✓ Dokumentgebunden (Hash enthält Dokument-SHA256)
+  ✓ Manipulationssicher (HMAC-Signatur)
+  ✓ Zeitgeordnet (UUIDv7)</pre>
+
+  <h3>Technologieentscheidungen</h3>
+  <table>
+    <tr><th>Bereich</th><th>Entscheidung</th><th>Begründung</th></tr>
+    <tr><td>UI-Framework</td><td>WinUI 3 / .NET 9</td><td>Native Windows, KRITIS-tauglich, kein Electron</td></tr>
+    <tr><td>PII-Erkennung</td><td>TasmanianDevil NuGet</td><td>Einziger vollständig offline .NET-nativer Presidio-Port</td></tr>
+    <tr><td>OCR</td><td>Tesseract 5 + Windows OCR</td><td>Offline, Windows-nativ als Fallback</td></tr>
+    <tr><td>Vault-Verschlüsselung</td><td>AES-256-GCM via libsodium</td><td>Authentifizierte Verschlüsselung, NIST-empfohlen</td></tr>
+    <tr><td>Key Derivation</td><td>Argon2id</td><td>OWASP-empfohlen, speicherhart, seitenkanal-resistent</td></tr>
+    <tr><td>Datenbank</td><td>SQLite + SQLCipher</td><td>Lokal, embedded, verschlüsselt</td></tr>
+    <tr><td>Lokales KI-Modell</td><td>ONNX + Phi-3-mini quantisiert</td><td>CPU-tauglich, &lt;2GB RAM, offline</td></tr>
+    <tr><td>Token-ID</td><td>UUIDv7</td><td>Eindeutig, zeitgeordnet, sortierbar</td></tr>
+  </table>
+</div>
+
+<!-- ==================== BEDROHUNGSMODELL ==================== -->
+<div id="threat" class="tab">
+  <h2>Bedrohungsmodell (STRIDE)</h2>
+  <p class="subtitle">Methode: STRIDE + DREAD-Risikobewertung · Vollständige Analyse aller Angriffsvektoren</p>
+
+  <h3>Top 5 kritischste Bedrohungen</h3>
+  <table>
+    <tr><th>#</th><th>Bedrohung</th><th>Risiko</th><th>Gegenmaßnahme</th></tr>
+    <tr><td>1</td><td><b>Fail-Open</b> — Klartextdaten verlassen Netzwerk bei Pipeline-Fehler</td><td><span class="risk-pill risk-kritisch">KRITISCH</span></td><td>Fail-Closed: Fehler → Abbruch, nie Klartextdurchfluss</td></tr>
+    <tr><td>2</td><td><b>Vault-Manipulation</b> — SQLite-Datei direkt verändert</td><td><span class="risk-pill risk-kritisch">KRITISCH</span></td><td>AES-256-GCM: Jede Manipulation bricht Auth-Tag</td></tr>
+    <tr><td>3</td><td><b>Vault-Exfiltration</b> — Disk-Kopie auf fremden Rechner</td><td><span class="risk-pill risk-kritisch">KRITISCH</span></td><td>Ohne Argon2id-Passwort: Datei wertlos</td></tr>
+    <tr><td>4</td><td><b>Kontext-Reidentifikation</b> — KI leitet Betreiber aus Kombination ab</td><td><span class="risk-pill risk-hoch">HOCH</span></td><td>SemanticPrivacyEngine + AttackSimulator Pflichtschritt</td></tr>
+    <tr><td>5</td><td><b>Passwort-Brute-Force</b> — Einziges Tor zum Vault</td><td><span class="risk-pill risk-hoch">HOCH</span></td><td>Argon2id (64MB RAM, 3 Iter.) → &gt;1 Sek./Versuch; Kontosperre</td></tr>
+  </table>
+
+  <h3>STRIDE — Vollständige Analyse</h3>
+
+  <h4>S — Spoofing (Identitätsfälschung)</h4>
+  <table>
+    <tr><th>ID</th><th>Bedrohung</th><th>Risiko</th><th>Gegenmaßnahme</th></tr>
+    <tr><td>S-01</td><td>Passwort-Brute-Force auf Vault</td><td><span class="risk-pill risk-hoch">HOCH</span></td><td>Argon2id + Kontosperre nach 5 Versuchen</td></tr>
+    <tr><td>S-02</td><td>Kompromittierter Admin ändert Richtlinien</td><td><span class="risk-pill risk-mittel">MITTEL</span></td><td>RBAC + separater Policy-Signing-Key</td></tr>
+    <tr><td>S-03</td><td>MITM-Spoofing der KI-Antwort</td><td><span class="risk-pill risk-mittel">MITTEL</span></td><td>TLS-Pinning + HMAC-Token-Verifikation</td></tr>
+  </table>
+
+  <h4>T — Tampering (Manipulation)</h4>
+  <table>
+    <tr><th>ID</th><th>Bedrohung</th><th>Risiko</th><th>Gegenmaßnahme</th></tr>
+    <tr><td>T-01</td><td>Vault-Datei direkt manipuliert</td><td><span class="risk-pill risk-kritisch">KRITISCH</span></td><td>AES-256-GCM bricht bei jeder Manipulation</td></tr>
+    <tr><td>T-02</td><td>Tokens im ausgehenden Dokument geändert</td><td><span class="risk-pill risk-hoch">HOCH</span></td><td>HMAC-Signatur → Verifikation bei De-Tokenisierung</td></tr>
+    <tr><td>T-03</td><td>Audit-Log nachträglich geändert</td><td><span class="risk-pill risk-hoch">HOCH</span></td><td>Chained-Hash (jeder Eintrag referenziert Vorgänger)</td></tr>
+    <tr><td>T-04</td><td>ONNX-Modell ausgetauscht (Trojaner)</td><td><span class="risk-pill risk-hoch">HOCH</span></td><td>SHA-256-Prüfsumme aller Modelldateien beim Start</td></tr>
+  </table>
+
+  <h4>I — Information Disclosure (Datenleck)</h4>
+  <table>
+    <tr><th>ID</th><th>Bedrohung</th><th>Risiko</th><th>Gegenmaßnahme</th></tr>
+    <tr><td>I-01</td><td>Klartextdaten verlassen Netzwerk</td><td><span class="risk-pill risk-kritisch">KRITISCH</span></td><td>Fail-Closed Pipeline</td></tr>
+    <tr><td>I-02</td><td>Vault-Datei exfiltriert</td><td><span class="risk-pill risk-kritisch">KRITISCH</span></td><td>AES-256-GCM: ohne Schlüssel wertlos</td></tr>
+    <tr><td>I-03</td><td>PII landet in Logs</td><td><span class="risk-pill risk-hoch">HOCH</span></td><td>SecureLogger filtert alle PII vor Log-Ausgabe</td></tr>
+    <tr><td>I-04</td><td>RAM-Dump enthält Klartextwerte</td><td><span class="risk-pill risk-hoch">HOCH</span></td><td>SecureBuffer: Speicher nach Verwendung löschen</td></tr>
+    <tr><td>I-05</td><td>Re-Identifikation durch Kontext-Kombination</td><td><span class="risk-pill risk-hoch">HOCH</span></td><td>SemanticPrivacyEngine + AttackSimulator</td></tr>
+    <tr><td>I-06</td><td>DVGW-Betriebsdaten erkennbar durch Muster</td><td><span class="risk-pill risk-hoch">HOCH</span></td><td>DvgwEngine tokenisiert Betriebsdrücke, Leckraten etc.</td></tr>
+  </table>
+
+  <h3>Angriffsszenarien</h3>
+  <div class="card">
+    <div class="card-title">Szenario A: Der neugierige KI-Anbieter</div>
+    <p>Prüfbericht Gasdruckregleranlage enthält: Stationsname, GPS, Betriebsdruck 4,0 bar, Prüfer-Name. <b>Mascoro-Schutz:</b> DvgwEngine tokenisiert Betriebsdruck + Stationsname. DsgvoEngine tokenisiert Prüfer-Name. MetaSanitizer entfernt Metadaten. AttackSimulator prüft ob GPS noch ableitbar.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">Szenario B: Der gestohlene Laptop</div>
+    <p>Vault liegt auf Disk des gestohlenen Laptops. <b>Mascoro-Schutz:</b> AES-256-GCM. Ohne Argon2id-Passwort ist der Inhalt wertlos. Brute-Force durch Argon2id extrem langsam (&gt;1 Sek./Versuch).</p>
+  </div>
+  <div class="card">
+    <div class="card-title">Szenario D: Kontext-Reidentifikation</div>
+    <p>"Betreiber einer Gasdruckreglerstation mit 185 Anschlüssen in Bayern, Leckrate 0,003%." — Wenige Betreiber passen auf dieses Profil. <b>Mascoro-Schutz:</b> SemanticPrivacyEngine erkennt implizite Identifikatoren. AttackSimulator versucht aktiv Betreiberableitung. Risikoscore wird angezeigt.</p>
+  </div>
+</div>
+
+<!-- ==================== SICHERHEITSKONZEPT ==================== -->
+<div id="security" class="tab">
+  <h2>Sicherheitskonzept</h2>
+  <p class="subtitle">Zero Trust · Privacy by Design · Security by Design · Offline First</p>
+
+  <blockquote>"Never trust, always verify." — Kein Modul vertraut einem anderen blind, auch nicht innerhalb derselben Applikation.</blockquote>
+
+  <h3>Kryptografische Schlüsselhierarchie</h3>
+  <pre>Benutzerpasswort + Salt (32 Byte, CSPRNG)
+         │
+         ▼
+   Argon2id (m=65536 KB RAM, t=3 Iter., p=4 Threads)
+   → ~1 Sekunde auf Zielgerät / >1 Sekunde Brute-Force
+         │
+         ▼
+   256-Bit Master Key
+         │
+   ├── HKDF("vault-enc")   → Vault Encryption Key  (AES-256-GCM)
+   ├── HKDF("token-mac")   → Token MAC Key          (HMAC-SHA256)
+   ├── HKDF("audit-mac")   → Audit Log MAC Key
+   └── HKDF("config-enc")  → Config Encryption Key</pre>
+
+  <h3>Fail-Closed Mechanismus</h3>
+  <pre>// PrivacyOrchestrator.ProcessDocument()
+var result = await _dsgvoEngine.DetectAsync(document);
+if (!result.IsSuccess || result.ConfidenceScore &lt; _policy.MinConfidence)
+{
+    _auditService.Log(AuditEvent.PrivacyCheckFailed, document.Id);
+    throw new PrivacyPipelineException("Anonymisierung unvollständig — Abbruch.");
+    // NIEMALS: return partiallyAnonymizedDocument;
+}</pre>
+
+  <h3>Sicherheitsmodell nach Modus</h3>
+  <table>
+    <tr><th>Modus</th><th>Zielgruppe</th><th>Anonymisierungstiefe</th><th>Konfidenz-Schwelle</th></tr>
+    <tr><td><b>Standard</b></td><td>Allgemeine Bürodokumente</td><td>DSGVO-PII</td><td>90%</td></tr>
+    <tr><td><b>Erweitert</b></td><td>Verträge, interne Berichte</td><td>DSGVO-PII + Betriebsdaten</td><td>95%</td></tr>
+    <tr><td><b>Kritische Infrastruktur</b></td><td>KRITIS-Betreiber, DVGW</td><td>DSGVO + DVGW + Semantisch</td><td>99% + AttackSimulator Pflicht</td></tr>
+  </table>
+
+  <h3>RBAC-Modell</h3>
+  <table>
+    <tr><th>Rolle</th><th>Darf</th><th>Darf nicht</th></tr>
+    <tr><td><b>Admin</b></td><td>Richtlinien verwalten, Benutzer verwalten, Vault-Backup, Audit-Log lesen</td><td>Tokens de-tokenisieren (Trennung der Zuständigkeiten)</td></tr>
+    <tr><td><b>Operator</b></td><td>Dokumente anonymisieren, De-Tokenisieren, eigene Audit-Einträge lesen</td><td>Andere Benutzer verwalten, Richtlinien ändern</td></tr>
+    <tr><td><b>Viewer</b></td><td>Tokenisierte Dokumente lesen</td><td>Originalwerte sehen, De-Tokenisieren</td></tr>
+  </table>
+
+  <h3>DSGVO-Compliance-Matrix</h3>
+  <table>
+    <tr><th>Anforderung</th><th>Mascoro-Nachweis</th></tr>
+    <tr><td>Art. 5(1)(f) — Integrität und Vertraulichkeit</td><td>AES-256-GCM Vault, Fail-Closed Pipeline</td></tr>
+    <tr><td>Art. 5(2) — Rechenschaftspflicht</td><td>Tamper-Evident Audit-Log mit Chained-Hash</td></tr>
+    <tr><td>Art. 17 — Recht auf Löschung</td><td>Vault-Delete-API: Token-Mapping löschbar</td></tr>
+    <tr><td>Art. 25 — Privacy by Design</td><td>Tokenisierung als Pflichtschritt, Default-Maximum</td></tr>
+    <tr><td>Art. 32 — Technische Maßnahmen</td><td>AES-256-GCM, Argon2id, HMAC-SHA256, RBAC</td></tr>
+    <tr><td>Art. 44 — Drittlandübermittlung</td><td>Kein Klartextdaten verlassen Netzwerk (Fail-Closed)</td></tr>
+  </table>
+
+  <h3>Audit-Log-Integrität</h3>
+  <pre>Eintrag_N = {
+  TimestampUtc,
+  UserId,
+  Action,          // "TOKENIZE" | "DETOKENIZE" | "VAULT_ACCESS" | ...
+  DocumentHash,    // SHA-256 des Originaldokuments
+  PreviousHash,    // Hash(Eintrag_N-1) → Kettenintegrität
+  Hmac             // HMAC über alle obigen Felder
+}
+→ Append-Only: DB-Trigger verhindert UPDATE/DELETE
+→ Jede nachträgliche Änderung bricht Kettenintegrität</pre>
+</div>
+
+<!-- ==================== PROJEKTSTRUKTUR ==================== -->
+<div id="structure" class="tab">
+  <h2>Projektstruktur</h2>
+  <p class="subtitle">.NET 9 Clean Architecture · 5 Projekte · 6 Test-Projekte</p>
+
+  <h3>Solution-Übersicht</h3>
+  <pre>Mascoro.sln
+├── src/
+│   ├── Mascoro.Core/           # Engines, Domain-Logik, Interfaces
+│   │                        # → Keine externen Abhängigkeiten
+│   ├── Mascoro.Application/    # Use Cases, Orchestratoren, DTOs
+│   │                        # → Referenziert: Core
+│   ├── Mascoro.Infrastructure/ # Vault, Logging, Repositories
+│   │                        # → Referenziert: Application
+│   ├── Mascoro.Security/       # Zero Trust, RBAC, Kryptografie
+│   │                        # → Referenziert: Core, Application
+│   └── Mascoro.UI/             # WinUI 3, ViewModels, Views
+│                            # → Referenziert: Application, Security
+└── tests/
+    ├── Mascoro.Core.Tests/
+    ├── Mascoro.Application.Tests/
+    ├── Mascoro.Infrastructure.Tests/
+    ├── Mascoro.Security.Tests/
+    └── Mascoro.Integration.Tests/</pre>
+
+  <h3>Mascoro.Core — Engines</h3>
+  <table>
+    <tr><th>Engine</th><th>Verantwortung</th><th>Abnahmekriterium</th></tr>
+    <tr><td>FileEngine</td><td>Import/Export DOCX, PDF, XLSX, CSV, TXT, RTF</td><td>Dateien öffnen + speichern (Phase 2)</td></tr>
+    <tr><td>MetaSanitizer</td><td>Autor, Firma, Kommentare, Versionshistorie entfernen</td><td>Keine sensiblen Metadaten (Phase 3)</td></tr>
+    <tr><td>DsgvoEngine</td><td>NER: Namen, Adressen, E-Mail, Telefon, IBAN, Kundennummern</td><td>≥95% Erkennungsrate (Phase 4)</td></tr>
+    <tr><td>DvgwEngine</td><td>G/W/GW-Regelwerke, Betriebsdruck, Prüfdruck, Leckrate, Stationsdaten</td><td>DVGW-Testkatalog besteht (Phase 5)</td></tr>
+    <tr><td>TokenEngine</td><td>PV::UUIDv7::HASH — eindeutig, signiert, dokumentgebunden</td><td>Manipulationsprüfung besteht (Phase 6)</td></tr>
+    <tr><td>OcrEngine</td><td>Tesseract 5 + Windows OCR für PDF/PNG/JPG/TIFF</td><td>≥90% OCR-Genauigkeit (Phase 8)</td></tr>
+    <tr><td>SemanticPrivacyEngine</td><td>ONNX/Phi-3-mini: Kontextanalyse, Reidentifikation, Inference</td><td>Semantische Risikoanalyse (Phase 9)</td></tr>
+    <tr><td>AttackSimulator</td><td>Red-Team: Reidentifikation, Kontext, Standort, Betreiberableitung</td><td>Risikoscore berechnet (Phase 10)</td></tr>
+    <tr><td>RecoveryEngine</td><td>Embedding-basierte Wiederherstellung fehlender Tokens</td><td>&gt;95% Recovery Rate (Phase 11)</td></tr>
+  </table>
+
+  <h3>NuGet-Abhängigkeiten</h3>
+  <table>
+    <tr><th>Paket</th><th>Verwendung</th></tr>
+    <tr><td>TasmanianDevil</td><td>Offline .NET PII-Erkennung (Presidio-Port)</td></tr>
+    <tr><td>DocumentFormat.OpenXml</td><td>DOCX-Parsing und -Schreiben</td></tr>
+    <tr><td>PdfPig</td><td>PDF-Text-Extraktion (rein .NET)</td></tr>
+    <tr><td>ClosedXML</td><td>XLSX</td></tr>
+    <tr><td>Tesseract</td><td>OCR-Engine</td></tr>
+    <tr><td>Microsoft.ML.OnnxRuntime</td><td>Lokale KI-Modelle (Phi-3-mini)</td></tr>
+    <tr><td>libsodium-net</td><td>AES-256-GCM, Argon2id</td></tr>
+    <tr><td>SQLitePCL.raw + SQLCipher</td><td>Verschlüsselte SQLite-Datenbank</td></tr>
+    <tr><td>Serilog</td><td>Strukturiertes Logging</td></tr>
+    <tr><td>CommunityToolkit.Mvvm</td><td>MVVM für WinUI 3</td></tr>
+    <tr><td>UUIDNext</td><td>UUIDv7-Generierung</td></tr>
+    <tr><td>xUnit + FluentAssertions + Moq</td><td>Testing</td></tr>
+  </table>
+</div>
+
+<!-- ==================== PHASE 1 PLAN ==================== -->
+<div id="plan" class="tab">
+  <h2>Implementierungsplan — Phase 1: Core Engine</h2>
+  <p class="subtitle">6 Tasks · Ziel: Anwendung startet fehlerfrei · TDD-Ansatz</p>
+
+  <div class="phase-grid">
+    <div class="phase-card phase-done"><div class="phase-num">PHASE 0</div><div class="phase-name">Architektur</div><div class="phase-crit">✅ Abgeschlossen</div></div>
+    <div class="phase-card" style="border-color:rgba(79,142,247,0.4);background:rgba(79,142,247,0.05)"><div class="phase-num" style="color:var(--accent)">PHASE 1</div><div class="phase-name">Core Engine</div><div class="phase-crit">🔵 Als nächstes</div></div>
+    <div class="phase-card"><div class="phase-num">PHASE 2</div><div class="phase-name">Datei-Engine</div><div class="phase-crit">⬜ Ausstehend</div></div>
+    <div class="phase-card"><div class="phase-num">PHASE 3</div><div class="phase-name">MetaSanitizer</div><div class="phase-crit">⬜ Ausstehend</div></div>
+    <div class="phase-card"><div class="phase-num">PHASE 4</div><div class="phase-name">DSGVO Engine</div><div class="phase-crit">⬜ Ausstehend</div></div>
+    <div class="phase-card"><div class="phase-num">PHASE 5</div><div class="phase-name">DVGW Engine</div><div class="phase-crit">⬜ Ausstehend</div></div>
+    <div class="phase-card"><div class="phase-num">PHASE 6</div><div class="phase-name">Token Engine</div><div class="phase-crit">⬜ Ausstehend</div></div>
+    <div class="phase-card"><div class="phase-num">PHASE 7</div><div class="phase-name">Vault System</div><div class="phase-crit">⬜ Ausstehend</div></div>
+    <div class="phase-card"><div class="phase-num">PHASE 8</div><div class="phase-name">OCR Engine</div><div class="phase-crit">⬜ Ausstehend</div></div>
+    <div class="phase-card"><div class="phase-num">PHASE 9</div><div class="phase-name">Semantic Privacy</div><div class="phase-crit">⬜ Ausstehend</div></div>
+    <div class="phase-card"><div class="phase-num">PHASE 10</div><div class="phase-name">Attack Simulator</div><div class="phase-crit">⬜ Ausstehend</div></div>
+    <div class="phase-card"><div class="phase-num">PHASE 11-15</div><div class="phase-name">Recovery → Final</div><div class="phase-crit">⬜ Ausstehend</div></div>
+  </div>
+
+  <h3>Phase 1 — 6 Tasks</h3>
+  <table>
+    <tr><th>#</th><th>Task</th><th>Deliverable</th></tr>
+    <tr><td>1</td><td>Solution und Projekte anlegen</td><td>Mascoro.sln mit 5 Projekten + 2 Test-Projekten, korrekte Referenzen</td></tr>
+    <tr><td>2</td><td>Core — Domain Models + Exceptions</td><td>Entity, Document, Token, ProcessingResult, RiskScore als Records; MascoroException-Hierarchie</td></tr>
+    <tr><td>3</td><td>Core — Abstractions (9 Interfaces)</td><td>IFileEngine, IDsgvoEngine, IDvgwEngine, ITokenEngine, IOcrEngine, ISemanticPrivacyEngine, IAttackSimulator, IRecoveryEngine, IMetaSanitizer</td></tr>
+    <tr><td>4</td><td>Application — Enums + Repository-Interfaces</td><td>ProcessingMode, IVaultRepository, IAuditRepository, AddMascoroApplication()</td></tr>
+    <tr><td>5</td><td>Infrastructure — SecureLogger</td><td>LogSanitizer (PII aus Logs filtern), SecureLogger&lt;T&gt; Wrapper</td></tr>
+    <tr><td>6</td><td>Gesamt-DI + Startup-Test</td><td>AddMascoroInfrastructure(), AddMascoroSecurity(), Integration-Test: Container löst alle Services auf</td></tr>
+  </table>
+
+  <h3>Abnahmekriterium Phase 1</h3>
+  <pre>dotnet build Mascoro.sln     # 0 Errors
+dotnet test Mascoro.sln      # Alle Tests grün (LogSanitizer, Entity, DI-Container)
+
+WinUI 3 App zeigt leeres Fenster mit Titel "AI Privacy Gateway"</pre>
+
+  <h3>EntityType Enum (vollständig)</h3>
+  <pre>public enum EntityType
+{
+    // DSGVO
+    Name, Address, Email, Phone, Iban, CustomerNumber,
+    // DVGW
+    DvgwRuleset, OperatingPressure, TestPressure,
+    LeakRate, StationData, NetworkData
+}</pre>
+</div>
+
+</main>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

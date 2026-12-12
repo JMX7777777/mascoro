@@ -1,0 +1,36 @@
+namespace Mascoro.Core.Domain;
+
+/// <summary>
+/// Klassifizierung erkannter personenbezogener / DVGW-relevanter Datenkategorien.
+/// Reihenfolge: Zuerst DSGVO-Entitäten, dann DVGW-spezifische.
+/// </summary>
+public enum EntityType
+{
+    // ── DSGVO-Kategorien ─────────────────────────────────────────────────────
+    Person        = 1,
+    Email         = 2,
+    Phone         = 3,
+    Address       = 4,
+    Iban          = 5,
+    TaxId         = 6,
+    SocialSecurity = 7,
+    DateOfBirth   = 8,
+    IpAddress     = 9,
+    Credential    = 10,
+    CustomerNumber = 11,   // Kunden-, Vertrags-, Rechnungsnummer, Marktlokation, Zählpunkt (Masterplan: „Kundennummern“)
+
+    // ── DVGW-spezifische Kategorien (G/W/GW-Regelwerke) ─────────────────────
+    StationId         = 100,   // Stationskennzeichen (z.B. DS 3001.A)
+    NetworkSegment    = 101,   // Netzkennzeichen (Leitungsabschnitt)
+    PressureValue     = 102,   // Betriebsdruck / Prüfdruck in bar
+    LeakRate          = 103,   // Leckrate (ml/h oder %)
+    GeoCoordinate     = 104,   // GPS-Koordinaten einer Anlage
+    AssetSerial       = 105,   // Seriennummer Zähler / Regler / Armatur
+    OperatorId        = 106,   // Betreiber-ID (Versorger-Kennung)
+    CadastralRef      = 107,   // Flurstücknummer / Katasterreferenz
+    SafetyClass       = 108,   // Sicherheitsklasse (MOP, MAOP)
+    InspectionDate    = 109,   // Prüfdatum (§16 BetrSichV)
+
+    // ── Fallback ──────────────────────────────────────────────────────────────
+    Unknown = 999
+}

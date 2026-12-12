@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             x:Class="Mascoro.UI.Views.HistoryView" x:DataType="vm:HistoryViewModel">
+    <Grid RowDefinitions="Auto,Auto,Auto,*" ColumnDefinitions="360,*">
+        <TextBlock Grid.ColumnSpan="2" Text="{x:Static p:UiText.History_Title}" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,12" />
+        <Border x:Name="HelpText" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,12" Background="{DynamicResource MascoroHelpBackgroundBrush}" CornerRadius="10" Padding="14,10">
+            <TextBlock Text="{x:Static p:UiText.Help_History}" TextWrapping="Wrap" />
+        </Border>
+        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{x:Static p:UiText.History_Empty}" Opacity="0.7" IsVisible="{Binding IsEmpty}" />
+        <ListBox x:Name="HistoryList" Grid.Row="3" ItemsSource="{Binding Entries}" SelectedItem="{Binding SelectedEntry}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:HistoryItem">
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="{Binding Summary}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Preview}" Opacity="0.7" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <DockPanel Grid.Row="3" Grid.Column="1" Margin="16,0,0,0">
+            <Button DockPanel.Dock="Bottom" Margin="0,8,0,0" Content="{x:Static p:UiText.History_Copy}" Command="{Binding CopyCommand}" />
+            <TextBox Text="{Binding SelectedText}" IsReadOnly="True" TextWrapping="Wrap" />
+        </DockPanel>
+    </Grid>
+</UserControl>

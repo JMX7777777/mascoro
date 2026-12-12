@@ -1,0 +1,13 @@
+Package: mascoro
+Version: {VERSION}
+Section: utils
+Priority: optional
+Architecture: {ARCH}
+Maintainer: Mascoro-Mitwirkende <mascoro@users.noreply.github.com>
+Homepage: https://github.com/JMX7777777/mascoro
+Installed-Size: {SIZE}
+Depends: tesseract-ocr, tesseract-ocr-deu, libice6, libsm6, libx11-6, libfontconfig1
+Description: Persönliche Daten schützen, bevor ein Text an eine KI geht
+ Mascoro ersetzt Namen, Adressen und andere persönliche Angaben durch
+ Markierungen, bevor ein Text mit einer KI geteilt wird, und holt die echten
+ Angaben in der Antwort lokal zurück. Alles bleibt auf dem eigenen Computer.

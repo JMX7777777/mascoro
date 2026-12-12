@@ -1,0 +1,26 @@
+# Mascoro
+
+> Mascoro is a free, open-source (MIT) desktop app for Windows, macOS and Linux that removes personal data (names, addresses, phone numbers, e-mail, bank details, customer and case numbers) from documents before they are pasted into ChatGPT, Microsoft Copilot or any other AI, and restores the real data in the AI's answer. Everything runs offline on the user's computer.
+
+Mascoro is meant for people who want to use AI with documents that contain personal data — offices, law firms, medical practices, utilities, public administration — while keeping to the GDPR. It replaces each value with a marker like `[Person 1 · K7Q2]`, stores the mapping encrypted (AES-256-GCM, Argon2id) on the device, checks the protected text with 27 re-identification attack patterns, and blocks sharing if a person could still be guessed. The user interface is in German.
+
+Key facts:
+- Input: Word, Excel, PDF, text, CSV, RTF, e-mail (.eml), scans (offline OCR with Tesseract). Output: plain text.
+- Detection: rules, a local multilingual BERT model (ONNX) for names, learned terms, industry packages (utilities, law firms, medical practices), user-defined terms.
+- Restoring tolerates small changes the AI makes to markers; it never guesses.
+- Roles with separate keys (editor, admin, read-only); the admin cannot restore real data. Tamper-evident audit log, encrypted backup, four-eyes restore, two-part emergency key.
+- No account, no cloud, no telemetry, no network access.
+- Limits: not guaranteed to find everything; the risk check is an estimate; images inside documents are not protected; installers are not code-signed.
+
+## Docs
+- [README](https://github.com/JMX7777777/mascoro/blob/main/README.md): overview, download, features, limits, FAQ
+- [User guide (German)](https://github.com/JMX7777777/mascoro/blob/main/docs/handbuch/benutzer.md): protect, check, share, restore
+- [Admin guide (German)](https://github.com/JMX7777777/mascoro/blob/main/docs/handbuch/admin.md): accounts, packages, backup, emergency key, retention
+- [Installation (German)](https://github.com/JMX7777777/mascoro/blob/main/docs/handbuch/installation.md): Windows, macOS, Linux, checksums
+- [Security concept](https://github.com/JMX7777777/mascoro/blob/main/docs/security-concept.md): cryptography and fail-closed design
+- [Compliance matrix](https://github.com/JMX7777777/mascoro/blob/main/docs/compliance/compliance-matrix.md): GDPR, NIS2, ISO 27001/27019 mapping
+
+## Optional
+- [Full description for language models](https://jmx7777777.github.io/mascoro/llms-full.txt)
+- [Releases](https://github.com/JMX7777777/mascoro/releases)
+- [Architecture](https://github.com/JMX7777777/mascoro/blob/main/docs/architecture.md)

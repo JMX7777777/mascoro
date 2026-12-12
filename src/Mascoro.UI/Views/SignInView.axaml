@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             x:Class="Mascoro.UI.Views.SignInView" x:DataType="vm:SignInViewModel">
+    <StackPanel Width="360" Spacing="12" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <ic:SymbolIcon Symbol="LockClosed" FontSize="40" HorizontalAlignment="Left" />
+        <TextBlock Text="{x:Static p:UiText.SignIn_Title}" FontSize="28" FontWeight="SemiBold" />
+            <Border x:Name="HelpText" Background="{DynamicResource MascoroHelpBackgroundBrush}" CornerRadius="10" Padding="14,10">
+                <TextBlock Text="{x:Static p:UiText.Help_SignIn}" TextWrapping="Wrap" />
+            </Border>
+        <TextBlock Text="{Binding Notice}" TextWrapping="Wrap" IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <TextBox x:Name="UserName" PlaceholderText="{x:Static p:UiText.SignIn_UserName}" Text="{Binding UserName}" />
+        <TextBox x:Name="Password" PlaceholderText="{x:Static p:UiText.SignIn_Password}" PasswordChar="●" Text="{Binding Password}">
+            <TextBox.KeyBindings>
+                <KeyBinding Gesture="Enter" Command="{Binding SignInCommand}" />
+            </TextBox.KeyBindings>
+        </TextBox>
+        <TextBlock Text="{Binding Error}" Foreground="{DynamicResource MascoroDangerBrush}" TextWrapping="Wrap" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <Button x:Name="SignInButton" Content="{x:Static p:UiText.SignIn_Button}" Classes="accent" Command="{Binding SignInCommand}" IsDefault="True" />
+        <Button x:Name="OpenRestoreButton" Content="{x:Static p:UiText.SignIn_Restore}" Classes="link"
+                Command="{Binding OpenRestoreCommand}" Margin="0,16,0,0" />
+    </StackPanel>
+</UserControl>

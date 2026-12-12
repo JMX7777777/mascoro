@@ -1,0 +1,20 @@
+# Bauergebnisse
+bin/
+obj/
+artifacts/
+TestResults/
+
+# Werkzeuge und Editoren
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Arbeitsnotizen der Entwicklung (nicht Teil des Projekts)
+.superpowers/
+CLAUDE.md
+
+# Betriebssystem
+.DS_Store
+Thumbs.db

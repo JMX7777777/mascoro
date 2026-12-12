@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jmx7777777.github.io/mascoro/sitemap.xml

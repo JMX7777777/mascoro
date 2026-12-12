@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Mascoro.Presentation"
+             xmlns:p="using:Mascoro.Presentation"
+             x:Class="Mascoro.UI.Views.RestoreView" x:DataType="vm:RestoreViewModel">
+    <StackPanel Spacing="10" MaxWidth="640" HorizontalAlignment="Left">
+        <TextBlock Text="{x:Static p:UiText.Restore_Title}" FontSize="20" FontWeight="SemiBold" />
+        <TextBlock TextWrapping="Wrap"
+                   Text="{x:Static p:UiText.Restore_Hint}" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="PickBackupButton" Content="{x:Static p:UiText.Restore_Pick}" Command="{Binding PickFileCommand}" />
+            <TextBlock x:Name="BackupPath" Text="{Binding BackupPath}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <Grid ColumnDefinitions="*,12,*" RowDefinitions="Auto,Auto,Auto">
+            <TextBlock Text="{x:Static p:UiText.Restore_Admin}" FontWeight="SemiBold" />
+            <TextBox Grid.Row="1" x:Name="RestoreAdminName" PlaceholderText="{x:Static p:UiText.Restore_AdminName}" Text="{Binding AdminName}" />
+            <TextBox Grid.Row="2" x:Name="RestoreAdminPassword" PlaceholderText="{x:Static p:UiText.Restore_AdminPassword}" PasswordChar="●" Text="{Binding AdminPassword}" Margin="0,6,0,0" />
+            <TextBlock Grid.Column="2" Text="{x:Static p:UiText.Restore_Operator}" FontWeight="SemiBold" />
+            <TextBox Grid.Column="2" Grid.Row="1" x:Name="RestoreOperatorName" PlaceholderText="{x:Static p:UiText.Restore_OperatorName}" Text="{Binding OperatorName}" />
+            <TextBox Grid.Column="2" Grid.Row="2" x:Name="RestoreOperatorPassword" PlaceholderText="{x:Static p:UiText.Restore_OperatorPassword}" PasswordChar="●" Text="{Binding OperatorPassword}" Margin="0,6,0,0" />
+        </Grid>
+        <Button x:Name="VerifyBackupButton" Content="{x:Static p:UiText.Restore_Verify}" Command="{Binding VerifyCommand}" />
+        <CheckBox x:Name="RestoreConfirmed" IsChecked="{Binding Confirmed}"
+                  Content="{x:Static p:UiText.Restore_Confirm}" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="RestoreButton" Content="{x:Static p:UiText.Restore_Button}" Classes="accent" Command="{Binding RestoreCommand}" />
+            <Button Content="{x:Static p:UiText.Restore_Back}" Command="{Binding BackCommand}" IsVisible="{Binding CanGoBack}" />
+        </StackPanel>
+        <TextBlock x:Name="RestoreMessage" Text="{Binding Message}" Foreground="{DynamicResource MascoroSuccessBrush}" TextWrapping="Wrap" IsVisible="{Binding Message, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <TextBlock x:Name="RestoreError" Text="{Binding Error}" Foreground="{DynamicResource MascoroDangerBrush}" TextWrapping="Wrap" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    </StackPanel>
+</UserControl>

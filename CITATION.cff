@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use Mascoro in research or publications, please cite it as below."
+title: "Mascoro"
+abstract: "Desktop app that removes personal data from documents before they are shared with AI systems and restores it locally in the answer."
+type: software
+authors:
+  - name: "Mascoro contributors"
+license: MIT
+version: 1.0.0
+repository-code: "https://github.com/JMX7777777/mascoro"
+keywords:
+  - privacy
+  - gdpr
+  - anonymization
+  - pseudonymization
+  - llm

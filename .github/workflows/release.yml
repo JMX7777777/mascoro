@@ -1,0 +1,129 @@
+# Mascoro — testen auf allen Systemen und Installer bauen (Phase 15f).
+# Läuft bei jedem Versions-Tag (v1.2.3) und auf Knopfdruck. Erst nach dem Hochladen auf GitHub aktiv.
+# Unsigniert (keine gekauften Zertifikate): SmartScreen/Gatekeeper-Hinweise stehen im Installationshandbuch.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Tesseract (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-deu libice6 libsm6 libx11-6 libfontconfig1
+      - name: Tesseract (macOS)
+        if: runner.os == 'macOS'
+        run: brew install tesseract tesseract-lang
+      - name: Tesseract (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install tesseract --no-progress -y
+          Invoke-WebRequest https://github.com/tesseract-ocr/tessdata/raw/4.1.0/deu.traineddata -OutFile "$env:ProgramFiles\Tesseract-OCR\tessdata\deu.traineddata"
+      - name: KI-Modell (Prüfsummen werden geprüft)
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then pwsh -File scripts/download-models.ps1; else bash scripts/download-models.sh; fi
+      - name: Tests (ohne Rauchtest — braucht einen Bildschirm)
+        run: dotnet test Mascoro.sln -c Release --filter "Category!=Smoke"
+
+  windows:
+    name: Installer Windows
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Werkzeuge
+        shell: pwsh
+        run: |
+          choco install innosetup tesseract --no-progress -y
+          Invoke-WebRequest https://github.com/tesseract-ocr/tessdata/raw/4.1.0/deu.traineddata -OutFile "$env:ProgramFiles\Tesseract-OCR\tessdata\deu.traineddata"
+      - name: Bauen (win-x64, win-arm64)
+        shell: pwsh
+        run: ./scripts/publish.ps1 -Runtimes win-x64,win-arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-windows
+          path: artifacts/installer/*
+
+  linux:
+    name: Installer Linux
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: appimagetool
+        run: |
+          sudo apt-get update && sudo apt-get install -y libfuse2
+          curl -fsSL -o appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          curl -fsSL -o runtime-aarch64 https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-aarch64
+          chmod +x appimagetool && echo "APPIMAGETOOL=$PWD/appimagetool" >> "$GITHUB_ENV"
+      - name: Bauen (linux-x64)
+        run: bash scripts/publish.sh linux-x64
+      - name: Bauen (linux-arm64)
+        run: APPIMAGE_RUNTIME="$PWD/runtime-aarch64" bash scripts/publish.sh linux-arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-linux
+          path: artifacts/installer/*
+
+  macos:
+    name: Installer macOS
+    needs: test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Bauen (osx-x64, osx-arm64)
+        run: bash scripts/publish.sh osx-x64 osx-arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-macos
+          path: artifacts/installer/*
+
+  release:
+    name: Release veröffentlichen
+    needs: [windows, linux, macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Prüfsummen
+        run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Release anlegen (Entwurf — Versionshinweise von Hand ergänzen)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --draft --title "Mascoro ${GITHUB_REF_NAME#v}" --notes "Installer für Windows, Linux und macOS. Prüfsummen in SHA256SUMS.txt."
