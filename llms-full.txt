@@ -7,7 +7,7 @@ Mascoro is meant for people who want to use AI with documents that contain perso
 
 Key facts:
 - Input: Word, Excel, PDF, text, CSV, RTF, e-mail (.eml), scans (offline OCR with Tesseract). Output: plain text.
-- Detection: rules, a local multilingual BERT model (ONNX) for names, learned terms, industry packages (utilities, law firms, medical practices), user-defined terms.
+- Detection (German and English texts, incl. UK/US addresses, postcodes, National Insurance and Social Security numbers): rules, a local multilingual BERT model (ONNX) for names, learned terms, industry packages (utilities, law firms, medical practices), user-defined terms.
 - Restoring tolerates small changes the AI makes to markers; it never guesses.
 - Roles with separate keys (editor, admin, read-only); the admin cannot restore real data. Tamper-evident audit log, encrypted backup, four-eyes restore, two-part emergency key.
 - No account, no cloud, no telemetry, no network access.
@@ -91,7 +91,8 @@ Die Zuordnung zwischen Markierungen und echten Angaben liegt **verschlüsselt au
 - **Manipulationssicheres Protokoll** mit KRITIS-Bericht; **verschlüsselte Sicherung** mit Vier-Augen-Wiederherstellung und
   zweiteiligem Notfallschlüssel
 - Drei Stile: Hell, Dunkel, Warm – dazu Automatisch
-- Oberfläche und Handbücher auf Deutsch und Englisch (umschaltbar)
+- Oberfläche und Handbücher auf Deutsch und Englisch (umschaltbar); erkennt auch englische Texte (Anschriften, Postleitzahlen,
+  Sozialversicherungs- und Kontonummern aus UK, USA und Irland)
 
 ## Ehrliche Grenzen
 
@@ -202,7 +203,7 @@ The mapping between markers and real data is stored **encrypted on your computer
 ## Honest limits
 
 - Mascoro finds a lot, but **not guaranteed everything**. Look at the markers before sharing.
-- Recognition is tuned for German documents; how well English texts are protected has not been measured yet.
+- Recognition is measured on German and English test texts (English: 97 % on an independent test set); other languages are not measured.
 - The re-identification check is an estimate, not a proof.
 - Images inside documents (photos, signatures) are not protected — text only. Output is plain text, not the original format.
 - No signed installers, no auto-update (by design: Mascoro never goes online).
@@ -582,9 +583,9 @@ Download: Seite **Releases** des Projekts auf GitHub. Zu jeder Datei steht eine 
 
 | System | Befehl |
 |---|---|
-| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.1.0-windows-x64-setup.exe -Algorithm SHA256` |
-| macOS | `shasum -a 256 Mascoro-1.1.0-macos-arm64.dmg` |
-| Linux | `sha256sum mascoro_1.1.0_amd64.deb` |
+| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.2.0-windows-x64-setup.exe -Algorithm SHA256` |
+| macOS | `shasum -a 256 Mascoro-1.2.0-macos-arm64.dmg` |
+| Linux | `sha256sum mascoro_1.2.0_amd64.deb` |
 
 Die Ausgabe muss mit der Zeile in `SHA256SUMS.txt` übereinstimmen.
 
@@ -616,7 +617,7 @@ Die Texterkennung für Scans (Tesseract, mit deutschen Sprachdaten) ist enthalte
 ### Debian, Ubuntu, Linux Mint (.deb)
 
 ```bash
-sudo apt install ./mascoro_1.1.0_amd64.deb      # ARM: mascoro_1.1.0_arm64.deb
+sudo apt install ./mascoro_1.2.0_amd64.deb      # ARM: mascoro_1.2.0_arm64.deb
 ```
 
 `apt` installiert Tesseract mit deutschen Sprachdaten und die nötigen Bibliotheken automatisch. Start über das Anwendungsmenü oder
@@ -625,8 +626,8 @@ mit `mascoro`. Entfernen: `sudo apt remove mascoro` (deine Daten in `~/.local/sh
 ### Andere Distributionen (AppImage)
 
 ```bash
-chmod +x Mascoro-1.1.0-linux-x86_64.AppImage
-./Mascoro-1.1.0-linux-x86_64.AppImage
+chmod +x Mascoro-1.2.0-linux-x86_64.AppImage
+./Mascoro-1.2.0-linux-x86_64.AppImage
 ```
 
 Für Scans Tesseract über die Paketverwaltung installieren, z. B. `sudo dnf install tesseract tesseract-langpack-deu` (Fedora) oder
@@ -815,9 +816,9 @@ For things Mascoro cannot know – project names, order numbers, internal abbrev
 - The check estimates how easily someone could guess the person – an estimate, not a proof.
 - Pictures in documents (e.g. signatures, photos) are not protected – only text.
 - The output is always **text**, not the original format.
-- Recognition is tuned for **German documents** (hint words, address formats, German numbers). In English texts the AI model
-  still finds names, and e-mail addresses, phone numbers and IBANs are found as well – but how well English texts are protected
-  has not been measured yet. Check the markers especially carefully there. Scans are read with German language data.
+- Recognition works for **German and English** documents (UK, US, Ireland): names, addresses and postcodes, phone numbers,
+  National Insurance and Social Security numbers, dates of birth, account and reference numbers. Scans are read with German
+  language data, which also reads English letters.
 - Whoever uses Mascoro remains responsible for sharing (GDPR). Mascoro helps, but does not replace data-protection advice.
 
 ## 8. Frequently asked questions
@@ -1010,9 +1011,9 @@ Download: the project's **Releases** page on GitHub. Every file has a checksum i
 
 | System | Command |
 |---|---|
-| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.1.0-windows-x64-setup.exe -Algorithm SHA256` |
-| macOS | `shasum -a 256 Mascoro-1.1.0-macos-arm64.dmg` |
-| Linux | `sha256sum mascoro_1.1.0_amd64.deb` |
+| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.2.0-windows-x64-setup.exe -Algorithm SHA256` |
+| macOS | `shasum -a 256 Mascoro-1.2.0-macos-arm64.dmg` |
+| Linux | `sha256sum mascoro_1.2.0_amd64.deb` |
 
 The output must match the line in `SHA256SUMS.txt`.
 
@@ -1044,7 +1045,7 @@ Text recognition for scans (Tesseract, with German language data) is included.
 ### Debian, Ubuntu, Linux Mint (.deb)
 
 ```bash
-sudo apt install ./mascoro_1.1.0_amd64.deb      # ARM: mascoro_1.1.0_arm64.deb
+sudo apt install ./mascoro_1.2.0_amd64.deb      # ARM: mascoro_1.2.0_arm64.deb
 ```
 
 `apt` installs Tesseract with German language data and the required libraries automatically. Start it from the
@@ -1053,8 +1054,8 @@ application menu or with `mascoro`. Remove it with `sudo apt remove mascoro` (yo
 ### Other distributions (AppImage)
 
 ```bash
-chmod +x Mascoro-1.1.0-linux-x86_64.AppImage
-./Mascoro-1.1.0-linux-x86_64.AppImage
+chmod +x Mascoro-1.2.0-linux-x86_64.AppImage
+./Mascoro-1.2.0-linux-x86_64.AppImage
 ```
 
 For scans install Tesseract with your package manager, e.g. `sudo dnf install tesseract tesseract-langpack-deu` (Fedora) or

@@ -73,8 +73,9 @@ internal static class DsgvoRecognizers
     /// </summary>
     private static readonly Recognizer Credential = new PatternRecognizer(EntityType.Credential, Patterns.Create(
         @"(?<![\p{L}])(?:Passwort|Kennwort|Password|Passwd|Pwd|PIN|PUK|Zugangscode|Zugangsdaten|Zugangsschlüssel" +
-        @"|WLAN-Schlüssel|WLAN-Passwort|WLAN-Kennwort|WPA-Schlüssel|API-?Key|API-?Schlüssel|Secret|Token|Geheimwort|Login-Passwort)" +
-        @"(?:(?<sep>\s*[:=]\s*)|\s+)(?<value>[^\s,;]+?)(?=[.,;)]?(?:\s|$))", RegexOptions.IgnoreCase),
+        @"|WLAN-Schlüssel|WLAN-Passwort|WLAN-Kennwort|WPA-Schlüssel|API-?Key|API-?Schlüssel|Secret|Token|Geheimwort|Login-Passwort" +
+        @"|Wi-?Fi\spassword|Passcode|pw|User\s?name|User|Login)" + // Phase 17: englische Stichwörter
+        @"(?:\s+(?:is|was|lautet|ist))?(?:(?<sep>\s*[:=]\s*)|\s+)(?<value>[^\s,;]+?)(?=[.,;)]?(?:\s|$))", RegexOptions.IgnoreCase),
         m => m.Groups["sep"].Success || m.Groups["value"].Value.Any(c => !char.IsLetter(c)), strength: 3);
 
     // ── Kundennummern (Masterplan) ────────────────────────────────────────────────
@@ -122,6 +123,7 @@ internal static class DsgvoRecognizers
             Patterns.Create(@"(?<![\p{L}\p{N}])DE\d{11}[A-Z0-9]{20}(?![\p{L}\p{N}])"), strength: 2), // Zählpunktbezeichnung
         new AddressRecognizer(),
         new TableRecognizer(),
+        .. EnglishRecognizers.All, // Phase 17
     ];
 }
 

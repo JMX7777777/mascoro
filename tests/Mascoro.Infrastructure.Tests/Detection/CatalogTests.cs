@@ -141,6 +141,58 @@ public sealed class CatalogTests(ITestOutputHelper output)
         }
     }
 
+    // ── Phase 17: englische Texte ────────────────────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Ausgangsmessung 2026-12-12 vor den englischen Regeln: E1 nur Regeln 34,6 %, mit KI 48,7 %; E2 nur Regeln 24,3 %, mit KI 40,5 %.
+    /// E2 wird nie zum Verbessern genutzt — sein Wert darf nur steigen.
+    /// </summary>
+    private const double EnglishHoldoutBaseline = 0.97; // nach den englischen Regeln (Phase 17): 36 von 37 = 97,3 % mit KI, 89,2 % nur Regeln
+
+    [Fact]
+    public async Task English_catalogue_reaches_at_least_90_percent_with_rules_alone()
+    {
+        var result = await Evaluate(EnglishCatalog.Samples);
+
+        Report(result);
+        result.RecallFor(_ => true).Should().BeGreaterThanOrEqualTo(0.90, result.Misses());
+    }
+
+    [Fact]
+    [Trait("Category", "Model")]
+    public async Task English_catalogue_reaches_at_least_95_percent_overall_and_90_percent_per_type()
+    {
+        var result = await Evaluate(EnglishCatalog.Samples, withAi: true);
+
+        Report(result);
+        result.RecallFor(_ => true).Should().BeGreaterThanOrEqualTo(0.95, result.Misses());
+        foreach (var type in result.TypesExpected)
+            result.RecallFor(t => t == type).Should().BeGreaterThanOrEqualTo(0.90, $"Typ {type}: {result.Misses()}");
+    }
+
+    [Fact]
+    [Trait("Category", "Model")]
+    public async Task English_detections_are_at_least_95_percent_precise()
+    {
+        var result = await Evaluate([.. EnglishCatalog.Samples, .. EnglishCatalog.Negatives], withAi: true);
+
+        Report(result);
+        result.Precision.Should().BeGreaterThanOrEqualTo(0.95, result.FalseAlarms());
+    }
+
+    [Fact]
+    [Trait("Category", "Model")]
+    public async Task English_holdout_catalogue_is_measured_honestly()
+    {
+        var rulesOnly = await Evaluate(EnglishHoldoutCatalog.Samples);
+        var result = await Evaluate(EnglishHoldoutCatalog.Samples, withAi: true);
+
+        output.WriteLine($"Prüfkatalog E2 nur Regeln: {rulesOnly.RecallFor(_ => true):P1}");
+        Report(result);
+        result.RecallFor(_ => true).Should().BeGreaterThanOrEqualTo(EnglishHoldoutBaseline, result.Misses());
+        result.Precision.Should().BeGreaterThanOrEqualTo(0.95, result.FalseAlarms());
+    }
+
     private static async Task<Document> DetectAll(string text, bool withAi = false)
     {
         var doc = new Document(Guid.CreateVersion7(), "/katalog/test.txt", text, []);

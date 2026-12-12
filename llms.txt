@@ -6,7 +6,7 @@ Mascoro is meant for people who want to use AI with documents that contain perso
 
 Key facts:
 - Input: Word, Excel, PDF, text, CSV, RTF, e-mail (.eml), scans (offline OCR with Tesseract). Output: plain text.
-- Detection: rules, a local multilingual BERT model (ONNX) for names, learned terms, industry packages (utilities, law firms, medical practices), user-defined terms.
+- Detection (German and English texts, incl. UK/US addresses, postcodes, National Insurance and Social Security numbers): rules, a local multilingual BERT model (ONNX) for names, learned terms, industry packages (utilities, law firms, medical practices), user-defined terms.
 - Restoring tolerates small changes the AI makes to markers; it never guesses.
 - Roles with separate keys (editor, admin, read-only); the admin cannot restore real data. Tamper-evident audit log, encrypted backup, four-eyes restore, two-part emergency key.
 - No account, no cloud, no telemetry, no network access.

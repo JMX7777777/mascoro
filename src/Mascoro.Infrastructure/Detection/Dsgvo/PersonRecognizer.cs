@@ -27,29 +27,38 @@ internal sealed class PersonRecognizer : Recognizer
 
     private static readonly HashSet<string> Titles = new(StringComparer.Ordinal) { "Dr", "Prof", "Dipl", "Ing", "Mag", "Med" };
 
+    /// <summary>Phase 17: englische Titel ohne Punkt („Dr Okafor“, „Prof Marsh“) — im Englischen üblich.</summary>
+    private static readonly HashSet<string> TitlesWithoutDot = new(StringComparer.Ordinal) { "Dr", "Prof" };
+
     /// <summary>Anreden innerhalb von Listen („Teilnehmer: Hr. Pfeiffer, Frau Albers“) — kein Teil des Namens.</summary>
-    private static readonly HashSet<string> Salutations = new(StringComparer.Ordinal) { "Herr", "Herrn", "Frau", "Familie" };
+    private static readonly HashSet<string> Salutations = new(StringComparer.Ordinal) { "Herr", "Herrn", "Frau", "Familie", "Mr", "Mrs", "Ms", "Miss", "Mx" };
 
     private static readonly HashSet<string> AbbreviatedSalutations = new(StringComparer.Ordinal) { "Hr", "Fr", "Fam" };
 
     private static readonly Regex Salutation = Patterns.Create(
-        @"(?<![\p{L}])(?:Herrn?|Frau|Hr\.|Fr\.|Familie|Fam\.)[ \t]+");
+        @"(?<![\p{L}])(?:Herrn?|Frau|Hr\.|Fr\.|Familie|Fam\.|Mrs?\.?|Ms\.?|Miss|Mx\.?|Dr\.?(?=[ \t]+\p{Lu}))[ \t]+");
 
     private static readonly Regex ColonLabel = Patterns.Create(
         @"(?<![\p{L}])(?i:(?:Prüfer|Antragsteller|Anmelder|Besteller|Ersteller|Sachverständige[rn]?|Ansprechpartner|Ansprechperson|Kontaktperson|Kontakt|Bearbeiter" +
         @"|Sachbearbeiter|Verfasser|Autor|Melder|Monteur|Techniker|Netzmeister|Bauleiter|Projektleiter|Leiter|Kunde|Kundin" +
         @"|Mieter|Vermieter|Eigentümer|Auftraggeber|Teilnehmer|Teilnehmende|Anwesend|Anwesende|Name|Vorname|Nachname" +
         @"|Unterschrift|Unterzeichner|Absender|Empfänger|Von|An|Cc|CC|cc|Bcc|Verteiler|Zeuge|Zeugin|Ableser|Fahrer" +
-        @"|Erstellt von|Geprüft von|Freigegeben von|Verantwortlich|Verantwortlicher)(?:in|innen|en)?[ \t]*:" +
+        @"|Erstellt von|Geprüft von|Freigegeben von|Verantwortlich|Verantwortlicher" +
+        // Phase 17: englische Stichwörter
+        @"|Contact(?: person)?|Prepared by|Written by|Approved by|Checked by|Reported by|Requested by|Signed|Signed by|Customer|Client" +
+        @"|Tenant|Landlord|Owner|Attendees|Present|Participants|Witness|Engineer|Technician|Inspector|Applicant|Claimant|Author" +
+        @"|From|Sender|Recipient|Account holder|Full name|First name|Surname|Last name)(?:in|innen|en)?[ \t]*:" +
         @"|gez\.|i\.[ ]?A\.|i\.[ ]?V\.|ppa\.)[ \t]*");
 
     private static readonly Regex Closing = Patterns.Create(
         @"(?:Mit (?:freundlichen|besten|herzlichen|kollegialen|freundlichem) Gr(?:ü|ue)(?:ß|ss)(?:en)?|Freundliche Grüße|Viele Grüße" +
-        @"|Beste Grüße|Herzliche Grüße|Schöne Grüße|Liebe Grüße|Gruß|Grüße|MfG|LG|VG)[ \t]*,?[ \t]*\r?\n[ \t]*" +
+        @"|Beste Grüße|Herzliche Grüße|Schöne Grüße|Liebe Grüße|Gruß|Grüße|MfG|LG|VG" +
+        @"|Kind regards|Best regards|Warm regards|Regards|Yours sincerely|Yours faithfully|Yours truly|Many thanks|Thanks|Best wishes|Cheers)" +
+        @"[ \t]*,?[ \t]*\r?\n[ \t]*" +
         @"(?:(?:i\.[ ]?A\.|i\.[ ]?V\.|ppa\.)[ \t]*)?");
 
     private static readonly Regex Greeting = Patterns.Create(
-        @"(?<![\p{L}])(?:Hallo|Hi|Moin|Servus|Liebe|Lieber|Liebes|Guten Morgen|Guten Tag)[ \t]+");
+        @"(?<![\p{L}])(?:Hallo|Hi|Moin|Servus|Liebe|Lieber|Liebes|Guten Morgen|Guten Tag|Hello|Hey|Dear|Good morning|Good afternoon)[ \t]+");
 
     public override IEnumerable<Candidate> Find(string text, CancellationToken cancellationToken)
     {
@@ -176,7 +185,8 @@ internal sealed class PersonRecognizer : Recognizer
     private static int SkipTitles(string text, List<Token> tokens, int i)
     {
         while (i >= 0 && i < tokens.Count && Titles.Contains(tokens[i].Value)
-               && tokens[i].End < text.Length && text[tokens[i].End] == '.')
+               && tokens[i].End < text.Length
+               && (text[tokens[i].End] == '.' || (TitlesWithoutDot.Contains(tokens[i].Value) && text[tokens[i].End] == ' ')))
         {
             i = i + 1 < tokens.Count && tokens[i + 1].Start - tokens[i].End <= 3 ? i + 1 : -1;
         }
@@ -265,7 +275,7 @@ internal sealed class PersonRecognizer : Recognizer
         {
             "," => ",",
             ";" => ";",
-            "und" or "&" or "sowie" => "und",
+            "und" or "&" or "sowie" or "and" => "und",
             _ => null,
         };
     }

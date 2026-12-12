@@ -62,7 +62,8 @@ Die Zuordnung zwischen Markierungen und echten Angaben liegt **verschlüsselt au
 - **Manipulationssicheres Protokoll** mit KRITIS-Bericht; **verschlüsselte Sicherung** mit Vier-Augen-Wiederherstellung und
   zweiteiligem Notfallschlüssel
 - Drei Stile: Hell, Dunkel, Warm – dazu Automatisch
-- Oberfläche und Handbücher auf Deutsch und Englisch (umschaltbar)
+- Oberfläche und Handbücher auf Deutsch und Englisch (umschaltbar); erkennt auch englische Texte (Anschriften, Postleitzahlen,
+  Sozialversicherungs- und Kontonummern aus UK, USA und Irland)
 
 ## Ehrliche Grenzen
 

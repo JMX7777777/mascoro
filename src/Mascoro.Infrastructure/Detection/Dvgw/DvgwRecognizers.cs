@@ -129,6 +129,7 @@ internal static class DvgwRecognizers
     {
         "Betrieb", "Gebäude", "Bereich", "Gelände", "Anlage", "Station", "Typ", "Nr", "Gas", "Wasser", "Strom",
         "DN", "PN", "Revision", "Störung", "Wartung", "Prüfung", "Betreiber", "Nord-", "Teil", "Ebene",
+        "Road", "Street", "Lane", "Avenue", "Drive", "Way", "Close", "Place", "Square", "Hill", "Park", "Manager", "Staff", // Phase 17: englisch
     };
 
     private static readonly Recognizer Station = new PatternRecognizer(EntityType.StationId, StationRegex,

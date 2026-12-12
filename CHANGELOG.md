@@ -2,6 +2,20 @@
 
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
+## [1.2.0] – 2026-12-12
+
+### Added
+- Recognition of English texts (UK, US, Ireland): street addresses (“14 Elm Street”), UK postcodes, US city/state/ZIP, PO boxes,
+  National Insurance and Social Security numbers, UTR/EIN and VAT numbers, dates of birth and ages in English formats,
+  account, invoice, order, policy, claim and other reference numbers, UK/US phone numbers behind a phone keyword.
+- Names in English: Mr/Mrs/Ms/Miss/Mx, Dr/Prof without a dot, “Dear …”, “Kind regards”, “Prepared by:” and similar.
+- Access data in English: username, login, pw, Wi-Fi password, “the password is …”.
+- English test catalogues: E1 (development) and E2 (independent, never used for tuning).
+
+### Measured
+- English E1: 34.6 % → over 95 % with the AI model (every type at least 90 %); E2 (independent): 40.5 % → 97.3 %.
+- German catalogues unchanged; no false alarms in the English or German test texts.
+
 ## [1.1.0] – 2026-12-12
 
 ### Added

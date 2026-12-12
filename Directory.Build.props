@@ -2,7 +2,7 @@
   <!-- Gilt für alle Projekte. Einzige Versionsquelle (Phase 15f/15g): scripts/publish liest sie mit -getProperty:Version für alle
        Installer, „Über Mascoro“ zeigt sie an. -->
   <PropertyGroup>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <Product>Mascoro</Product>
     <Company>Mascoro-Mitwirkende</Company>
     <Copyright>MIT-Lizenz</Copyright>
