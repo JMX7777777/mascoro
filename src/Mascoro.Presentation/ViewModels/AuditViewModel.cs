@@ -56,7 +56,7 @@ public sealed partial class AuditViewModel : ObservableObject, ILoadablePage
         var page = await _auditLog.LoadAsync(_session, from, to);
         Entries.Clear();
         foreach (var e in page.Entries.Reverse())
-            Entries.Add(new AuditRow(UserMessages.Date(e.Timestamp), UserMessages.EventTitle(e.EventType), e.UserId, UserMessages.Everyday(e.Details)));
+            Entries.Add(new AuditRow(UserMessages.Date(e.Timestamp), UserMessages.EventTitle(e.EventType), e.UserId, Localization.Current.TwoLetterISOLanguageName == "en" ? AuditDetails.ToEnglish(e.Details) : UserMessages.Everyday(e.Details)));
         IsEmpty = Entries.Count == 0;
         ChainIntact = page.ChainIntact;
         ChainStatus = page.ChainIntact

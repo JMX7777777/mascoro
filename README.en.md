@@ -19,10 +19,10 @@ Mascoro replaces names, addresses, phone numbers, bank details and other persona
 `[Person 1 · K7Q2]` **before** you paste a text into ChatGPT, Copilot or any other AI. When the answer comes back, Mascoro puts the
 real data back in — locally. Nothing leaves your computer.
 
-> **Language:** the user interface is currently German, and so are the screenshots and the handbooks.
-> An English interface is planned.
+> **Language:** Mascoro speaks English and German – choose on the welcome page or under Settings → Appearance.
+> Markers follow the language too (`[Email 1 · K7Q2]` / `[E-Mail 1 · K7Q2]`); getting an answer back understands both.
 
-![Protect, check, share, get back](docs/handbuch/bilder/ablauf.gif)
+![Protect, check, share, get back](docs/handbook/images/demo.gif)
 
 ## Download
 
@@ -31,7 +31,7 @@ real data back in — locally. Nothing leaves your computer.
 | [Installer (.exe)](https://github.com/JMX7777777/mascoro/releases/latest) — x64 and ARM64, no admin rights needed | [Disk image (.dmg)](https://github.com/JMX7777777/mascoro/releases/latest) — Apple silicon and Intel | [.deb](https://github.com/JMX7777777/mascoro/releases/latest) or [AppImage](https://github.com/JMX7777777/mascoro/releases/latest) — x64 and ARM64 |
 
 The installers are not signed with a paid certificate, so Windows and macOS show a warning on first start —
-see the [installation guide](docs/handbuch/installation.md) (German) for the two clicks it takes. Checksums: `SHA256SUMS.txt` in every release.
+see the [installation guide](docs/handbook/installation.md) for the two clicks it takes. Checksums: `SHA256SUMS.txt` in every release.
 
 ## How it works
 
@@ -63,7 +63,7 @@ The mapping between markers and real data is stored **encrypted on your computer
 - **Industry packages** and **your own terms** with a live test line; import packages as JSON
 - **Tamper-evident audit log** with compliance report; **encrypted backup** with four-eyes restore and a two-part emergency key
 - Three looks: light, dark, warm — plus automatic
-- German user interface; documentation in German
+- User interface and handbooks in English and German
 
 ## Honest limits
 
@@ -86,11 +86,12 @@ You remain responsible for the processing — Mascoro is a tool, not legal advic
 
 **Which AI can I use?** Any — ChatGPT, Microsoft Copilot, Claude, Gemini, a local model. Mascoro only works with text you copy and paste.
 
-## Documentation (German)
+## Documentation
 
-- [User guide](docs/handbuch/benutzer.md) · [Admin guide](docs/handbuch/admin.md) · [Installation](docs/handbuch/installation.md)
-- [Architecture](docs/architecture.md) · [Security concept](docs/security-concept.md) · [Threat model](docs/threat-model.md)
-- [Compliance matrix](docs/compliance/compliance-matrix.md) · [DPIA template](docs/compliance/dsfa-vorlage.md)
+- [User guide](docs/handbook/user.md) · [Admin guide](docs/handbook/admin.md) · [Installation](docs/handbook/installation.md)
+- German: [Benutzer](docs/handbuch/benutzer.md) · [Admin](docs/handbuch/admin.md) · [Installation](docs/handbuch/installation.md)
+- Technical documents (German): [Architecture](docs/architecture.md) · [Security concept](docs/security-concept.md) · [Threat model](docs/threat-model.md)
+- Compliance (German): [Compliance matrix](docs/compliance/compliance-matrix.md) · [DPIA template](docs/compliance/dsfa-vorlage.md)
 
 ## Contributing
 

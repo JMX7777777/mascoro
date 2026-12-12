@@ -1,9 +1,9 @@
 """Erzeugt Bilder für README und Webseite aus den Bildschirmfotos der Handbücher (Phase 15g).
 
-  1. docs/handbuch/bilder/ablauf.gif       — Vorführung Schützen → Prüfen → Teilen → Zurückholen
-  2. docs/site/social-preview.png          — Vorschaubild 1280×640 für GitHub und soziale Netzwerke
-  3. docs/site/assets/                     — Bilder der Webseite
-  4. llms-full.txt                         — llms.txt + README (EN/DE) + Handbücher in einer Datei
+  1. docs/handbuch/bilder/ablauf.gif, docs/handbook/images/demo.gif — Vorführung je Sprache (Phase 16)
+  2. docs/site/social-preview.png          — Vorschaubild 1280×640 für GitHub und soziale Netzwerke (englisch)
+  3. docs/site/assets/ (+ assets/en/)      — Bilder der Webseite je Sprache
+  4. llms-full.txt                         — llms.txt + README (DE/EN) + Handbücher (DE/EN) in einer Datei
 
 Vorher die Bildschirmfotos neu erzeugen:
   MASCORO_WRITE_SCREENSHOTS=1 dotnet test tests/Mascoro.UI.Tests --filter Every_page_renders
@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "docs" / "handbuch" / "bilder"
+IMAGES = ROOT / "docs" / "handbook" / "images"
 SITE = ROOT / "docs" / "site"
 ACCENT = (37, 99, 235)
 
@@ -34,16 +35,24 @@ def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
     return ImageFont.load_default(size)
 
 
-def demo_gif() -> None:
-    steps = [
-        ("05-schuetzen", "1  Dokument hineinziehen"),
-        ("06-pruefen", "2  Prüfen: Persönliches ist markiert"),
-        ("07-teilen", "3  Geschützten Text mit der KI teilen"),
-        ("08-zurueckholen", "4  Antwort mit echten Angaben zurückholen"),
-    ]
+GERMAN_STEPS = [
+    ("05-schuetzen", "1  Dokument hineinziehen"),
+    ("06-pruefen", "2  Prüfen: Persönliches ist markiert"),
+    ("07-teilen", "3  Geschützten Text mit der KI teilen"),
+    ("08-zurueckholen", "4  Antwort mit echten Angaben zurückholen"),
+]
+ENGLISH_STEPS = [
+    ("05-protect", "1  Drop in a document"),
+    ("06-check", "2  Check: personal details are marked"),
+    ("07-share", "3  Share the protected text with the AI"),
+    ("08-get-back", "4  Get the answer back with real details"),
+]
+
+
+def demo_gif(folder: Path, steps, light: str, target: str) -> None:
     frames = []
     for name, caption in steps:
-        shot = Image.open(SHOTS / f"{name}-hell.png").convert("RGB")
+        shot = Image.open(folder / f"{name}-{light}.png").convert("RGB")
         width = 880
         shot = shot.resize((width, round(shot.height * width / shot.width)), Image.LANCZOS)
         frame = Image.new("RGB", (width, shot.height + 56), "white")
@@ -52,7 +61,7 @@ def demo_gif() -> None:
         draw.rectangle([0, 0, width, 56], fill=ACCENT)
         draw.text((24, 12), caption, font=font(26, bold=True), fill="white")
         frames.append(frame.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE))
-    frames[0].save(SHOTS / "ablauf.gif", save_all=True, append_images=frames[1:], duration=2600, loop=0, optimize=True)
+    frames[0].save(folder / target, save_all=True, append_images=frames[1:], duration=2600, loop=0, optimize=True)
 
 
 def social_preview() -> None:
@@ -66,7 +75,7 @@ def social_preview() -> None:
     draw.text((84, 360), "without sharing personal data.", font=font(46), fill=(17, 24, 39))
     draw.text((84, 470), "Offline · Free & open source (MIT)", font=font(30), fill=(75, 85, 99))
     draw.text((84, 515), "Windows · macOS · Linux", font=font(30), fill=(75, 85, 99))
-    shot = Image.open(SHOTS / "06-pruefen-hell.png").convert("RGB")
+    shot = Image.open(IMAGES / "06-check-light.png").convert("RGB")
     shot = shot.resize((520, round(shot.height * 520 / shot.width)), Image.LANCZOS)
     canvas.paste(shot, (740, 640 - shot.height - 40))
     draw.rectangle([740, 640 - shot.height - 40, 740 + shot.width - 1, 600 - 1], outline=(209, 213, 219), width=2)
@@ -83,9 +92,15 @@ def site_assets() -> None:
     shutil.copyfile(ROOT / "src" / "Mascoro.UI" / "Assets" / "mascoro-512.png", assets / "logo-512.png")
     for name in ["06-pruefen", "08-zurueckholen", "12-branchenpakete"]:
         shutil.copyfile(SHOTS / f"{name}-hell.png", assets / f"{name}.png")
+    english = assets / "en"
+    english.mkdir(exist_ok=True)
+    shutil.copyfile(IMAGES / "demo.gif", english / "demo.gif")
+    for name in ["06-check", "08-get-back", "12-industry-packages"]:
+        shutil.copyfile(IMAGES / f"{name}-light.png", english / f"{name}.png")
 
 
-LLMS_SOURCES = ["llms.txt", "README.md", "README.en.md", "docs/handbuch/benutzer.md", "docs/handbuch/admin.md", "docs/handbuch/installation.md"]
+LLMS_SOURCES = ["llms.txt", "README.md", "README.en.md", "docs/handbuch/benutzer.md", "docs/handbuch/admin.md", "docs/handbuch/installation.md",
+                "docs/handbook/user.md", "docs/handbook/admin.md", "docs/handbook/installation.md"]
 
 
 def llms_full() -> None:
@@ -99,7 +114,8 @@ def llms_full() -> None:
 
 
 if __name__ == "__main__":
-    demo_gif()
+    demo_gif(SHOTS, GERMAN_STEPS, "hell", "ablauf.gif")
+    demo_gif(IMAGES, ENGLISH_STEPS, "light", "demo.gif")
     social_preview()
     site_assets()
     llms_full()

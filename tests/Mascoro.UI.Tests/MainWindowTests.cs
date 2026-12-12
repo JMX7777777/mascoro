@@ -487,153 +487,187 @@ public sealed class MainWindowTests : IDisposable
 
     // ── Bildschirmfotos (Phase 15c) ────────────────────────────────────────────────────────────────────
 
-    private const string Sample = "Prüfbericht vom 12. März: [Person 1 · K7Q2] hat an der Station [Station 1 · K7Q2] einen Druckabfall festgestellt. Rückfragen bitte an [E-Mail 1 · K7Q2].";
+    /// <summary>Beispieldaten für die Bildschirmfotos (erfundene Namen, kein echter Vorgang) — je Sprache (Phase 16).</summary>
+    private sealed record SampleTexts(string Released, string Answer, string AnswerChanged, Dictionary<string, string> Originals,
+        string OwnLabel, string OwnTestLine);
 
-    private static readonly Dictionary<string, string> SampleOriginals = new()
-    {
-        ["[Person 1 · K7Q2]"] = "Petra Wennekamp", ["[Station 1 · K7Q2]"] = "GDRM Nordtor", ["[E-Mail 1 · K7Q2]"] = "p.wennekamp@stadtwerke-test.de",
-    };
+    private static readonly SampleTexts GermanSample = new(
+        "Prüfbericht vom 12. März: [Person 1 · K7Q2] hat an der Station [Station 1 · K7Q2] einen Druckabfall festgestellt. Rückfragen bitte an [E-Mail 1 · K7Q2].",
+        "Kurz gesagt: [Person 1 · K7Q2] sollte die Station [Station 1 · K7Q2] diese Woche erneut prüfen lassen.",
+        "Kurz gesagt: [person 1 · k7q2] sollte die Station [Station 1 · K7Q2] diese Woche erneut prüfen lassen.",
+        new() { ["[Person 1 · K7Q2]"] = "Petra Wennekamp", ["[Station 1 · K7Q2]"] = "GDRM Nordtor", ["[E-Mail 1 · K7Q2]"] = "p.wennekamp@stadtwerke-test.de" },
+        "Auftrag", "Bitte Auftrag AU-12345 bis Freitag abschließen.");
 
-    /// <summary>Beispieldaten für die Bildschirmfotos (erfundene Namen, kein echter Vorgang).</summary>
+    private static readonly SampleTexts EnglishSample = new(
+        "Inspection report of 12 March: [Person 1 · K7Q2] found a pressure drop at station [Station 1 · K7Q2]. Please send questions to [Email 1 · K7Q2].",
+        "In short: [Person 1 · K7Q2] should have station [Station 1 · K7Q2] checked again this week.",
+        "In short: [person 1 · k7q2] should have station [Station 1 · K7Q2] checked again this week.",
+        new() { ["[Person 1 · K7Q2]"] = "Petra Wennekamp", ["[Station 1 · K7Q2]"] = "GDRM Nordtor", ["[Email 1 · K7Q2]"] = "p.wennekamp@utility-test.example" },
+        "Order", "Please finish order AU-12345 by Friday.");
+
+    private static SampleTexts Sample => Localization.Current.TwoLetterISOLanguageName == "en" ? EnglishSample : GermanSample;
+
     private sealed class SamplePipeline : IAnonymizeDocumentUseCase, IDetokenizeUseCase
     {
         public Task<AnonymizationResult> ExecuteAsync(AnonymizationRequest request, IUserSession session, CancellationToken cancellationToken = default) =>
-            Task.FromResult<AnonymizationResult>(new AnonymizationReleased(Guid.NewGuid(), new Mascoro.Core.Domain.RiskScore(0.03, []), Sample, 3) { Originals = SampleOriginals });
+            Task.FromResult<AnonymizationResult>(new AnonymizationReleased(Guid.NewGuid(), new Mascoro.Core.Domain.RiskScore(0.03, []), Sample.Released, 3)
+            {
+                Originals = Sample.Originals,
+            });
 
         public Task<DetokenizationResult> ExecuteAsync(string aiAnswer, Guid? documentId, IUserSession session, CancellationToken cancellationToken = default)
         {
-            const string answer = "Kurz gesagt: [Person 1 · K7Q2] sollte die Station [Station 1 · K7Q2] diese Woche erneut prüfen lassen.";
-            var text = SampleOriginals.Aggregate(answer, (t, pair) => t.Replace(pair.Key, pair.Value, StringComparison.Ordinal));
-            return Task.FromResult(new DetokenizationResult(Guid.NewGuid(), text, 2, Repaired: 1) { Answer = answer, Originals = SampleOriginals });
+            var answer = Sample.Answer;
+            var text = Sample.Originals.Aggregate(answer, (t, pair) => t.Replace(pair.Key, pair.Value, StringComparison.Ordinal));
+            return Task.FromResult(new DetokenizationResult(Guid.NewGuid(), text, 2, Repaired: 1) { Answer = answer, Originals = Sample.Originals });
         }
     }
 
-    private static readonly (string Name, Mascoro.Presentation.Theming.Palette Palette, Avalonia.Styling.ThemeVariant Variant)[] Styles =
+    private static readonly (string Name, string English, Mascoro.Presentation.Theming.Palette Palette, Avalonia.Styling.ThemeVariant Variant)[] Styles =
     [
-        ("hell", Mascoro.Presentation.Theming.Palettes.Light, Avalonia.Styling.ThemeVariant.Light),
-        ("dunkel", Mascoro.Presentation.Theming.Palettes.Dark, Avalonia.Styling.ThemeVariant.Dark),
-        ("warm", Mascoro.Presentation.Theming.Palettes.Warm, Mascoro.UI.Theming.ThemeService.WarmVariant),
+        ("hell", "light", Mascoro.Presentation.Theming.Palettes.Light, Avalonia.Styling.ThemeVariant.Light),
+        ("dunkel", "dark", Mascoro.Presentation.Theming.Palettes.Dark, Avalonia.Styling.ThemeVariant.Dark),
+        ("warm", "warm", Mascoro.Presentation.Theming.Palettes.Warm, Mascoro.UI.Theming.ThemeService.WarmVariant),
     ];
 
+    /// <summary>Seiten der Handbuch-Bilder: deutscher und englischer Dateiname (Phase 16).</summary>
+    private static readonly Dictionary<string, string> EnglishPageNames = new()
+    {
+        ["01-willkommen"] = "01-welcome", ["02-aussehen"] = "02-appearance", ["03-branche"] = "03-industry", ["04-anmelden"] = "04-sign-in",
+        ["05-schuetzen"] = "05-protect", ["06-pruefen"] = "06-check", ["07-teilen"] = "07-share", ["08-zurueckholen"] = "08-get-back",
+        ["09-verlauf"] = "09-history", ["10-einstellungen"] = "10-settings", ["11-gelernte-begriffe"] = "11-learned-terms",
+        ["12-branchenpakete"] = "12-industry-packages", ["13-eigene-begriffe"] = "13-own-terms", ["14-ueber-mascoro"] = "14-about",
+        ["15-konten"] = "15-accounts", ["16-protokoll"] = "16-activity-log", ["17-sicherung"] = "17-backup",
+    };
+
     /// <summary>
-    /// Rendert jede Seite in allen drei Stilen. Mit <c>MASCORO_WRITE_SCREENSHOTS=1</c> landen die Bilder in <c>docs/handbuch/bilder/</c>
-    /// (Grundlage für Handbücher und Durchsicht); sonst wird nur geprüft, dass jede Seite ein Bild ergibt.
+    /// Rendert jede Seite in allen drei Stilen und beiden Sprachen. Mit <c>MASCORO_WRITE_SCREENSHOTS=1</c> landen die Bilder in
+    /// <c>docs/handbuch/bilder/</c> (Deutsch) und <c>docs/handbook/images/</c> (Englisch); sonst wird nur geprüft, dass jede Seite ein Bild ergibt.
     /// </summary>
     [AvaloniaFact]
     public async Task Every_page_renders_in_every_style()
     {
         var write = Environment.GetEnvironmentVariable("MASCORO_WRITE_SCREENSHOTS") == "1";
-        // Phase 15g: Bilder der Handbücher — immer aus der echten Oberfläche, darum nach Änderungen einfach neu erzeugen.
-        var folder = Path.Combine(ThemeServiceTests.RepositoryRoot(), "docs", "handbuch", "bilder");
-        if (write)
-            Directory.CreateDirectory(folder);
         _pipeline = new SamplePipeline();
         var app = Avalonia.Application.Current!;
         var shots = 0;
         try
         {
-            foreach (var (style, palette, variant) in Styles)
+            foreach (var english in new[] { false, true })
             {
-                app.RequestedThemeVariant = variant;
-                Mascoro.UI.Theming.ThemeService.Write(app, palette);
+                Localization.Apply(english ? Mascoro.Application.Settings.AppLanguages.English : Mascoro.Application.Settings.AppLanguages.German);
+                // Phase 15g/16: Bilder der Handbücher — immer aus der echten Oberfläche, darum nach Änderungen einfach neu erzeugen.
+                var folder = english
+                    ? Path.Combine(ThemeServiceTests.RepositoryRoot(), "docs", "handbook", "images")
+                    : Path.Combine(ThemeServiceTests.RepositoryRoot(), "docs", "handbuch", "bilder");
+                if (write)
+                    Directory.CreateDirectory(folder);
 
-                async Task Shoot(Window window, string page)
+                foreach (var (style, englishStyle, palette, variant) in Styles)
                 {
+                    app.RequestedThemeVariant = variant;
+                    Mascoro.UI.Theming.ThemeService.Write(app, palette);
+
+                    async Task Shoot(Window window, string page)
+                    {
+                        Settle(window);
+                        await Task.Delay(260); // Überblenden (200 ms) abwarten
+                        Settle(window);
+                        var frame = window.CaptureRenderedFrame();
+                        frame.Should().NotBeNull(page);
+                        frame!.PixelSize.Width.Should().BeGreaterThan(0);
+                        var name = english ? $"{EnglishPageNames[page]}-{englishStyle}.png" : $"{page}-{style}.png";
+                        if (write)
+                            frame.Save(Path.Combine(folder, name), new Avalonia.Media.Imaging.PngBitmapEncoderOptions());
+                        shots++;
+                    }
+
+                    // Ersteinrichtung (eigener Vault-Ordner, weil noch nichts eingerichtet ist)
+                    using (var fresh = new MainWindowTests())
+                    {
+                        var (welcome, _) = fresh.Show();
+                        await Shoot(welcome, "01-willkommen");
+                        await Click(welcome, "OnboardingNext");
+                        await Shoot(welcome, "02-aussehen");
+                        await Click(welcome, "OnboardingNext");
+                        await Shoot(welcome, "03-branche");
+                        welcome.Close();
+                    }
+
+                    if (!_auth.IsSetUp)
+                    {
+                        await _auth.SetUpAsync(new NewAccount("admin.krause", "Admin#Passwort26"), new NewAccount("op.yilmaz", "Operator#Passwort26"), ["gas-wasser"]);
+                        using var op = await _auth.SignInAsync("op.yilmaz", "Operator#Passwort26");
+                        await op.LearnedTerms.AddAsync(["Hellweg", "Sonnenhof"], Mascoro.Core.Domain.EntityType.Unknown);
+                    }
+                    var (window, _) = Show();
+                    await Shoot(window, "04-anmelden");
+                    Find<TextBox>(window, "UserName").Text = "op.yilmaz";
+                    Find<TextBox>(window, "Password").Text = "Operator#Passwort26";
+                    await Click(window, "SignInButton");
+                    await Shoot(window, "05-schuetzen");
+                    var protect = (ProtectViewModel)Find<TransitioningContentControl>(window, "PageHost").Content!;
+                    await protect.DropFileAsync(english ? "/example/inspection-report.docx" : "/beispiel/pruefbericht.docx");
+                    await Shoot(window, "06-pruefen");
+                    protect.ShareCommand.Execute(null);
+                    await Shoot(window, "07-teilen");
+
+                    var navigation = Find<ListBox>(window, "Navigation");
+                    navigation.SelectedIndex = 1;
                     Settle(window);
-                    await Task.Delay(260); // Überblenden (200 ms) abwarten
+                    var retrieve = (RetrieveViewModel)Find<TransitioningContentControl>(window, "PageHost").Content!;
+                    retrieve.AiAnswer = Sample.AnswerChanged;
+                    await retrieve.RunCommand.ExecuteAsync(null);
+                    await Shoot(window, "08-zurueckholen");
+                    navigation.SelectedIndex = 2;
+                    await Shoot(window, "09-verlauf");
+                    navigation.SelectedIndex = 3;
+                    await Shoot(window, "10-einstellungen");
+                    var tabs = Find<ListBox>(window, "SettingsTabs");
+                    tabs.SelectedIndex = 3;
                     Settle(window);
-                    var frame = window.CaptureRenderedFrame();
-                    frame.Should().NotBeNull(page);
-                    frame!.PixelSize.Width.Should().BeGreaterThan(0);
-                    if (write)
-                        frame.Save(Path.Combine(folder, $"{page}-{style}.png"), new Avalonia.Media.Imaging.PngBitmapEncoderOptions());
-                    shots++;
+                    await ((Mascoro.Presentation.LearnedTermsViewModel)Find<ListBox>(window, "LearnedTermsList").DataContext!).LoadCommand.ExecuteAsync(null);
+                    await Shoot(window, "11-gelernte-begriffe");
+                    tabs.SelectedIndex = 4;
+                    Settle(window);
+                    await ((Mascoro.Presentation.PackagesViewModel)Find<ItemsControl>(window, "PackagesList").DataContext!).LoadCommand.ExecuteAsync(null);
+                    await Shoot(window, "12-branchenpakete");
+                    tabs.SelectedIndex = 5;
+                    Settle(window);
+                    var ownTerms = (Mascoro.Presentation.OwnTermsViewModel)Find<ListBox>(window, "OwnTermsList").DataContext!;
+                    await ownTerms.LoadCommand.ExecuteAsync(null);
+                    ownTerms.NewLabel = Sample.OwnLabel;
+                    ownTerms.Kind = Mascoro.Presentation.OwnTermKind.Builder;
+                    ownTerms.BuilderPrefix = "AU-";
+                    ownTerms.BuilderDigits = 5;
+                    ownTerms.TestLine = Sample.OwnTestLine;
+                    await Shoot(window, "13-eigene-begriffe");
+                    tabs.SelectedIndex = 6;
+                    await Shoot(window, "14-ueber-mascoro");
+                    await Click(window, "SignOutButton");
+
+                    Find<TextBox>(window, "UserName").Text = "admin.krause";
+                    Find<TextBox>(window, "Password").Text = "Admin#Passwort26";
+                    await Click(window, "SignInButton");
+                    navigation = Find<ListBox>(window, "Navigation");
+                    navigation.SelectedIndex = 2;
+                    await Shoot(window, "15-konten");
+                    navigation.SelectedIndex = 3;
+                    await Shoot(window, "16-protokoll");
+                    navigation.SelectedIndex = 4;
+                    await Shoot(window, "17-sicherung");
+                    window.Close();
                 }
-
-                // Ersteinrichtung (eigener Vault-Ordner, weil noch nichts eingerichtet ist)
-                using (var fresh = new MainWindowTests())
-                {
-                    var (welcome, _) = fresh.Show();
-                    await Shoot(welcome, "01-willkommen");
-                    await Click(welcome, "OnboardingNext");
-                    await Shoot(welcome, "02-aussehen");
-                    await Click(welcome, "OnboardingNext");
-                    await Shoot(welcome, "03-branche");
-                    welcome.Close();
-                }
-
-                if (!_auth.IsSetUp)
-                {
-                    await _auth.SetUpAsync(new NewAccount("admin.krause", "Admin#Passwort26"), new NewAccount("op.yilmaz", "Operator#Passwort26"), ["gas-wasser"]);
-                    using var op = await _auth.SignInAsync("op.yilmaz", "Operator#Passwort26");
-                    await op.LearnedTerms.AddAsync(["Hellweg", "Sonnenhof"], Mascoro.Core.Domain.EntityType.Unknown);
-                }
-                var (window, _) = Show();
-                await Shoot(window, "04-anmelden");
-                Find<TextBox>(window, "UserName").Text = "op.yilmaz";
-                Find<TextBox>(window, "Password").Text = "Operator#Passwort26";
-                await Click(window, "SignInButton");
-                await Shoot(window, "05-schuetzen");
-                var protect = (ProtectViewModel)Find<TransitioningContentControl>(window, "PageHost").Content!;
-                await protect.DropFileAsync("/beispiel/pruefbericht.docx");
-                await Shoot(window, "06-pruefen");
-                protect.ShareCommand.Execute(null);
-                await Shoot(window, "07-teilen");
-
-                var navigation = Find<ListBox>(window, "Navigation");
-                navigation.SelectedIndex = 1;
-                Settle(window);
-                var retrieve = (RetrieveViewModel)Find<TransitioningContentControl>(window, "PageHost").Content!;
-                retrieve.AiAnswer = "Kurz gesagt: [person 1 · k7q2] sollte die Station [Station 1 · K7Q2] diese Woche erneut prüfen lassen.";
-                await retrieve.RunCommand.ExecuteAsync(null);
-                await Shoot(window, "08-zurueckholen");
-                navigation.SelectedIndex = 2;
-                await Shoot(window, "09-verlauf");
-                navigation.SelectedIndex = 3;
-                await Shoot(window, "10-einstellungen");
-                var tabs = Find<ListBox>(window, "SettingsTabs");
-                tabs.SelectedIndex = 3;
-                Settle(window);
-                await ((Mascoro.Presentation.LearnedTermsViewModel)Find<ListBox>(window, "LearnedTermsList").DataContext!).LoadCommand.ExecuteAsync(null);
-                await Shoot(window, "11-gelernte-begriffe");
-                tabs.SelectedIndex = 4;
-                Settle(window);
-                await ((Mascoro.Presentation.PackagesViewModel)Find<ItemsControl>(window, "PackagesList").DataContext!).LoadCommand.ExecuteAsync(null);
-                await Shoot(window, "12-branchenpakete");
-                tabs.SelectedIndex = 5;
-                Settle(window);
-                var ownTerms = (Mascoro.Presentation.OwnTermsViewModel)Find<ListBox>(window, "OwnTermsList").DataContext!;
-                await ownTerms.LoadCommand.ExecuteAsync(null);
-                ownTerms.NewLabel = "Auftrag";
-                ownTerms.Kind = Mascoro.Presentation.OwnTermKind.Builder;
-                ownTerms.BuilderPrefix = "AU-";
-                ownTerms.BuilderDigits = 5;
-                ownTerms.TestLine = "Bitte Auftrag AU-12345 bis Freitag abschließen.";
-                await Shoot(window, "13-eigene-begriffe");
-                tabs.SelectedIndex = 6;
-                await Shoot(window, "14-ueber-mascoro");
-                await Click(window, "SignOutButton");
-
-                Find<TextBox>(window, "UserName").Text = "admin.krause";
-                Find<TextBox>(window, "Password").Text = "Admin#Passwort26";
-                await Click(window, "SignInButton");
-                navigation = Find<ListBox>(window, "Navigation");
-                navigation.SelectedIndex = 2;
-                await Shoot(window, "15-konten");
-                navigation.SelectedIndex = 3;
-                await Shoot(window, "16-protokoll");
-                navigation.SelectedIndex = 4;
-                await Shoot(window, "17-sicherung");
-                window.Close();
             }
         }
         finally
         {
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.German);
             app.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Light;
             Mascoro.UI.Theming.ThemeService.Write(app, Mascoro.Presentation.Theming.Palettes.Light);
         }
 
-        shots.Should().Be(51);
+        shots.Should().Be(102);
     }
 
     // ── Phase 16: Sprache ──────────────────────────────────────────────────────────────────────────────
@@ -686,7 +720,7 @@ public sealed class MainWindowTests : IDisposable
     }
 
     private static readonly System.Text.RegularExpressions.Regex GermanMarks = new(
-        @"[äöüÄÖÜß]|(der|die|das|und|nicht|bitte|oder|mit|für|ist|eine?|dein|deine|Datei|Konto|Passwort|Sicherung|Verlauf|Schützen)",
+        @"[äöüÄÖÜß]|(der|die|das|und|nicht|bitte|oder|mit|für|ist|eine?|dein|deine|Datei|Konto|Passwort|Sicherung|Verlauf|Schützen|Rolle|Grund|abgemeldet|Bearbeiter)",
         System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     private static readonly string[] ForbiddenEnglish = ["residual risk", "§", "BSIG", "redact", "token", "vault", "placeholder", "anonymi", "operator"];

@@ -17,24 +17,29 @@ public sealed partial class DocumentationTests
         "README.md", "README.en.md", "CONTRIBUTING.md", "SECURITY.md",
         Path.Combine("docs", "handbuch", "benutzer.md"), Path.Combine("docs", "handbuch", "admin.md"),
         Path.Combine("docs", "handbuch", "installation.md"), Path.Combine("docs", "handbuch", "veroeffentlichen.md"),
+        Path.Combine("docs", "handbook", "user.md"), Path.Combine("docs", "handbook", "admin.md"), Path.Combine("docs", "handbook", "installation.md"),
     ];
 
-    [Fact]
-    public void Example_package_is_accepted_by_Mascoro()
+    [Theory]
+    [InlineData("handbuch", "beispiel-paket.json", "steuerbuero")]
+    [InlineData("handbook", "example-package.json", "tax-office")] // Phase 16: englisches Handbuch
+    public void Example_package_is_accepted_by_Mascoro(string folder, string file, string id)
     {
-        var json = File.ReadAllText(Path.Combine(Root, "docs", "handbuch", "beispiel-paket.json"));
+        var json = File.ReadAllText(Path.Combine(Root, "docs", folder, file));
 
         var package = PackageValidator.Parse(json);
 
-        package.Id.Should().Be("steuerbuero");
+        package.Id.Should().Be(id);
         package.Entries.Should().HaveCount(3);
     }
 
-    [Fact]
-    public void Admin_guide_shows_the_example_package_unchanged()
+    [Theory]
+    [InlineData("handbuch", "beispiel-paket.json")]
+    [InlineData("handbook", "example-package.json")]
+    public void Admin_guide_shows_the_example_package_unchanged(string folder, string file)
     {
-        var json = File.ReadAllText(Path.Combine(Root, "docs", "handbuch", "beispiel-paket.json")).ReplaceLineEndings("\n").Trim();
-        var guide = File.ReadAllText(Path.Combine(Root, "docs", "handbuch", "admin.md")).ReplaceLineEndings("\n");
+        var json = File.ReadAllText(Path.Combine(Root, "docs", folder, file)).ReplaceLineEndings("\n").Trim();
+        var guide = File.ReadAllText(Path.Combine(Root, "docs", folder, "admin.md")).ReplaceLineEndings("\n");
 
         guide.Should().Contain("```json\n" + json + "\n```");
     }
@@ -114,17 +119,28 @@ public sealed partial class DocumentationTests
     }
 
     [Fact]
-    public void German_comes_first_because_the_program_speaks_German()
+    public void German_comes_first_and_english_pages_show_english_pictures()
     {
-        // Oberfläche und alle Bildschirmfotos sind deutsch — eine englische Startseite mit deutschen Bildern wirkt widersprüchlich (JMX, v1.0.1).
+        // JMX, v1.0.1: eine englische Seite mit deutschen Bildern wirkt widersprüchlich. Deutsch bleibt Hauptsprache;
+        // seit Phase 16 spricht Mascoro auch Englisch — englische Seiten zeigen darum englische Bilder und sagen, dass beide Sprachen gehen.
         var site = Path.Combine(Root, "docs", "site");
 
         File.ReadAllText(Path.Combine(Root, "README.md")).Should().Contain("Dokumente mit KI teilen").And.Contain("README.en.md");
         File.ReadAllText(Path.Combine(site, "index.html")).Should().Contain("<html lang=\"de\">").And.Contain("href=\"en/\"");
         Directory.Exists(Path.Combine(site, "de")).Should().BeFalse("die deutsche Seite ist jetzt die Hauptseite");
 
+        var englishPages = new[] { Path.Combine(Root, "README.en.md"), Path.Combine(site, "en", "index.html") }
+            .Concat(Directory.EnumerateFiles(Path.Combine(Root, "docs", "handbook"), "*.md"));
+        foreach (var english in englishPages)
+        {
+            var text = File.ReadAllText(english);
+            text.Should().NotMatchRegex("(?i)user interface is (currently |only )?German", $"{english}: die Oberfläche ist jetzt zweisprachig");
+            text.Should().NotContain("handbuch/bilder", $"{english} zeigt englische Bilder").And.NotContain("assets/de/", english)
+                .And.NotMatchRegex(@"-(hell|dunkel)\.png|assets/[0-9]{2}-[a-z]+\.png", english);
+        }
         foreach (var english in new[] { Path.Combine(Root, "README.en.md"), Path.Combine(site, "en", "index.html") })
-            File.ReadAllText(english).Should().MatchRegex("(?i)user interface is (currently )?German", $"{english} muss offen sagen, dass Mascoro deutsch spricht");
+            File.ReadAllText(english).Should().MatchRegex("(?i)English and German", $"{english} soll sagen, dass Mascoro beide Sprachen spricht");
+        File.ReadAllText(Path.Combine(Root, "README.md")).Should().MatchRegex("Deutsch und Englisch", "die deutsche README auch");
     }
 
     [Fact]
@@ -134,6 +150,7 @@ public sealed partial class DocumentationTests
         var version = System.Xml.Linq.XDocument.Load(Path.Combine(Root, "Directory.Build.props")).Descendants("Version").Single().Value;
         var files = new[] { "README.md", "README.en.md", "llms.txt" }.Select(f => Path.Combine(Root, f))
             .Concat(Directory.EnumerateFiles(Path.Combine(Root, "docs", "handbuch"), "*.md"))
+            .Concat(Directory.EnumerateFiles(Path.Combine(Root, "docs", "handbook"), "*.md"))
             .Concat(Directory.EnumerateFiles(Path.Combine(Root, "docs", "site"), "*.html", SearchOption.AllDirectories));
 
         var stale = files.SelectMany(f => VersionedInstallerName().Matches(File.ReadAllText(f))
@@ -151,7 +168,8 @@ public sealed partial class DocumentationTests
     public void Full_text_for_language_models_is_up_to_date()
     {
         var full = File.ReadAllText(Path.Combine(Root, "llms-full.txt")).ReplaceLineEndings("\n");
-        string[] sources = ["llms.txt", "README.md", "README.en.md", "docs/handbuch/benutzer.md", "docs/handbuch/admin.md", "docs/handbuch/installation.md"];
+        string[] sources = ["llms.txt", "README.md", "README.en.md", "docs/handbuch/benutzer.md", "docs/handbuch/admin.md", "docs/handbuch/installation.md",
+            "docs/handbook/user.md", "docs/handbook/admin.md", "docs/handbook/installation.md"];
 
         foreach (var source in sources)
         {
@@ -160,18 +178,21 @@ public sealed partial class DocumentationTests
         }
     }
 
-    [Fact]
-    public void Handbook_images_exist_in_every_style()
+    [Theory]
+    [InlineData("handbuch", "bilder", "hell", "dunkel")]
+    [InlineData("handbook", "images", "light", "dark")] // Phase 16
+    public void Handbook_images_exist_in_every_style(string handbook, string images, string light, string dark)
     {
-        var folder = Path.Combine(Root, "docs", "handbuch", "bilder");
+        var folder = Path.Combine(Root, "docs", handbook, images);
         var pngs = Directory.EnumerateFiles(folder, "*.png").Select(Path.GetFileNameWithoutExtension).ToList();
 
         pngs.Should().HaveCount(51);
-        foreach (var light in pngs.Where(n => n!.EndsWith("-hell", StringComparison.Ordinal)))
+        foreach (var lightName in pngs.Where(n => n!.EndsWith("-" + light, StringComparison.Ordinal)))
         {
-            var page = light![..^"-hell".Length];
-            pngs.Should().Contain([page + "-dunkel", page + "-warm"]);
+            var page = lightName![..^(light.Length + 1)];
+            pngs.Should().Contain([page + "-" + dark, page + "-warm"]);
         }
+        File.Exists(Path.Combine(folder, handbook == "handbuch" ? "ablauf.gif" : "demo.gif")).Should().BeTrue("Vorführung je Sprache");
     }
 
     [GeneratedRegex(@"\]\(([^)\s]+)\)")]

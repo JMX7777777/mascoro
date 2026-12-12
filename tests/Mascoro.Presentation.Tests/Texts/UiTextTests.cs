@@ -137,7 +137,7 @@ public sealed class UiTextTests
             var name = Path.GetFileName(file);
             var path = file.Replace('\\', '/');
             if (path.Contains("/obj/", StringComparison.Ordinal) || path.Contains("/bin/", StringComparison.Ordinal)
-                || name is "UserMessages.cs" or "CoreMessages.cs" or "CoreMessages.English.cs")
+                || name is "UserMessages.cs" or "CoreMessages.cs" or "CoreMessages.English.cs" or "AuditDetails.cs")
                 continue;
             var lines = File.ReadAllLines(file);
             for (var i = 0; i < lines.Length; i++)
