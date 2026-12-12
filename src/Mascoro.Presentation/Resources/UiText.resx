@@ -354,4 +354,7 @@
   <data name="Admin_RetentionSaved" xml:space="preserve">
     <value>Der Verlauf wird jetzt {0} Tage aufbewahrt. Ältere Einträge werden bei jeder Anmeldung gelöscht.</value>
   </data>
+  <data name="Protect_PastedName" xml:space="preserve">
+    <value>Eingefügter Text</value>
+  </data>
 </root>

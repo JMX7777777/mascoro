@@ -203,6 +203,28 @@ public sealed class AnonymizeDocumentUseCaseTests
         await FluentActions.Awaiting(() => Run(redact: [value])).Should().ThrowAsync<ArgumentException>();
     }
 
+    [Fact]
+    public async Task English_markers_are_used_when_asked()
+    {
+        // Phase 16: Die englische Oberfläche schützt mit englischen Bezeichnungen — auch nachgeschützte Stellen.
+        var request = new AnonymizationRequest(Report, ProcessingMode.CriticalInfrastructure) { EnglishMarkers = true, AdditionalRedactions = ["Hellweg"] };
+
+        var released = (AnonymizationReleased)await UseCase().ExecuteAsync(request, Session(), default);
+
+        released.AnonymizedText.Should().MatchRegex(@"\[Person 1 · [0-9A-Z]{4}\]").And.Contain("[Station 1 · ");
+        if (ReportText.Contains("Prüfprotokoll", StringComparison.Ordinal))
+            released.AnonymizedText.Should().Contain("[Protected item 1 · ").And.NotContain("Geschützte Stelle");
+    }
+
+    [Fact]
+    public async Task German_markers_stay_the_default()
+    {
+        var released = (AnonymizationReleased)await Run(redact: ["Prüfprotokoll"]);
+
+        if (ReportText.Contains("Prüfprotokoll", StringComparison.Ordinal))
+            released.AnonymizedText.Should().Contain("[Geschützte Stelle 1 · ");
+    }
+
     // ── Eingang: Datei, Scan, nicht unterstützt ─────────────────────────────────────────────────────────
 
     [Fact]

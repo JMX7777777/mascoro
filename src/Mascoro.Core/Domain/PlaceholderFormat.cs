@@ -48,16 +48,55 @@ public static class PlaceholderFormat
         [EntityType.Unknown] = "Geschützte Stelle",
     };
 
-    /// <summary>Alle Bezeichnungen (für die tolerante Erkennung veränderter Platzhalter).</summary>
-    public static IReadOnlyCollection<string> AllLabels => Labels.Values;
+    /// <summary>Phase 16: Bezeichnungen der englischen Oberfläche (je 1–2 Wörter, eindeutig, ohne Fachwort „Operator“).</summary>
+    private static readonly Dictionary<EntityType, string> EnglishLabels = new()
+    {
+        [EntityType.Person] = "Person",
+        [EntityType.Email] = "Email",
+        [EntityType.Phone] = "Phone",
+        [EntityType.Address] = "Address",
+        [EntityType.Iban] = "IBAN",
+        [EntityType.TaxId] = "Tax-ID",
+        [EntityType.SocialSecurity] = "Insurance number",
+        [EntityType.DateOfBirth] = "Birth date",
+        [EntityType.IpAddress] = "IP-address",
+        [EntityType.Credential] = "Credentials",
+        [EntityType.CustomerNumber] = "Customer number",
+        [EntityType.StationId] = "Station",
+        [EntityType.NetworkSegment] = "Network section",
+        [EntityType.PressureValue] = "Pressure value",
+        [EntityType.LeakRate] = "Leak rate",
+        [EntityType.GeoCoordinate] = "Coordinate",
+        [EntityType.AssetSerial] = "Serial number",
+        [EntityType.OperatorId] = "Utility-ID",
+        [EntityType.CadastralRef] = "Land parcel",
+        [EntityType.SafetyClass] = "Safety class",
+        [EntityType.InspectionDate] = "Inspection date",
+        [EntityType.Unknown] = "Protected item",
+    };
+
+    private static readonly Dictionary<string, EntityType> TypesByLabel =
+        Labels.Concat(EnglishLabels).GroupBy(l => l.Value, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First().Key, StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Alle Bezeichnungen beider Sprachen (für die tolerante Erkennung veränderter Platzhalter).</summary>
+    public static IReadOnlyCollection<string> AllLabels => TypesByLabel.Keys;
+
+    /// <summary>Typ zu einer festen Bezeichnung (deutsch oder englisch, Groß/klein egal); <c>null</c> bei Paket-Bezeichnungen.</summary>
+    public static EntityType? TypeOfLabel(string label) => TypesByLabel.TryGetValue(label, out var type) ? type : null;
 
     /// <summary>Genau das Format; Gruppen <c>label</c>, <c>number</c>, <c>code</c>. Die Klammern grenzen selbst ab — auch „Herr[Person 1 · K7Q2]“ zählt.</summary>
     public static Regex Canonical { get; } = new(
         @"\[(?<label>\p{L}[\p{L}-]*(?: \p{L}[\p{L}-]*)?) (?<number>[1-9][0-9]{0,4}) · (?<code>[0-9A-HJKMNP-TV-Z]{4})\]",
         RegexOptions.CultureInvariant, Timeout);
 
-    public static string Label(EntityType type) =>
-        Labels.TryGetValue(type, out var label) ? label : throw new ArgumentOutOfRangeException(nameof(type), type, "Keine Bezeichnung.");
+    public static string Label(EntityType type) => Label(type, english: false);
+
+    /// <summary>Bezeichnung eines Typs in der Sprache der Oberfläche (Phase 16).</summary>
+    public static string Label(EntityType type, bool english) =>
+        (english ? EnglishLabels : Labels).TryGetValue(type, out var label)
+            ? label
+            : throw new ArgumentOutOfRangeException(nameof(type), type, "Keine Bezeichnung.");
 
     public static string Create(string label, int number, string code)
     {

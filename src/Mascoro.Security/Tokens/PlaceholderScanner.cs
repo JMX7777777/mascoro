@@ -42,8 +42,9 @@ internal static class PlaceholderScanner
 
     private static readonly HashSet<string> KnownLabels = new(PlaceholderFormat.AllLabels, StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Feste Bezeichnungen beider Sprachen (Phase 16), längste zuerst.</summary>
     private static readonly (string Label, EntityType Type)[] Labels =
-        Enum.GetValues<EntityType>().Select(t => (PlaceholderFormat.Label(t), t)).OrderByDescending(l => l.Item1.Length).ToArray();
+        PlaceholderFormat.AllLabels.Select(l => (l, PlaceholderFormat.TypeOfLabel(l)!.Value)).OrderByDescending(l => l.l.Length).ToArray();
 
     public static Analysis Analyze(string text)
     {

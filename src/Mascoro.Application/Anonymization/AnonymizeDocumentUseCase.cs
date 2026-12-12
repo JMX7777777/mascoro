@@ -68,7 +68,7 @@ public sealed class AnonymizeDocumentUseCase(
             var learned = LearnedTermMatcher.Apply(detected, await session.LearnedTerms.ListAsync(cancellationToken));
             var (withRedactions, redacted) = Redact(learned.Document, request.AdditionalRedactions);
 
-            var (anonymized, created) = await session.Tokens.TokenizeAsync(withRedactions, cancellationToken);
+            var (anonymized, created) = await session.Tokens.TokenizeAsync(request.EnglishMarkers ? InEnglish(withRedactions) : withRedactions, cancellationToken);
             tokens = created;
 
             var risk = await attacks.SimulateAsync(anonymized, cancellationToken);
@@ -254,6 +254,10 @@ public sealed class AnonymizeDocumentUseCase(
 
     private static string PatternIds(RiskScore risk) =>
         risk.Locations.Count == 0 ? "-" : string.Join(",", risk.Locations.Select(l => l.PatternId).Distinct(StringComparer.Ordinal));
+
+    /// <summary>Phase 16: feste Bezeichnungen englisch; Paket-Bezeichnungen (<see cref="Entity.Label"/> gesetzt) bleiben, wie das Paket sie nennt.</summary>
+    private static Document InEnglish(Document document) => new(document.Id, document.FilePath, document.RawText,
+        document.Entities.Select(e => e.Label is null ? e with { Label = PlaceholderFormat.Label(e.Type, english: true) } : e).ToList());
 
     private static string Describe(FormattableString details) => details.ToString(CultureInfo.GetCultureInfo("de-DE"));
 

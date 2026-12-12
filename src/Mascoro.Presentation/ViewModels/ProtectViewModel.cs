@@ -151,7 +151,7 @@ public sealed partial class ProtectViewModel : ObservableObject
     {
         _filePath = path;
         _pastedText = pastedText;
-        FileName = path is null ? AnonymizationRequest.PastedTextName : Path.GetFileName(path);
+        FileName = path is null ? UiText.Protect_PastedName : Path.GetFileName(path);
         _redactions.Clear();
         return ExecuteAsync();
     }
@@ -219,8 +219,8 @@ public sealed partial class ProtectViewModel : ObservableObject
         try
         {
             var request = _pastedText is not null
-                ? AnonymizationRequest.FromText(_pastedText, SelectedMode.Mode) with { AdditionalRedactions = _redactions.ToList() }
-                : new AnonymizationRequest(_filePath!, SelectedMode.Mode) { AdditionalRedactions = _redactions.ToList() };
+                ? AnonymizationRequest.FromText(_pastedText, SelectedMode.Mode) with { AdditionalRedactions = _redactions.ToList(), EnglishMarkers = EnglishMarkers }
+                : new AnonymizationRequest(_filePath!, SelectedMode.Mode) { AdditionalRedactions = _redactions.ToList(), EnglishMarkers = EnglishMarkers };
             var result = await _useCase.ExecuteAsync(request, _session);
             Findings.Clear();
             switch (result)
@@ -286,4 +286,7 @@ public sealed partial class ProtectViewModel : ObservableObject
 
     private static string MaximumRisk(ProcessingMode mode) =>
         $"{Math.Round((1 - mode.GetAnonymizationThreshold()) * 100):0} %";
+
+    /// <summary>Phase 16: Markierungen in der Sprache der Oberfläche.</summary>
+    private static bool EnglishMarkers => Localization.Current.TwoLetterISOLanguageName == "en";
 }

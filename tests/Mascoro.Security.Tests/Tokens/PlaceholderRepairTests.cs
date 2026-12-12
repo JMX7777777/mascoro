@@ -116,6 +116,21 @@ public sealed class PlaceholderRepairTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public async Task English_markers_are_repaired_like_german_ones()
+    {
+        // Phase 16: Auf der englischen Oberfläche heißen Markierungen englisch („[Birth date 1 · K7Q2]“).
+        var text = "Born 01.02.1980";
+        var doc = new Document(Guid.CreateVersion7(), "x.txt", text,
+            [new Entity(EntityType.DateOfBirth, 5, text.Length, "01.02.1980") { Label = PlaceholderFormat.Label(EntityType.DateOfBirth, english: true) }]);
+        var (_, tokens) = await Engine.TokenizeAsync(doc);
+        var token = tokens[0].Value;
+        token.Should().StartWith("[Birth date 1 · ");
+
+        foreach (var changed in new[] { Inner(token), token.Replace(" · ", " - ", StringComparison.Ordinal), token.ToLowerInvariant() })
+            (await Engine.RepairPlaceholdersAsync($"See {changed}.")).Text.Should().Be($"See {token}.", changed);
+    }
+
+    [Fact]
     public async Task Valid_text_is_left_alone()
     {
         var (_, token) = await NewToken();

@@ -11,6 +11,7 @@ namespace Mascoro.Presentation.Tests;
 /// Schützen in 3 Schritten (Phase 15c, vorher „Anonymisieren“): Datei/Text → Prüfen (Markierungen, grüne oder gelbe Karte) →
 /// Teilen. Gesperrter Text kommt nie in den Teilen-Schritt oder die Zwischenablage; „auch schützen“ per Klick.
 /// </summary>
+[Collection(nameof(Mascoro.Presentation.Tests.Texts.LanguageCollection))]
 public sealed class ProtectViewModelTests
 {
     private const string Petra = "[Person 1 · K7Q2]";
@@ -70,6 +71,26 @@ public sealed class ProtectViewModelTests
     }
 
     [Fact]
+    public async Task Markers_follow_the_language_of_the_screen()
+    {
+        // Phase 16: auf Deutsch „[Geburtsdatum 1 · …]“, auf Englisch „[Birth date 1 · …]“.
+        _useCase.Results.Enqueue(_ => Released());
+        _useCase.Results.Enqueue(_ => Released());
+        try
+        {
+            await Choose();
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.English);
+            await Choose();
+        }
+        finally
+        {
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.German);
+        }
+
+        _useCase.Requests.Select(r => r.EnglishMarkers).Should().Equal(false, true);
+    }
+
+    [Fact]
     public async Task Choosing_a_file_checks_it_at_once()
     {
         _useCase.Results.Enqueue(_ => Released());
@@ -106,6 +127,23 @@ public sealed class ProtectViewModelTests
         _useCase.Requests.Single().PastedText.Should().Be("Prüfer Petra Wennekamp");
         _vm.FileName.Should().Be("Eingefügter Text");
         _vm.Step.Should().Be(ProtectStep.Check);
+    }
+
+    [Fact]
+    public async Task Pasted_text_is_named_in_the_language_of_the_screen()
+    {
+        _dialogs.Clipboard = "Prüfer Petra Wennekamp";
+        _useCase.Results.Enqueue(_ => Released());
+        try
+        {
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.English);
+            await _vm.PasteTextCommand.ExecuteAsync(null);
+            _vm.FileName.Should().Be("Pasted text");
+        }
+        finally
+        {
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.German);
+        }
     }
 
     [Fact]

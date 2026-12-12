@@ -23,6 +23,38 @@ public sealed class PlaceholderFormatTests
     }
 
     [Fact]
+    public void Every_entity_type_has_an_english_label_too()
+    {
+        // Phase 16: Auf der englischen Oberfläche heißen die Markierungen englisch; beide Sprachen werden beim Zurückholen erkannt.
+        foreach (var type in Enum.GetValues<EntityType>())
+        {
+            var english = PlaceholderFormat.Label(type, english: true);
+            english.Should().NotMatchRegex("[äöüÄÖÜß]", type.ToString());
+            PlaceholderFormat.Canonical.IsMatch(PlaceholderFormat.Create(english, 3, "K7Q2")).Should().BeTrue(type.ToString());
+            PlaceholderFormat.AllLabels.Should().Contain(english).And.Contain(PlaceholderFormat.Label(type));
+        }
+
+        PlaceholderFormat.Label(EntityType.DateOfBirth, english: true).Should().Be("Birth date");
+        PlaceholderFormat.Label(EntityType.Unknown, english: true).Should().Be("Protected item");
+        PlaceholderFormat.Label(EntityType.Person, english: true).Should().Be("Person");
+        PlaceholderFormat.Label(EntityType.Phone, english: false).Should().Be("Telefon");
+        Enum.GetValues<EntityType>().Select(t => PlaceholderFormat.Label(t, english: true)).Should().OnlyHaveUniqueItems();
+        Enum.GetValues<EntityType>().Select(t => PlaceholderFormat.Label(t, english: true))
+            .Should().NotContain(l => l.Contains("operator", StringComparison.OrdinalIgnoreCase), "Fachwort auf dem Bildschirm");
+    }
+
+    [Fact]
+    public void A_label_names_the_same_type_in_both_languages()
+    {
+        foreach (var type in Enum.GetValues<EntityType>())
+        {
+            PlaceholderFormat.TypeOfLabel(PlaceholderFormat.Label(type)).Should().Be(type);
+            PlaceholderFormat.TypeOfLabel(PlaceholderFormat.Label(type, english: true)).Should().Be(type);
+        }
+        PlaceholderFormat.TypeOfLabel("Aktenzeichen").Should().BeNull("Paket-Bezeichnungen haben keinen festen Typ");
+    }
+
+    [Fact]
     public void Labels_are_unique() =>
         Enum.GetValues<EntityType>().Select(PlaceholderFormat.Label).Should().OnlyHaveUniqueItems();
 

@@ -20,6 +20,9 @@ public sealed record AnonymizationRequest(string FilePath, ProcessingMode Mode)
     /// </summary>
     public string? PastedText { get; init; }
 
+    /// <summary>Phase 16: Markierungen mit englischen Bezeichnungen („[Birth date 1 · K7Q2]“) — für die englische Oberfläche.</summary>
+    public bool EnglishMarkers { get; init; }
+
     /// <summary>Bezeichnung eingefügter Texte (statt eines Dateinamens).</summary>
     public const string PastedTextName = "Eingefügter Text";
 

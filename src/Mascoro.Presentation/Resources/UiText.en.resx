@@ -916,4 +916,7 @@
   <data name="Admin_RetentionSaved" xml:space="preserve">
     <value>The history is now kept for {0} days. Older entries are deleted at every sign-in.</value>
   </data>
+  <data name="Protect_PastedName" xml:space="preserve">
+    <value>Pasted text</value>
+  </data>
 </root>
