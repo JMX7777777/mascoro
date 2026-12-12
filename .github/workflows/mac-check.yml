@@ -1,0 +1,67 @@
+# Mac-Startprüfung: lädt die VERÖFFENTLICHTE .dmg, hängt sie ein, startet Mascoro.app und prüft, dass es läuft.
+# Ersetzt den fehlenden eigenen Mac. Von Hand starten: Actions → Mac-Startprüfung → Run workflow.
+name: Mac-Startprüfung
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version (Tag), z. B. v1.0.0
+        required: true
+        default: v1.0.0
+
+permissions:
+  contents: read
+
+jobs:
+  start:
+    name: Start auf ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            arch: arm64
+          - os: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.os }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Veröffentlichte .dmg laden und Prüfsumme vergleichen
+        run: |
+          VERSION="${TAG#v}"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "Mascoro-${VERSION}-macos-${{ matrix.arch }}.dmg" -p SHA256SUMS.txt
+          grep "macos-${{ matrix.arch }}.dmg" SHA256SUMS.txt | shasum -a 256 -c -
+          echo "DMG=Mascoro-${VERSION}-macos-${{ matrix.arch }}.dmg" >> "$GITHUB_ENV"
+      - name: Einhängen und nach Programme kopieren (wie ein Mensch)
+        run: |
+          hdiutil attach "$DMG" -nobrowse -mountpoint /Volumes/Mascoro
+          ls /Volumes/Mascoro
+          cp -R /Volumes/Mascoro/Mascoro.app /Applications/
+          hdiutil detach /Volumes/Mascoro
+          /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" /Applications/Mascoro.app/Contents/Info.plist
+      - name: Starten und 30 Sekunden laufen lassen
+        run: |
+          /Applications/Mascoro.app/Contents/MacOS/Mascoro.UI > start.log 2>&1 &
+          PID=$!
+          sleep 30
+          screencapture -x mascoro-${{ matrix.arch }}.png || true
+          if kill -0 "$PID" 2>/dev/null; then
+            echo "Mascoro läuft nach 30 Sekunden noch — Start erfolgreich."
+            kill "$PID"
+          else
+            echo "Mascoro ist beim Start beendet worden:" >&2
+            cat start.log >&2
+            exit 1
+          fi
+      - name: Belege sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-start-${{ matrix.arch }}
+          path: |
+            mascoro-${{ matrix.arch }}.png
+            start.log
+          if-no-files-found: ignore

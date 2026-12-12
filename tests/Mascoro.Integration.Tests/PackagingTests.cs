@@ -138,4 +138,19 @@ public sealed class PackagingTests
         script.Should().MatchRegex("sleep [0-9]+", "zwischen den Versuchen kurz warten");
         script.Should().Contain("exit 1", "nach dem letzten Fehlversuch klar scheitern");
     }
+
+    [Fact]
+    public void Published_mac_installers_are_opened_and_started_on_real_macs()
+    {
+        // Ohne eigenen Mac: GitHub-Macs (Apple-Chip und Intel) laden die veröffentlichte .dmg, hängen sie ein und starten Mascoro.app.
+        var workflow = Read(".github", "workflows", "mac-check.yml");
+
+        workflow.Should().Contain("workflow_dispatch", "von Hand startbar");
+        workflow.Should().Contain("gh release download", "genau die veröffentlichte Datei, nicht ein neuer Bau");
+        workflow.Should().Contain("hdiutil attach");
+        workflow.Should().Contain("Mascoro.app/Contents/MacOS/Mascoro.UI");
+        workflow.Should().Contain("macos-latest").And.Contain("intel", "beide Mac-Fassungen");
+        workflow.Should().Contain("kill -0", "das Programm muss nach dem Start noch laufen");
+        workflow.Should().Contain("screencapture", "ein Bildschirmfoto als Beleg");
+    }
 }
