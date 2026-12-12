@@ -32,6 +32,10 @@
       <StronglyTypedFileName>$(IntermediateOutputPath)UiText.Designer.cs</StronglyTypedFileName>
       <PublicClass>true</PublicClass>
     </EmbeddedResource>
+    <!-- Phase 16: englische Fassung (Satelliten-Assembly „en“); Deutsch bleibt die neutrale Sprache -->
+    <EmbeddedResource Update="Resources\UiText.en.resx">
+      <LogicalName>Mascoro.Presentation.UiText.en.resources</LogicalName>
+    </EmbeddedResource>
     <!-- Phase 15g: „Über Mascoro“ zeigt Lizenz und Fremdkomponenten aus genau diesen Dateien (eine Quelle) -->
     <EmbeddedResource Include="..\..\LICENSE" LogicalName="Mascoro.Presentation.LICENSE" />
     <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="Mascoro.Presentation.THIRD-PARTY-NOTICES.md" />

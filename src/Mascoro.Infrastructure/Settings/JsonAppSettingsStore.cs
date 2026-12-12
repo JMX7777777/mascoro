@@ -4,7 +4,7 @@ using Mascoro.Application.Settings;
 
 namespace Mascoro.Infrastructure.Settings;
 
-/// <summary>Phase 15c: <c>&lt;LocalApplicationData&gt;/Mascoro/settings.json</c> — nur Stil-Wahl, nichts Vertrauliches.</summary>
+/// <summary>Phase 15c: <c>&lt;LocalApplicationData&gt;/Mascoro/settings.json</c> — Stil und Sprache, nichts Vertrauliches.</summary>
 public sealed class JsonAppSettingsStore(string? path = null) : IAppSettingsStore
 {
     private static readonly JsonSerializerOptions Options = new()
@@ -26,7 +26,7 @@ public sealed class JsonAppSettingsStore(string? path = null) : IAppSettingsStor
             if (!File.Exists(_path))
                 return new AppSettings();
             var settings = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(_path), Options);
-            return settings is not null && Enum.IsDefined(settings.Style) ? settings : new AppSettings();
+            return settings is not null && Enum.IsDefined(settings.Style) && Enum.IsDefined(settings.Language) ? settings : new AppSettings();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or NotSupportedException)
         {

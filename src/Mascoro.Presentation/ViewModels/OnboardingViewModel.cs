@@ -33,6 +33,9 @@ public sealed partial class OnboardingViewModel : ObservableObject
 
     public SetUpViewModel SetUp { get; }
 
+    /// <summary>Aussehen und Sprache — die Sprache lässt sich schon auf der Willkommensseite wählen (Phase 16).</summary>
+    public AppearanceViewModel Appearance => _appearance;
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Current), nameof(CurrentPage), nameof(Dots), nameof(IsWelcome), nameof(Title))]
     [NotifyCanExecuteChangedFor(nameof(NextCommand), nameof(BackCommand))]

@@ -285,4 +285,10 @@
   <data name="Help_About" xml:space="preserve"><value>Mascoro ist kostenlos und quelloffen (MIT-Lizenz). Es arbeitet vollständig auf deinem Computer – es schickt nichts ins Internet. Hier siehst du die Version und alle mitgelieferten Bausteine anderer Projekte mit ihren Lizenzen.</value></data>
   <data name="About_Components" xml:space="preserve"><value>Mitgelieferte Bausteine</value></data>
   <data name="About_LicenseTitle" xml:space="preserve"><value>Lizenz</value></data>
+  <data name="Language_Title" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Language_Automatic" xml:space="preserve">
+    <value>Automatisch (wie dein System)</value>
+  </data>
 </root>

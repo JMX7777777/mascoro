@@ -92,5 +92,8 @@ namespace Mascoro.Presentation
 
         /// <summary>Branchenpakete und eigene Begriffe (Phase 15e).</summary>
         public Application.Packages.IDetectionSettingsUseCase Detection { get; init; } = new Application.Packages.DetectionSettingsUseCase();
+
+        /// <summary>Sprache der Oberfläche (Phase 16).</summary>
+        public ILanguageService Language { get; init; } = new MemoryLanguageService();
     }
 }

@@ -17,11 +17,21 @@ public sealed record StyleChoice(AppStyle Style, string Title, string Descriptio
 public sealed partial class AppearanceViewModel : ObservableObject
 {
     private readonly IThemeService _theme;
+    private readonly ILanguageService _language;
     private StyleChoice _selected;
+    private LanguageChoice _selectedLanguage;
 
-    public AppearanceViewModel(IThemeService theme)
+    public AppearanceViewModel(IThemeService theme, ILanguageService? language = null)
     {
         _theme = theme;
+        _language = language ?? new MemoryLanguageService();
+        LanguageChoices =
+        [
+            new(AppLanguage.Automatic, UiText.Language_Automatic),
+            new(AppLanguage.German, "Deutsch"),
+            new(AppLanguage.English, "English"),
+        ];
+        _selectedLanguage = LanguageChoices.Single(c => c.Language == _language.Selected);
         Choices =
         [
             new(AppStyle.Light, UiText.Style_Light, UiText.Style_Light_Description),
@@ -33,6 +43,20 @@ public sealed partial class AppearanceViewModel : ObservableObject
     }
 
     public IReadOnlyList<StyleChoice> Choices { get; }
+
+    /// <summary>Phase 16: wählbare Sprachen. Der Wechsel gilt sofort — die Fenster bauen sich mit den neuen Texten neu auf.</summary>
+    public IReadOnlyList<LanguageChoice> LanguageChoices { get; }
+
+    public LanguageChoice SelectedLanguage
+    {
+        get => _selectedLanguage;
+        set
+        {
+            if (value is null || !SetProperty(ref _selectedLanguage, value))
+                return;
+            _language.Apply(value.Language);
+        }
+    }
 
     /// <summary>Gewählter Stil. <c>null</c> (Abwahl durch die Liste) wird ignoriert.</summary>
     public StyleChoice Selected
@@ -60,7 +84,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public SettingsViewModel(IUserSession session, WorkspaceServices services)
     {
-        Appearance = new AppearanceViewModel(services.Theme);
+        Appearance = new AppearanceViewModel(services.Theme, services.Language);
         List<SettingsTab> tabs = [new(UiText.Settings_Appearance, Appearance)];
         var role = session.User.Role;
         if (role != UserRole.Admin)

@@ -1,0 +1,856 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+    <data name="Account_ChangeButton" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="Account_ChangeTitle" xml:space="preserve">
+    <value>Change your password</value>
+  </data>
+  <data name="Account_Create" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="Account_CurrentPassword" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="Account_Delete" xml:space="preserve">
+    <value>Delete selected account</value>
+  </data>
+  <data name="Account_New" xml:space="preserve">
+    <value>New account</value>
+  </data>
+  <data name="Account_NewPassword" xml:space="preserve">
+    <value>New password (at least 12 characters)</value>
+  </data>
+  <data name="Account_NewPasswordRepeat" xml:space="preserve">
+    <value>Repeat new password</value>
+  </data>
+  <data name="Account_Password" xml:space="preserve">
+    <value>Password (at least 12 characters)</value>
+  </data>
+  <data name="Account_PasswordRepeat" xml:space="preserve">
+    <value>Repeat password</value>
+  </data>
+  <data name="Account_Title" xml:space="preserve">
+    <value>Accounts</value>
+  </data>
+  <data name="Account_UserName" xml:space="preserve">
+    <value>User name</value>
+  </data>
+  <data name="Account_WitnessHint" xml:space="preserve">
+    <value>Four eyes: an existing editor confirms with name and password.</value>
+  </data>
+  <data name="Account_WitnessName" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="Account_WitnessPassword" xml:space="preserve">
+    <value>Editor's password</value>
+  </data>
+  <data name="Account_WitnessPrefix" xml:space="preserve">
+    <value>Confirmed by editor: </value>
+  </data>
+  <data name="Admin_Backup_Button" xml:space="preserve">
+    <value>Save backup …</value>
+  </data>
+  <data name="Admin_Backup_Hint" xml:space="preserve">
+    <value>One file with everything (assignments, accounts, activity log, history) – still encrypted. Best on a USB stick that is kept offline afterwards. Enter your own password to confirm.</value>
+  </data>
+  <data name="Admin_Backup_Password" xml:space="preserve">
+    <value>Your password</value>
+  </data>
+  <data name="Admin_Backup_Title" xml:space="preserve">
+    <value>Create backup</value>
+  </data>
+  <data name="Admin_ChainBroken" xml:space="preserve">
+    <value>Warning: the activity log is already damaged – please check the KRITIS report.</value>
+  </data>
+  <data name="Admin_Key_Create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="Admin_Key_CreateTitle" xml:space="preserve">
+    <value>Create a new emergency key (an editor confirms)</value>
+  </data>
+  <data name="Admin_Key_Hint" xml:space="preserve">
+    <value>In case no editor remembers their password any more. The key has two parts for two different people: print or copy them and keep them apart (e.g. management and IT). Only both parts together help. A new key makes the old one worthless.</value>
+  </data>
+  <data name="Admin_Key_NoteNow" xml:space="preserve">
+    <value>Write down both parts now – they are shown only this once and stored nowhere.</value>
+  </data>
+  <data name="Admin_Key_Noted" xml:space="preserve">
+    <value>Both parts written down – hide</value>
+  </data>
+  <data name="Admin_Key_Part1" xml:space="preserve">
+    <value>Part 1 (person 1)</value>
+  </data>
+  <data name="Admin_Key_Part2" xml:space="preserve">
+    <value>Part 2 (person 2)</value>
+  </data>
+  <data name="Admin_Key_Title" xml:space="preserve">
+    <value>Emergency key</value>
+  </data>
+  <data name="Admin_Key_WitnessName" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="Admin_Key_WitnessPassword" xml:space="preserve">
+    <value>Editor's password</value>
+  </data>
+  <data name="Admin_Receipt" xml:space="preserve">
+    <value>As of {0}: {1} assignments, {2} accounts, {3} activity log entries, {4} history entries. Checksum (SHA-256): {5}</value>
+  </data>
+  <data name="Admin_Recovery_Title" xml:space="preserve">
+    <value>Backup &amp; emergency</value>
+  </data>
+  <data name="Admin_ReportAnchor" xml:space="preserve">
+    <value>Check anchor of the last report (optional)</value>
+  </data>
+  <data name="Admin_ReportCreate" xml:space="preserve">
+    <value>Create and save KRITIS report</value>
+  </data>
+  <data name="Admin_ReportHint" xml:space="preserve">
+    <value>Key figures for the chosen period without names or content – as an HTML file that can be printed to PDF in the browser. Paste the check anchor from the last report here: that way it shows if entries were cut off since then.</value>
+  </data>
+  <data name="Admin_ReportSaved" xml:space="preserve">
+    <value>KRITIS report saved. Please file the check anchor with the report and enter it for the next report.</value>
+  </data>
+  <data name="Admin_ReportTitle" xml:space="preserve">
+    <value>KRITIS report</value>
+  </data>
+  <data name="Admin_RescueDone" xml:space="preserve">
+    <value>Editor account “{0}” created with the emergency key.</value>
+  </data>
+  <data name="Admin_Rescue_Button" xml:space="preserve">
+    <value>Create editor account</value>
+  </data>
+  <data name="Admin_Rescue_Name" xml:space="preserve">
+    <value>User name of the new editor</value>
+  </data>
+  <data name="Admin_Rescue_Part1" xml:space="preserve">
+    <value>Part 1 of the emergency key</value>
+  </data>
+  <data name="Admin_Rescue_Part2" xml:space="preserve">
+    <value>Part 2 of the emergency key</value>
+  </data>
+  <data name="Admin_Rescue_Password" xml:space="preserve">
+    <value>Password (at least 12 characters)</value>
+  </data>
+  <data name="Admin_Rescue_Repeat" xml:space="preserve">
+    <value>Repeat password</value>
+  </data>
+  <data name="Admin_Rescue_Title" xml:space="preserve">
+    <value>Emergency: create a new editor account with both parts</value>
+  </data>
+  <data name="Admin_Restored" xml:space="preserve">
+    <value>Data restored from the backup (as of {0}). Please sign in again.</value>
+  </data>
+  <data name="Admin_Retention_Days" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="Admin_Retention_Hint" xml:space="preserve">
+    <value>Protected texts stay in the history for this many days; Mascoro deletes older ones at every sign-in (GDPR: storage limitation). The activity log is never deleted – it is the proof.</value>
+  </data>
+  <data name="Admin_Retention_Save" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Admin_Retention_Title" xml:space="preserve">
+    <value>How long the history is kept</value>
+  </data>
+  <data name="App_Name" xml:space="preserve">
+    <value>Mascoro</value>
+  </data>
+  <data name="App_Title" xml:space="preserve">
+    <value>Mascoro</value>
+  </data>
+  <data name="Appearance_Hint" xml:space="preserve">
+    <value>Choose how Mascoro should look. The choice applies at once and only on this computer.</value>
+  </data>
+  <data name="Appearance_Title" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Audit_Empty" xml:space="preserve">
+    <value>No entries in the chosen period.</value>
+  </data>
+  <data name="Audit_Export" xml:space="preserve">
+    <value>Save as CSV file</value>
+  </data>
+  <data name="Audit_Exported" xml:space="preserve">
+    <value>Activity log saved. The file contains user names – share it internally only.</value>
+  </data>
+  <data name="Audit_From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Audit_Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Audit_Title" xml:space="preserve">
+    <value>Activity log</value>
+  </data>
+  <data name="Audit_To" xml:space="preserve">
+    <value>to</value>
+  </data>
+  <data name="Error_ChangedMark" xml:space="preserve">
+    <value>The AI changed a marker so much that Mascoro cannot match it safely: “{0}”. Please ask the AI to leave the markers unchanged.</value>
+  </data>
+  <data name="Error_ChangedMarkNoExcerpt" xml:space="preserve">
+    <value>The AI changed a marker so much that Mascoro cannot match it safely. Please ask the AI to leave the markers unchanged.</value>
+  </data>
+  <data name="Error_CodesMissing" xml:space="preserve">
+    <value>The AI removed the codes – please choose the document above.</value>
+  </data>
+  <data name="Error_OtherDocument" xml:space="preserve">
+    <value>This answer belongs to a different document.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Unexpected error – stopped, nothing was passed on.</value>
+  </data>
+  <data name="Event_AccessDenied" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="Event_AttackSimulatorRun" xml:space="preserve">
+    <value>Recognisability checked</value>
+  </data>
+  <data name="Event_AuditExported" xml:space="preserve">
+    <value>Activity log exported</value>
+  </data>
+  <data name="Event_ComplianceReportCreated" xml:space="preserve">
+    <value>Compliance report created</value>
+  </data>
+  <data name="Event_ConfigurationChanged" xml:space="preserve">
+    <value>Setting changed</value>
+  </data>
+  <data name="Event_DocumentDelivered" xml:space="preserve">
+    <value>Delivered</value>
+  </data>
+  <data name="Event_DocumentProcessed" xml:space="preserve">
+    <value>Released</value>
+  </data>
+  <data name="Event_DocumentRejected" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="Event_HistoryPurged" xml:space="preserve">
+    <value>History cleaned up</value>
+  </data>
+  <data name="Event_TermLearned" xml:space="preserve">
+    <value>Terms remembered</value>
+  </data>
+  <data name="Event_TermForgotten" xml:space="preserve">
+    <value>Terms forgotten</value>
+  </data>
+  <data name="Event_LoginFailed" xml:space="preserve">
+    <value>Failed attempts</value>
+  </data>
+  <data name="Event_LoginSuccess" xml:space="preserve">
+    <value>Signed in</value>
+  </data>
+  <data name="Event_PasswordChanged" xml:space="preserve">
+    <value>Password changed</value>
+  </data>
+  <data name="Event_PolicyViolation" xml:space="preserve">
+    <value>Policy violated</value>
+  </data>
+  <data name="Event_RecoveryKeyCreated" xml:space="preserve">
+    <value>Emergency key created</value>
+  </data>
+  <data name="Event_RecoveryKeyUsed" xml:space="preserve">
+    <value>Emergency key used</value>
+  </data>
+  <data name="Event_RiskThresholdExceeded" xml:space="preserve">
+    <value>Blocked (too easy to recognise)</value>
+  </data>
+  <data name="Event_SessionExpired" xml:space="preserve">
+    <value>Locked automatically</value>
+  </data>
+  <data name="Event_SystemStarted" xml:space="preserve">
+    <value>Started</value>
+  </data>
+  <data name="Event_SystemStopped" xml:space="preserve">
+    <value>Stopped</value>
+  </data>
+  <data name="Event_TamperDetected" xml:space="preserve">
+    <value>Tampering detected</value>
+  </data>
+  <data name="Event_TokenCreated" xml:space="preserve">
+    <value>Markers created</value>
+  </data>
+  <data name="Event_TokenDeleted" xml:space="preserve">
+    <value>Markers deleted</value>
+  </data>
+  <data name="Event_TokenRetrieved" xml:space="preserve">
+    <value>Got back</value>
+  </data>
+  <data name="Event_TokenVerificationFailed" xml:space="preserve">
+    <value>Marker rejected</value>
+  </data>
+  <data name="Event_UserCreated" xml:space="preserve">
+    <value>Account created</value>
+  </data>
+  <data name="Event_UserDeleted" xml:space="preserve">
+    <value>Account deleted</value>
+  </data>
+  <data name="Event_VaultBackupCreated" xml:space="preserve">
+    <value>Backup created</value>
+  </data>
+  <data name="Event_VaultClosed" xml:space="preserve">
+    <value>Signed out</value>
+  </data>
+  <data name="Event_VaultKeyRotated" xml:space="preserve">
+    <value>Key changed</value>
+  </data>
+  <data name="Event_VaultOpened" xml:space="preserve">
+    <value>Unlocked</value>
+  </data>
+  <data name="Event_VaultRestored" xml:space="preserve">
+    <value>Backup restored</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Field_PasswordRepeat" xml:space="preserve">
+    <value>Repeat password</value>
+  </data>
+  <data name="Field_UserName" xml:space="preserve">
+    <value>User name</value>
+  </data>
+  <data name="Help_Account" xml:space="preserve">
+    <value>Create accounts for the people who use Mascoro. An editor protects documents, “Read only” sees only the history, the admin manages accounts and backups.</value>
+  </data>
+  <data name="Help_Audit" xml:space="preserve">
+    <value>The activity log shows who did what and when – without content. Nobody can change it unnoticed.</value>
+  </data>
+  <data name="Help_History" xml:space="preserve">
+    <value>Here you find all texts you have protected – as they went to the AI, with markers. The real details are not stored here.</value>
+  </data>
+  <data name="Help_OwnAccount" xml:space="preserve">
+    <value>Change your password here. Choose one you use nowhere else.</value>
+  </data>
+  <data name="Help_Protect" xml:space="preserve">
+    <value>Mascoro replaces names, addresses, numbers and other personal details with markers like “Person 1”. Then it checks whether the person could still be recognised. Only then can you share the text.</value>
+  </data>
+  <data name="Help_Recovery" xml:space="preserve">
+    <value>Back up everything regularly into an encrypted file. With the emergency key you get back in if nobody remembers their password any more.</value>
+  </data>
+  <data name="Help_Retrieve" xml:space="preserve">
+    <value>Paste the AI's answer here. Mascoro puts the real names and details back in – only on your computer.</value>
+  </data>
+  <data name="Help_Settings" xml:space="preserve">
+    <value>Here you set how Mascoro looks, what it also protects in your industry, and manage your account.</value>
+  </data>
+  <data name="Help_SignIn" xml:space="preserve">
+    <value>Sign in with your user name and password. Mascoro works only on this computer – nothing goes to the internet.</value>
+  </data>
+  <data name="History_Copy" xml:space="preserve">
+    <value>Copy protected text</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>No protected documents yet.</value>
+  </data>
+  <data name="History_Summary" xml:space="preserve">
+    <value>{0} · {1} · {2} markers</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Mode_Highest" xml:space="preserve">
+    <value>Highest security</value>
+  </data>
+  <data name="Mode_Highest_Hint" xml:space="preserve">
+    <value>For especially sensitive documents: at most a 1 % chance of guessing the person.</value>
+  </data>
+  <data name="Mode_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Mode_Normal_Hint" xml:space="preserve">
+    <value>For most documents: at most a 10 % chance of guessing the person.</value>
+  </data>
+  <data name="Mode_Strict" xml:space="preserve">
+    <value>Strict</value>
+  </data>
+  <data name="Mode_Strict_Hint" xml:space="preserve">
+    <value>For confidential documents: at most a 5 % chance of guessing the person.</value>
+  </data>
+  <data name="Nav_Accounts" xml:space="preserve">
+    <value>Accounts</value>
+  </data>
+  <data name="Nav_Audit" xml:space="preserve">
+    <value>Activity log</value>
+  </data>
+  <data name="Nav_Backup" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Nav_Protect" xml:space="preserve">
+    <value>Protect</value>
+  </data>
+  <data name="Nav_Retrieve" xml:space="preserve">
+    <value>Get back</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Onboarding_AccountsTitle" xml:space="preserve">
+    <value>Create accounts</value>
+  </data>
+  <data name="Onboarding_AppearanceTitle" xml:space="preserve">
+    <value>How should Mascoro look?</value>
+  </data>
+  <data name="Onboarding_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Onboarding_Done" xml:space="preserve">
+    <value>Accounts set up. Please sign in.</value>
+  </data>
+  <data name="Onboarding_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Onboarding_Restore" xml:space="preserve">
+    <value>Used it before? Restore from backup …</value>
+  </data>
+  <data name="Onboarding_WelcomeText" xml:space="preserve">
+    <value>Mascoro replaces names, addresses and other personal details with markers before you share a text with an AI. You then get the AI's answer back with the real details – and everything stays on your computer.</value>
+  </data>
+  <data name="Onboarding_WelcomeTitle" xml:space="preserve">
+    <value>Welcome to Mascoro</value>
+  </data>
+  <data name="Protect_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Protect_AlsoProtect" xml:space="preserve">
+    <value>also protect</value>
+  </data>
+  <data name="Protect_BlockedTitle" xml:space="preserve">
+    <value>This could still give the person away</value>
+  </data>
+  <data name="Protect_Busy" xml:space="preserve">
+    <value>Checking …</value>
+  </data>
+  <data name="Protect_ChooseFile" xml:space="preserve">
+    <value>Choose file …</value>
+  </data>
+  <data name="Protect_Copied" xml:space="preserve">
+    <value>Copied.</value>
+  </data>
+  <data name="Protect_DropHint" xml:space="preserve">
+    <value>Drag a file here</value>
+  </data>
+  <data name="Protect_DropOr" xml:space="preserve">
+    <value>or</value>
+  </data>
+  <data name="Protect_Formats" xml:space="preserve">
+    <value>Word, Excel, PDF, text, e-mail and scans</value>
+  </data>
+  <data name="Protect_GoToRetrieve" xml:space="preserve">
+    <value>Go to Get back</value>
+  </data>
+  <data name="Protect_HighestWarning" xml:space="preserve">
+    <value>Highest security: Mascoro only releases the text if almost nobody could guess the person. More places are protected for that.</value>
+  </data>
+  <data name="Protect_Level" xml:space="preserve">
+    <value>Security level</value>
+  </data>
+  <data name="Protect_LocalHint" xml:space="preserve">
+    <value>The file does not leave your computer.</value>
+  </data>
+  <data name="Protect_MoreOptions" xml:space="preserve">
+    <value>More options</value>
+  </data>
+  <data name="Protect_NoClipboardText" xml:space="preserve">
+    <value>There is no text on the clipboard.</value>
+  </data>
+  <data name="Protect_OwnMark" xml:space="preserve">
+    <value>Mark your own place</value>
+  </data>
+  <data name="Protect_OwnMarkPlaceholder" xml:space="preserve">
+    <value>Word or number from the document</value>
+  </data>
+  <data name="Protect_PasteText" xml:space="preserve">
+    <value>Paste text</value>
+  </data>
+  <data name="Protect_RedactAndRun" xml:space="preserve">
+    <value>Protect and check again</value>
+  </data>
+  <data name="Protect_Rerun" xml:space="preserve">
+    <value>Check again with this level</value>
+  </data>
+  <data name="Protect_RiskText" xml:space="preserve">
+    <value>How easily could someone guess the person? About {0} – at most {1} is allowed.</value>
+  </data>
+  <data name="Protect_SafeHint" xml:space="preserve">
+    <value>Move the mouse over a marker to see what is behind it. Only you can see that.</value>
+  </data>
+  <data name="Protect_SafeSummary" xml:space="preserve">
+    <value>Safe to share – {0} places protected</value>
+  </data>
+  <data name="Protect_Share" xml:space="preserve">
+    <value>Continue to sharing</value>
+  </data>
+  <data name="Protect_ShareBack" xml:space="preserve">
+    <value>Get the answer back</value>
+  </data>
+  <data name="Protect_ShareBackHint" xml:space="preserve">
+    <value>Copy the AI's answer and get the real details back.</value>
+  </data>
+  <data name="Protect_ShareCopy" xml:space="preserve">
+    <value>Copy protected text</value>
+  </data>
+  <data name="Protect_ShareCopyHint" xml:space="preserve">
+    <value>Copy the text with the markers.</value>
+  </data>
+  <data name="Protect_SharePaste" xml:space="preserve">
+    <value>Paste into the AI</value>
+  </data>
+  <data name="Protect_SharePasteHint" xml:space="preserve">
+    <value>Paste it into ChatGPT, Copilot or another AI and ask your question.</value>
+  </data>
+  <data name="Protect_StartOver" xml:space="preserve">
+    <value>New document</value>
+  </data>
+  <data name="Protect_StepCheck" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="Protect_StepFile" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Protect_StepShare" xml:space="preserve">
+    <value>Share</value>
+  </data>
+  <data name="Protect_Title" xml:space="preserve">
+    <value>Protect</value>
+  </data>
+  <data name="Reason_BT" xml:space="preserve">
+    <value>A detail about the company (plant, reading, firm) makes it recognisable.</value>
+  </data>
+  <data name="Reason_KX" xml:space="preserve">
+    <value>The context (role, health, point in time …) fits only a few people.</value>
+  </data>
+  <data name="Reason_Other" xml:space="preserve">
+    <value>This place still makes the document recognisable.</value>
+  </data>
+  <data name="Reason_RE" xml:space="preserve">
+    <value>A name, a contact detail or a number is still in plain text.</value>
+  </data>
+  <data name="Reason_ST" xml:space="preserve">
+    <value>A place or an address reveals where it happened.</value>
+  </data>
+  <data name="Restore_Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Restore_AdminName" xml:space="preserve">
+    <value>Admin user name</value>
+  </data>
+  <data name="Restore_AdminPassword" xml:space="preserve">
+    <value>Admin password</value>
+  </data>
+  <data name="Restore_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>Restore backup</value>
+  </data>
+  <data name="Restore_Confirm" xml:space="preserve">
+    <value>I know: everything after the date of the backup will be lost.</value>
+  </data>
+  <data name="Restore_Hint" xml:space="preserve">
+    <value>Four eyes: an admin and an editor enter their password – as it was at the time of the backup. Check first, then restore. Everything that happened after the backup date is gone afterwards (the previous state is kept as a copy).</value>
+  </data>
+  <data name="Restore_Missing" xml:space="preserve">
+    <value>Please choose the backup file and let both people (admin and editor) sign in.</value>
+  </data>
+  <data name="Restore_Operator" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="Restore_OperatorName" xml:space="preserve">
+    <value>Editor user name</value>
+  </data>
+  <data name="Restore_OperatorPassword" xml:space="preserve">
+    <value>Editor password</value>
+  </data>
+  <data name="Restore_Pick" xml:space="preserve">
+    <value>Choose backup file …</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>Restore backup</value>
+  </data>
+  <data name="Restore_Verify" xml:space="preserve">
+    <value>Check backup (changes nothing)</value>
+  </data>
+  <data name="Retrieve_AnswerPlaceholder" xml:space="preserve">
+    <value>Paste the AI's answer here …</value>
+  </data>
+  <data name="Retrieve_AnswerTitle" xml:space="preserve">
+    <value>The AI's answer</value>
+  </data>
+  <data name="Retrieve_Automatic" xml:space="preserve">
+    <value>Detect automatically</value>
+  </data>
+  <data name="Retrieve_Copy" xml:space="preserve">
+    <value>Copy result</value>
+  </data>
+  <data name="Retrieve_CopyNotice" xml:space="preserve">
+    <value>Contains real details – the clipboard is cleared after {0} seconds.</value>
+  </data>
+  <data name="Retrieve_Document" xml:space="preserve">
+    <value>Which document does the answer belong to?</value>
+  </data>
+  <data name="Retrieve_Paste" xml:space="preserve">
+    <value>Paste answer</value>
+  </data>
+  <data name="Retrieve_RepairedMany" xml:space="preserve">
+    <value>The AI changed {0} markers. Mascoro repaired them.</value>
+  </data>
+  <data name="Retrieve_RepairedOne" xml:space="preserve">
+    <value>The AI changed one marker. Mascoro repaired it.</value>
+  </data>
+  <data name="Retrieve_ResultTitle" xml:space="preserve">
+    <value>With real details</value>
+  </data>
+  <data name="Retrieve_Run" xml:space="preserve">
+    <value>Put real details back</value>
+  </data>
+  <data name="Retrieve_Status" xml:space="preserve">
+    <value>{0} places got back</value>
+  </data>
+  <data name="Retrieve_StatusNone" xml:space="preserve">
+    <value>No markers found – text unchanged</value>
+  </data>
+  <data name="Retrieve_StatusOne" xml:space="preserve">
+    <value>1 place got back</value>
+  </data>
+  <data name="Retrieve_Title" xml:space="preserve">
+    <value>Get back</value>
+  </data>
+  <data name="Role_Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Role_Operator" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="Role_Viewer" xml:space="preserve">
+    <value>Read only</value>
+  </data>
+  <data name="SetUp_Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="SetUp_Button" xml:space="preserve">
+    <value>Create accounts</value>
+  </data>
+  <data name="SetUp_Hint" xml:space="preserve">
+    <value>Create two accounts: an admin who manages accounts and backups, and an editor who protects documents and gets AI answers back. Every password needs at least 12 characters. Only editors see the real details.</value>
+  </data>
+  <data name="SetUp_Operator" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="Settings_Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Settings_MyAccount" xml:space="preserve">
+    <value>My account</value>
+  </data>
+  <data name="Settings_MyProtocol" xml:space="preserve">
+    <value>My activity</value>
+  </data>
+  <data name="Settings_Learned" xml:space="preserve">
+    <value>Learned terms</value>
+  </data>
+  <data name="Help_Learned" xml:space="preserve">
+    <value>You marked these terms in addition while protecting. Since then Mascoro recognises them by itself – also with endings like “Miller's”. Whatever has not appeared in any text for a year, Mascoro forgets automatically.</value>
+  </data>
+  <data name="Learned_Title" xml:space="preserve">
+    <value>Learned terms</value>
+  </data>
+  <data name="Learned_LearnedOn" xml:space="preserve">
+    <value>remembered on</value>
+  </data>
+  <data name="Learned_LastSeen" xml:space="preserve">
+    <value>last seen</value>
+  </data>
+  <data name="Learned_Delete" xml:space="preserve">
+    <value>Delete term</value>
+  </data>
+  <data name="Learned_Deleted" xml:space="preserve">
+    <value>The term is deleted. Mascoro no longer recognises it by itself.</value>
+  </data>
+  <data name="Learned_Empty" xml:space="preserve">
+    <value>No learned terms yet. If you mark a place with “also protect” while protecting, Mascoro remembers it.</value>
+  </data>
+  <data name="Protect_LearnedNotice" xml:space="preserve">
+    <value>From now on Mascoro recognises {0} new terms by itself.</value>
+  </data>
+  <data name="Protect_LearnedNoticeOne" xml:space="preserve">
+    <value>From now on Mascoro recognises 1 new term by itself.</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Shell_FailedMany" xml:space="preserve">
+    <value>There were {0} failed sign-in attempts since you last signed in.</value>
+  </data>
+  <data name="Shell_FailedOne" xml:space="preserve">
+    <value>There was 1 failed sign-in attempt since you last signed in.</value>
+  </data>
+  <data name="Shell_SignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="SignIn_Button" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignIn_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="SignIn_Restore" xml:space="preserve">
+    <value>Data damaged? Restore from backup …</value>
+  </data>
+  <data name="SignIn_Title" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignIn_UserName" xml:space="preserve">
+    <value>User name</value>
+  </data>
+  <data name="Style_Automatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Style_Automatic_Description" xml:space="preserve">
+    <value>like your system</value>
+  </data>
+  <data name="Style_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Style_Dark_Description" xml:space="preserve">
+    <value>modern &amp; easy on the eyes</value>
+  </data>
+  <data name="Style_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Style_Light_Description" xml:space="preserve">
+    <value>calm &amp; clear</value>
+  </data>
+  <data name="Style_Warm" xml:space="preserve">
+    <value>Warm</value>
+  </data>
+  <data name="Style_Warm_Description" xml:space="preserve">
+    <value>friendly &amp; personal</value>
+  </data>
+  <data name="Onboarding_IndustryTitle" xml:space="preserve">
+    <value>Which industry do you work in?</value>
+  </data>
+  <data name="Industry_Help" xml:space="preserve">
+    <value>Mascoro always protects names, addresses, phone numbers and bank details. Also choose what occurs in your industry – you can change this later in the settings.</value>
+  </data>
+  <data name="Package_GasWater_Description" xml:space="preserve">
+    <value>Stations, pipe sections, pressure values, meter numbers and land parcels</value>
+  </data>
+  <data name="Package_LawFirm_Description" xml:space="preserve">
+    <value>Court file numbers</value>
+  </data>
+  <data name="Package_Practice_Description" xml:space="preserve">
+    <value>Health insurance numbers</value>
+  </data>
+  <data name="Settings_Packages" xml:space="preserve">
+    <value>Industry packages</value>
+  </data>
+  <data name="Settings_OwnTerms" xml:space="preserve">
+    <value>Own terms</value>
+  </data>
+  <data name="Help_Packages" xml:space="preserve">
+    <value>Industry packages bring expert knowledge, e.g. court file numbers for law firms. The basic protection (names, addresses, bank details …) always applies. Only the admin can switch packages on and off or add a package from a file.</value>
+  </data>
+  <data name="Packages_Import" xml:space="preserve">
+    <value>Add package from file …</value>
+  </data>
+  <data name="Packages_Imported" xml:space="preserve">
+    <value>The package “{0}” is added and switched on.</value>
+  </data>
+  <data name="Packages_On" xml:space="preserve">
+    <value>on</value>
+  </data>
+  <data name="Packages_Off" xml:space="preserve">
+    <value>off</value>
+  </data>
+  <data name="Packages_Toggle" xml:space="preserve">
+    <value>Switch on/off</value>
+  </data>
+  <data name="Packages_ReadOnly" xml:space="preserve">
+    <value>Only the admin can change packages.</value>
+  </data>
+  <data name="Help_OwnTerms" xml:space="preserve">
+    <value>Enter terms here that Mascoro should always protect in your organisation – such as project names or your own numbers. They appear in the text as e.g. [Project 1 · K7Q2].</value>
+  </data>
+  <data name="OwnTerms_Label" xml:space="preserve">
+    <value>Label (e.g. Project)</value>
+  </data>
+  <data name="OwnTerms_KindWords" xml:space="preserve">
+    <value>Words</value>
+  </data>
+  <data name="OwnTerms_KindBuilder" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="OwnTerms_KindExpression" xml:space="preserve">
+    <value>Free expression</value>
+  </data>
+  <data name="OwnTerms_Words" xml:space="preserve">
+    <value>Words, separated by commas</value>
+  </data>
+  <data name="OwnTerms_Prefix" xml:space="preserve">
+    <value>starts with</value>
+  </data>
+  <data name="OwnTerms_Digits" xml:space="preserve">
+    <value>then this many digits</value>
+  </data>
+  <data name="OwnTerms_Expression" xml:space="preserve">
+    <value>Expression (for experts)</value>
+  </data>
+  <data name="OwnTerms_TestLine" xml:space="preserve">
+    <value>Try it: enter sample text</value>
+  </data>
+  <data name="OwnTerms_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="OwnTerms_Added" xml:space="preserve">
+    <value>The term is added. Mascoro protects it from now on.</value>
+  </data>
+  <data name="OwnTerms_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="OwnTerms_Deleted" xml:space="preserve">
+    <value>The term is deleted.</value>
+  </data>
+  <data name="OwnTerms_Empty" xml:space="preserve">
+    <value>No own terms yet.</value>
+  </data>
+  <data name="OwnTerms_Hits" xml:space="preserve">
+    <value>Matches: {0}</value>
+  </data>
+  <data name="OwnTerms_NoHits" xml:space="preserve">
+    <value>No matches.</value>
+  </data>
+  <data name="OwnTerms_DescWords" xml:space="preserve">
+    <value>Words: {0}</value>
+  </data>
+  <data name="OwnTerms_DescPattern" xml:space="preserve">
+    <value>Pattern: {0}</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>About Mascoro</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Help_About" xml:space="preserve">
+    <value>Mascoro is free and open source (MIT licence). It works entirely on your computer – it sends nothing to the internet. Here you see the version and all bundled components from other projects with their licences.</value>
+  </data>
+  <data name="About_Components" xml:space="preserve">
+    <value>Bundled components</value>
+  </data>
+  <data name="About_LicenseTitle" xml:space="preserve">
+    <value>Licence</value>
+  </data>
+  <data name="Language_Title" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Language_Automatic" xml:space="preserve">
+    <value>Automatic (like your system)</value>
+  </data>
+</root>

@@ -62,6 +62,35 @@ public sealed class JsonAppSettingsStoreTests : IDisposable
     }
 
     [Fact]
+    public void Saved_language_is_loaded_again()
+    {
+        new JsonAppSettingsStore(FilePath).Save(new AppSettings(AppStyle.Dark, AppLanguage.English));
+
+        new JsonAppSettingsStore(FilePath).Load().Should().Be(new AppSettings(AppStyle.Dark, AppLanguage.English));
+    }
+
+    [Fact]
+    public void File_from_an_older_version_keeps_its_style_and_chooses_the_language_automatically()
+    {
+        // Phase 16: Dateien aus 1.0.x kennen noch keine Sprache.
+        Directory.CreateDirectory(_dir);
+        File.WriteAllText(FilePath, "{\"Style\":\"Warm\"}");
+
+        new JsonAppSettingsStore(FilePath).Load().Should().Be(new AppSettings(AppStyle.Warm, AppLanguage.Automatic));
+    }
+
+    [Theory]
+    [InlineData("{\"Style\":\"Warm\",\"Language\":\"Klingonisch\"}")]
+    [InlineData("{\"Style\":\"Warm\",\"Language\":7}")]
+    public void Unknown_language_gives_the_defaults(string content)
+    {
+        Directory.CreateDirectory(_dir);
+        File.WriteAllText(FilePath, content);
+
+        new JsonAppSettingsStore(FilePath).Load().Should().Be(new AppSettings());
+    }
+
+    [Fact]
     public void File_lives_in_the_mascoro_app_data_folder() =>
         JsonAppSettingsStore.DefaultPath.Replace('\\', '/').Should().EndWith("Mascoro/settings.json");
 }

@@ -40,4 +40,35 @@ public class PresentationDiTests
 
         provider.GetRequiredService<AppViewModel>().Should().BeSameAs(provider.GetRequiredService<AppViewModel>());
     }
+
+    [Fact]
+    public void App_uses_the_registered_language_service()
+    {
+        // Die Oberfläche (Mascoro.UI) trägt den echten, speichernden Sprachdienst ein — die App muss genau diesen benutzen.
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddMascoroApplication();
+        services.AddMascoroInfrastructure();
+        services.AddMascoroSecurity();
+        var language = new RecordingLanguage();
+        services.AddSingleton<ILanguageService>(language);
+        services.AddMascoroPresentation();
+        using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
+
+        var app = provider.GetRequiredService<AppViewModel>();
+        var onboarding = app.Current as OnboardingViewModel;
+        if (onboarding is not null)
+        {
+            onboarding.Appearance.SelectedLanguage = onboarding.Appearance.LanguageChoices.Single(c => c.Language == Mascoro.Application.Settings.AppLanguage.German);
+            language.Applied.Should().Equal(Mascoro.Application.Settings.AppLanguage.German);
+        }
+        provider.GetRequiredService<ILanguageService>().Should().BeSameAs(language);
+    }
+
+    private sealed class RecordingLanguage : ILanguageService
+    {
+        public List<Mascoro.Application.Settings.AppLanguage> Applied { get; } = [];
+        public Mascoro.Application.Settings.AppLanguage Selected { get; private set; } = Mascoro.Application.Settings.AppLanguage.Automatic;
+        public void Apply(Mascoro.Application.Settings.AppLanguage language) { Selected = language; Applied.Add(language); }
+    }
 }

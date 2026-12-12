@@ -36,5 +36,15 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
+        <!-- Phase 16: Sprache — gilt sofort, die Seite baut sich mit den neuen Texten neu auf -->
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="{x:Static p:UiText.Language_Title}" VerticalAlignment="Center" FontWeight="SemiBold" />
+            <ComboBox x:Name="LanguageChoices" ItemsSource="{Binding LanguageChoices}" SelectedItem="{Binding SelectedLanguage}" MinWidth="220"
+                          AutomationProperties.Name="{x:Static p:UiText.Language_Title}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:LanguageChoice"><TextBlock Text="{Binding Title}" /></DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+        </StackPanel>
     </StackPanel>
 </UserControl>

@@ -31,8 +31,9 @@ public partial class App : Avalonia.Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             _services = BuildServices();
-            // Gespeicherten Stil anwenden, bevor das Fenster erscheint.
+            // Gespeicherten Stil und gespeicherte Sprache anwenden, bevor das Fenster erscheint.
             _services.GetRequiredService<Mascoro.Presentation.Theming.IThemeService>();
+            _services.GetRequiredService<ILanguageService>();
             desktop.MainWindow = new MainWindow { DataContext = _services.GetRequiredService<AppViewModel>() };
             desktop.Exit += (_, _) => _services.Dispose();
         }
@@ -58,6 +59,10 @@ public partial class App : Avalonia.Application
         services.AddSingleton<IUiThread>(ui);
         services.AddSingleton<Mascoro.Presentation.Theming.IThemeService>(sp =>
             new Theming.ThemeService(sp.GetRequiredService<Mascoro.Application.Settings.IAppSettingsStore>(), this));
+        // Phase 16: Sprache — „Automatisch“ folgt der Sprache des Betriebssystems (vor dem ersten Umschalten gemerkt).
+        var systemLanguage = System.Globalization.CultureInfo.CurrentUICulture;
+        services.AddSingleton<ILanguageService>(sp =>
+            new LanguageService(sp.GetRequiredService<Mascoro.Application.Settings.IAppSettingsStore>(), systemLanguage));
         services.AddMascoroPresentation();
         return services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
     }

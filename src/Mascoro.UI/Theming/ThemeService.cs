@@ -37,7 +37,7 @@ public sealed class ThemeService : IThemeService
     {
         Selected = style;
         Show();
-        _store.Save(new AppSettings(style));
+        _store.Save(_store.Load() with { Style = style });
     }
 
     private void Show()

@@ -27,6 +27,16 @@
                     <TextBlock Text="{x:Static p:UiText.Onboarding_WelcomeTitle}" FontSize="30" FontWeight="SemiBold" HorizontalAlignment="Center" />
                     <TextBlock Text="{x:Static p:UiText.Onboarding_WelcomeText}" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="520"
                                Foreground="{DynamicResource MascoroMutedTextBrush}" FontSize="15" />
+                    <!-- Phase 16: Sprache schon vor allem anderen wählen -->
+                    <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                        <TextBlock Text="{x:Static p:UiText.Language_Title}" VerticalAlignment="Center" />
+                        <ComboBox x:Name="WelcomeLanguage" ItemsSource="{Binding Appearance.LanguageChoices}" SelectedItem="{Binding Appearance.SelectedLanguage}" MinWidth="220"
+                          AutomationProperties.Name="{x:Static p:UiText.Language_Title}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:LanguageChoice"><TextBlock Text="{Binding Title}" /></DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                    </StackPanel>
                 </StackPanel>
 
                 <!-- Schritte 2 und 3 -->

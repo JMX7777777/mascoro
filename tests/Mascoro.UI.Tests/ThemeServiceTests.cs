@@ -126,4 +126,14 @@ public sealed partial class ThemeServiceTests
         }
         throw new InvalidOperationException("Mascoro.sln nicht gefunden.");
     }
+
+    [AvaloniaFact]
+    public void Choosing_a_style_keeps_the_chosen_language()
+    {
+        var store = new MemoryStore { Settings = new AppSettings(AppStyle.Light, AppLanguage.English) };
+
+        new ThemeService(store, Avalonia.Application.Current!).Apply(AppStyle.Dark);
+
+        store.Settings.Should().Be(new AppSettings(AppStyle.Dark, AppLanguage.English));
+    }
 }

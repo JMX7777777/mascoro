@@ -20,6 +20,7 @@ public static class ServiceCollectionExtensions
         services.TryAddSingleton<IUiThread, ImmediateUiThread>();
         services.TryAddSingleton(TimeProvider.System);
         services.TryAddSingleton<Theming.IThemeService, Theming.MemoryThemeService>();
+        services.TryAddSingleton<ILanguageService, MemoryLanguageService>();
 
         // Genau ein Hauptfenster → eine App-Wurzel (Anmeldung, Sitzung, automatische Sperre).
         services.AddSingleton<AppViewModel>();

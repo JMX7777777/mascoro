@@ -635,4 +635,53 @@ public sealed class MainWindowTests : IDisposable
 
         shots.Should().Be(51);
     }
+
+    // ── Phase 16: Sprache ──────────────────────────────────────────────────────────────────────────────
+
+    private static void Choose(Window window, string comboName, Mascoro.Application.Settings.AppLanguage language)
+    {
+        var combo = Find<ComboBox>(window, comboName);
+        combo.SelectedItem = combo.Items.OfType<LanguageChoice>().Single(c => c.Language == language);
+        Settle(window);
+    }
+
+    [AvaloniaFact]
+    public void Language_can_be_chosen_on_the_welcome_page_and_everything_switches_at_once()
+    {
+        try
+        {
+            var (window, _) = Show();
+            VisibleTexts(window).Should().Contain("Willkommen bei Mascoro");
+
+            Choose(window, "WelcomeLanguage", Mascoro.Application.Settings.AppLanguage.English);
+
+            VisibleTexts(window).Should().Contain("Welcome to Mascoro").And.Contain("Next").And.NotContain("Willkommen bei Mascoro");
+            Find<ComboBox>(window, "WelcomeLanguage").SelectedItem.Should().BeOfType<LanguageChoice>()
+                .Which.Language.Should().Be(Mascoro.Application.Settings.AppLanguage.English);
+        }
+        finally
+        {
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.German);
+        }
+    }
+
+    [AvaloniaFact]
+    public async Task Language_can_be_changed_in_the_settings_without_signing_out()
+    {
+        try
+        {
+            var window = await SignedIn("op.yilmaz", "Operator#Passwort26");
+            Find<ListBox>(window, "Navigation").SelectedItem = Find<ListBox>(window, "Navigation").Items.OfType<NavigationItem>().Single(i => i.Section == AppSection.Settings);
+            Settle(window);
+
+            Choose(window, "LanguageChoices", Mascoro.Application.Settings.AppLanguage.English);
+
+            VisibleTexts(window).Should().Contain("Protect").And.Contain("Get back").And.Contain("Appearance").And.NotContain("Schützen");
+            Has(window, "SignInButton").Should().BeFalse("die Anmeldung bleibt bestehen");
+        }
+        finally
+        {
+            Localization.Apply(Mascoro.Application.Settings.AppLanguages.German);
+        }
+    }
 }
