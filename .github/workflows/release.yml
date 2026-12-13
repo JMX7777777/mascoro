@@ -138,6 +138,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: dist
+          # Nur Installer — ein Absturz-Protokoll (blame-*) aus einem fehlgeschlagenen Testversuch gehört nicht ins Release.
+          pattern: installer-*
           merge-multiple: true
       - name: Prüfsummen
         run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
