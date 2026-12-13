@@ -46,7 +46,13 @@ Plan `docs/superpowers/plans/2026-12-13-mascoro-19-vergroebern.md`.
 
 ## 4. Ergebnisse
 
-(wird beim Abschluss eingetragen)
+- **Tests: 1497 grün auf Windows und Linux** (Kern 292, Oberflächenlogik 237, Sicherheit 374, Infrastruktur 424, Integration 121,
+  Oberfläche 47, Rauch- und Leser-Test 2). Vorher 1421 → 76 neue Tests.
+- **Gegenproben 9/9 erkannt**: Mindestens-5-Regel, Stadtstaaten, 20×-Regel, Datumsprüfung, Großschreibung bei Berufen, Modus-Automatik,
+  Protokoll-Zahl, Zwischenspeicher, Geschütztes nie anfassen (erst nach Zusatztest `Already_protected_values_are_never_offered`).
+- **Abschlussdurchsicht** fand: Der Zwischenspeicher der KI hätte den Text des letzten Dokuments unbegrenzt im Speicher gehalten
+  (auch nach dem Abmelden) → wird nach 30 Sekunden vergessen (Test `Remembered_text_is_forgotten_after_half_a_minute`, erst rot, dann grün).
+- Zeittest der KI-Erkennung maß dreimal dieselbe Seite als Maßstab — seit dem Zwischenspeicher gratis → Maßstab jetzt drei verschiedene Seiten.
 
 ## 5. Risiken und offene Punkte
 
