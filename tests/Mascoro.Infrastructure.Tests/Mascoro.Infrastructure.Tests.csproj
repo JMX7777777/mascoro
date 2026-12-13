@@ -27,6 +27,7 @@
     </PackageReference>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
     <PackageReference Include="FluentAssertions" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.0.1" />
     <!-- Nur für Tests: erzeugt echte Outlook-.msg-Dateien -->
     <PackageReference Include="MsgKit" Version="3.1.0" />
   </ItemGroup>

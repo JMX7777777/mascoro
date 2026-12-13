@@ -38,8 +38,17 @@ internal interface ITokenClassifier
 /// Je Stück zählt das Fenster, in dem es am weitesten vom Rand entfernt liegt (dort hat das Modell den meisten Kontext).
 /// Ein Wort bekommt das Label seines ersten Stücks; aufeinanderfolgende Wörter derselben Art bilden eine Fundstelle.
 /// </summary>
-internal sealed class NerTagger(WordPieceTokenizer tokenizer, ITokenClassifier classifier)
+internal sealed class NerTagger(WordPieceTokenizer tokenizer, ITokenClassifier classifier, TimeProvider? time = null)
 {
+    /// <summary>So lange bleibt der zuletzt gerechnete Text im Speicher — genug für einen Lauf, danach wird er vergessen.</summary>
+    private static readonly TimeSpan Remember = TimeSpan.FromSeconds(30);
+
+    private readonly Lock _forgetGate = new();
+    private ITimer? _forget;
+
+    /// <summary>Für Tests: liegt noch ein Text im Speicher?</summary>
+    internal bool HasRememberedText => Volatile.Read(ref _last) is not null;
+
     /// <summary>Phase 19: Vorhersagen zum zuletzt gerechneten Text — Erkennung, Risikoanalyse und Vergröbern lesen denselben Text.</summary>
     private sealed record Last(string Text, IReadOnlyList<WordPiece> Pieces, float[][] Predictions);
 
@@ -56,6 +65,11 @@ internal sealed class NerTagger(WordPieceTokenizer tokenizer, ITokenClassifier c
 
         var predictions = Predict(pieces, cancellationToken);
         Volatile.Write(ref _last, new Last(text, pieces, predictions));
+        lock (_forgetGate)
+        {
+            _forget?.Dispose();
+            _forget = (time ?? TimeProvider.System).CreateTimer(_ => Volatile.Write(ref _last, null), null, Remember, Timeout.InfiniteTimeSpan);
+        }
         return Aggregate(pieces, predictions, threshold);
     }
 

@@ -34,6 +34,23 @@ public sealed class NerTaggerTests
     }
 
     [Fact]
+    public void Remembered_text_is_forgotten_after_half_a_minute()
+    {
+        // Der Text eines Dokuments darf nicht im Speicher liegen bleiben (z. B. nach dem Abmelden).
+        var time = new Microsoft.Extensions.Time.Testing.FakeTimeProvider();
+        var classifier = new FakeClassifier(Vocabulary, AnnaBrazekInKoeln);
+        var tagger = new NerTagger(WordPieceTokenizer.FromVocabulary(Vocabulary), classifier, time);
+
+        tagger.Find("Herr Anna Brazek prüft.", 0.5f, CancellationToken.None);
+        time.Advance(TimeSpan.FromSeconds(10));
+        tagger.Find("Herr Anna Brazek prüft.", 0.5f, CancellationToken.None);
+        classifier.WindowLengths.Should().HaveCount(1, "innerhalb eines Laufs wird nicht doppelt gerechnet");
+
+        time.Advance(TimeSpan.FromSeconds(31));
+        tagger.HasRememberedText.Should().BeFalse();
+    }
+
+    [Fact]
     public void Different_text_is_classified_again()
     {
         var classifier = new FakeClassifier(Vocabulary, AnnaBrazekInKoeln);

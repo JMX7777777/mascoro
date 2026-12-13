@@ -79,6 +79,18 @@ public sealed class GeneralizeTests
     }
 
     [Fact]
+    public async Task Already_protected_values_are_never_offered()
+    {
+        // „Bäcker“ ist hier ein Nachname und schon als Person geschützt — er darf nicht als Beruf auf dem Bildschirm auftauchen.
+        _f.Files[Path] = "Herr Jonas Bäcker aus Visselhövede rief an.";
+        _f.Persons.Add("Jonas Bäcker");
+
+        var released = await Run(ProcessingMode.Standard);
+
+        released.Generalizable.Select(g => g.Original).Should().Equal("Visselhövede");
+    }
+
+    [Fact]
     public async Task Every_occurrence_of_a_generalised_place_is_replaced()
     {
         _f.Files[Path] = "Visselhövede ist klein. Die Feuerwehr Visselhövede kam.";
