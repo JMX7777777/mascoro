@@ -62,6 +62,32 @@ public sealed class IconExportTests
         }
     }
 
+    /// <summary>Das Logo ist eine Augenmaske: Körper gefärbt, Augen durchsichtig, darüber und darunter leer.</summary>
+    [AvaloniaFact]
+    public void Logo_is_an_eye_mask()
+    {
+        using var png = new MemoryStream();
+        AppIcons.RenderPng(64, png);
+        png.Position = 0;
+        using var bitmap = new Bitmap(png);
+        var pixels = new byte[64 * 64 * 4];
+        var handle = System.Runtime.InteropServices.GCHandle.Alloc(pixels, System.Runtime.InteropServices.GCHandleType.Pinned);
+        try
+        {
+            bitmap.CopyPixels(new Avalonia.PixelRect(0, 0, 64, 64), handle.AddrOfPinnedObject(), pixels.Length, 64 * 4);
+        }
+        finally
+        {
+            handle.Free();
+        }
+        byte Alpha(int x, int y) => pixels[(y * 64 + x) * 4 + 3];
+
+        foreach (var (x, y) in new[] { (19, 30), (45, 30), (32, 8), (32, 56) })
+            Alpha(x, y).Should().Be(0, $"({x},{y}) ist ein Auge oder liegt außerhalb der Maske");
+        foreach (var (x, y) in new[] { (32, 30), (6, 28), (58, 28) })
+            Alpha(x, y).Should().BeGreaterThan(200, $"({x},{y}) gehört zum Maskenkörper");
+    }
+
     [AvaloniaFact]
     public void Rendered_logo_is_not_empty()
     {
