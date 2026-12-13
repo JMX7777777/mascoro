@@ -928,4 +928,8 @@
   <data name="Package_Practice_Name" xml:space="preserve">
     <value>Medical practice</value>
   </data>
+  <data name="Protect_Generalize_Title" xml:space="preserve"><value>Together, these details reveal a lot – make them less precise?</value></data>
+  <data name="Protect_Generalize_Hint" xml:space="preserve"><value>Mascoro replaces them with rough details the AI still understands. When you get the text back, the original returns.</value></data>
+  <data name="Protect_Generalize_Button" xml:space="preserve"><value>Make less precise</value></data>
+  <data name="Protect_Generalize_Item" xml:space="preserve"><value>make less precise</value></data>
 </root>

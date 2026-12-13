@@ -22,6 +22,16 @@ public sealed partial class FindingViewModel(string value, string reason) : Obse
     [ObservableProperty] private bool _isSelected = true;
 }
 
+/// <summary>Phase 19: eine Angabe, die zusammen mit anderen viel verrät, und ihre grobe Form; Häkchen = „vergröbern“.</summary>
+public sealed partial class GeneralizeOptionViewModel(string original, string label) : ObservableObject
+{
+    public string Original { get; } = original;
+
+    public string Label { get; } = label;
+
+    [ObservableProperty] private bool _isSelected = true;
+}
+
 /// <summary>Die drei Schritte von „Schützen“.</summary>
 public enum ProtectStep
 {
@@ -47,6 +57,7 @@ public sealed partial class ProtectViewModel : ObservableObject
     private readonly IClipboardService _clipboard;
     private readonly Action _openRetrieve;
     private readonly List<string> _redactions = [];
+    private readonly List<string> _generalize = [];
     private ModeOption _selectedMode;
     private string? _pastedText;
 
@@ -120,6 +131,19 @@ public sealed partial class ProtectViewModel : ObservableObject
 
     public ObservableCollection<FindingViewModel> Findings { get; } = [];
 
+    /// <summary>Phase 19, Modus Normal: Angaben, die Mascoro vergröbern kann.</summary>
+    public ObservableCollection<GeneralizeOptionViewModel> GeneralizeOptions { get; } = [];
+
+    [ObservableProperty] private bool _hasGeneralizeOptions;
+
+    [RelayCommand]
+    private Task GeneralizeAndRunAsync()
+    {
+        foreach (var option in GeneralizeOptions.Where(o => o.IsSelected && !_generalize.Contains(o.Original, StringComparer.Ordinal)))
+            _generalize.Add(option.Original);
+        return ExecuteAsync();
+    }
+
     [RelayCommand]
     private async Task ChooseFileAsync()
     {
@@ -153,6 +177,7 @@ public sealed partial class ProtectViewModel : ObservableObject
         _pastedText = pastedText;
         FileName = path is null ? UiText.Protect_PastedName : Path.GetFileName(path);
         _redactions.Clear();
+        _generalize.Clear();
         return ExecuteAsync();
     }
 
@@ -206,9 +231,11 @@ public sealed partial class ProtectViewModel : ObservableObject
         _filePath = null;
         _pastedText = null;
         _redactions.Clear();
+        _generalize.Clear();
         FileName = null;
         Reset();
         Findings.Clear();
+        ShowGeneralizeOptions([]);
         Step = ProtectStep.File;
     }
 
@@ -219,13 +246,14 @@ public sealed partial class ProtectViewModel : ObservableObject
         try
         {
             var request = _pastedText is not null
-                ? AnonymizationRequest.FromText(_pastedText, SelectedMode.Mode) with { AdditionalRedactions = _redactions.ToList(), EnglishMarkers = EnglishMarkers }
-                : new AnonymizationRequest(_filePath!, SelectedMode.Mode) { AdditionalRedactions = _redactions.ToList(), EnglishMarkers = EnglishMarkers };
+                ? AnonymizationRequest.FromText(_pastedText, SelectedMode.Mode) with { AdditionalRedactions = _redactions.ToList(), Generalize = _generalize.ToList(), EnglishMarkers = EnglishMarkers }
+                : new AnonymizationRequest(_filePath!, SelectedMode.Mode) { AdditionalRedactions = _redactions.ToList(), Generalize = _generalize.ToList(), EnglishMarkers = EnglishMarkers };
             var result = await _useCase.ExecuteAsync(request, _session);
             Findings.Clear();
             switch (result)
             {
                 case AnonymizationReleased released:
+                    ShowGeneralizeOptions(released.Generalizable);
                     ProtectedText = released.AnonymizedText;
                     Segments = MarkedText.Split(released.AnonymizedText, released.Originals);
                     SafeSummary = string.Format(Localization.Current, UiText.Protect_SafeSummary, released.PlaceholderCount);
@@ -237,6 +265,7 @@ public sealed partial class ProtectViewModel : ObservableObject
                     };
                     break;
                 case AnonymizationBlocked blocked:
+                    ShowGeneralizeOptions(blocked.Generalizable);
                     IsBlocked = true;
                     Segments = MarkedText.Split(blocked.Preview, originals: null);
                     RiskText = string.Format(Localization.Current, UiText.Protect_RiskText, UserMessages.Percent(blocked.Risk.Value), MaximumRisk(SelectedMode.Mode));
@@ -260,6 +289,14 @@ public sealed partial class ProtectViewModel : ObservableObject
         {
             IsBusy = false;
         }
+    }
+
+    private void ShowGeneralizeOptions(IReadOnlyList<GeneralizationCandidate> candidates)
+    {
+        GeneralizeOptions.Clear();
+        foreach (var candidate in candidates)
+            GeneralizeOptions.Add(new GeneralizeOptionViewModel(candidate.Original, candidate.Label));
+        HasGeneralizeOptions = GeneralizeOptions.Count > 0;
     }
 
     private void Reset()

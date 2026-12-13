@@ -489,21 +489,25 @@ public sealed class MainWindowTests : IDisposable
 
     /// <summary>Beispieldaten für die Bildschirmfotos (erfundene Namen, kein echter Vorgang) — je Sprache (Phase 16).</summary>
     private sealed record SampleTexts(string Released, string Answer, string AnswerChanged, Dictionary<string, string> Originals,
-        string OwnLabel, string OwnTestLine);
+        string OwnLabel, string OwnTestLine, GeneralizationCandidate[] Generalizable);
 
     private static readonly SampleTexts GermanSample = new(
-        "Prüfbericht vom 12. März: [Person 1 · K7Q2] hat an der Station [Station 1 · K7Q2] einen Druckabfall festgestellt. Rückfragen bitte an [E-Mail 1 · K7Q2].",
+        "Prüfbericht vom 12. März: [Person 1 · K7Q2] hat an der Station [Station 1 · K7Q2] einen Druckabfall festgestellt. Der Elektriker aus Visselhövede bestätigt das. Rückfragen bitte an [E-Mail 1 · K7Q2].",
         "Kurz gesagt: [Person 1 · K7Q2] sollte die Station [Station 1 · K7Q2] diese Woche erneut prüfen lassen.",
         "Kurz gesagt: [person 1 · k7q2] sollte die Station [Station 1 · K7Q2] diese Woche erneut prüfen lassen.",
         new() { ["[Person 1 · K7Q2]"] = "Petra Wennekamp", ["[Station 1 · K7Q2]"] = "GDRM Nordtor", ["[E-Mail 1 · K7Q2]"] = "p.wennekamp@stadtwerke-test.de" },
-        "Auftrag", "Bitte Auftrag AU-12345 bis Freitag abschließen.");
+        "Auftrag", "Bitte Auftrag AU-12345 bis Freitag abschließen.",
+        [new("Visselhövede", "Kleinstadt in Niedersachsen", Mascoro.Core.Domain.EntityType.Place),
+         new("Elektriker", "Handwerksberuf", Mascoro.Core.Domain.EntityType.Occupation)]);
 
     private static readonly SampleTexts EnglishSample = new(
-        "Inspection report of 12 March: [Person 1 · K7Q2] found a pressure drop at station [Station 1 · K7Q2]. Please send questions to [Email 1 · K7Q2].",
+        "Inspection report of 12 March: [Person 1 · K7Q2] found a pressure drop at station [Station 1 · K7Q2]. The electrician from Visselhövede confirms this. Please send questions to [Email 1 · K7Q2].",
         "In short: [Person 1 · K7Q2] should have station [Station 1 · K7Q2] checked again this week.",
         "In short: [person 1 · k7q2] should have station [Station 1 · K7Q2] checked again this week.",
         new() { ["[Person 1 · K7Q2]"] = "Petra Wennekamp", ["[Station 1 · K7Q2]"] = "GDRM Nordtor", ["[Email 1 · K7Q2]"] = "p.wennekamp@utility-test.example" },
-        "Order", "Please finish order AU-12345 by Friday.");
+        "Order", "Please finish order AU-12345 by Friday.",
+        [new("Visselhövede", "Small town in Lower Saxony", Mascoro.Core.Domain.EntityType.Place),
+         new("electrician", "Skilled trade", Mascoro.Core.Domain.EntityType.Occupation)]);
 
     private static SampleTexts Sample => Localization.Current.TwoLetterISOLanguageName == "en" ? EnglishSample : GermanSample;
 
@@ -513,6 +517,7 @@ public sealed class MainWindowTests : IDisposable
             Task.FromResult<AnonymizationResult>(new AnonymizationReleased(Guid.NewGuid(), new Mascoro.Core.Domain.RiskScore(0.03, []), Sample.Released, 3)
             {
                 Originals = Sample.Originals,
+                Generalizable = request.Generalize.Count == 0 ? Sample.Generalizable : [],
             });
 
         public Task<DetokenizationResult> ExecuteAsync(string aiAnswer, Guid? documentId, IUserSession session, CancellationToken cancellationToken = default)
@@ -608,6 +613,8 @@ public sealed class MainWindowTests : IDisposable
                     await Shoot(window, "05-schuetzen");
                     var protect = (ProtectViewModel)Find<TransitioningContentControl>(window, "PageHost").Content!;
                     await protect.DropFileAsync(english ? "/example/inspection-report.docx" : "/beispiel/pruefbericht.docx");
+                    Find<Border>(window, "GeneralizeCard").IsEffectivelyVisible.Should().BeTrue("Modus Normal schlägt Vergröbern vor");
+                    Violations(window, admin: false, "06-pruefen").Should().BeEmpty();
                     await Shoot(window, "06-pruefen");
                     protect.ShareCommand.Execute(null);
                     await Shoot(window, "07-teilen");

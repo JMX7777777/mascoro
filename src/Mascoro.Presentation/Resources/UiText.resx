@@ -366,4 +366,8 @@
   <data name="Package_Practice_Name" xml:space="preserve">
     <value>Praxis</value>
   </data>
+  <data name="Protect_Generalize_Title" xml:space="preserve"><value>Diese Angaben verraten zusammen viel – vergröbern?</value></data>
+  <data name="Protect_Generalize_Hint" xml:space="preserve"><value>Mascoro ersetzt sie durch grobe Angaben, die die KI trotzdem versteht. Beim Zurückholen kommt das Original wieder.</value></data>
+  <data name="Protect_Generalize_Button" xml:space="preserve"><value>Vergröbern</value></data>
+  <data name="Protect_Generalize_Item" xml:space="preserve"><value>vergröbern</value></data>
 </root>

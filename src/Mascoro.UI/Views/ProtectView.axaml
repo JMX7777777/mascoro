@@ -119,6 +119,30 @@
                     </StackPanel>
                 </Border>
 
+                <!-- Phase 19: Vergröbern (Modus Normal: Vorschlag) -->
+                <Border x:Name="GeneralizeCard" Classes="card appear" IsVisible="{Binding HasGeneralizeOptions}">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <ic:SymbolIcon Symbol="EyeOff" FontSize="22" Foreground="{DynamicResource MascoroAccentBrush}" />
+                            <TextBlock Text="{x:Static p:UiText.Protect_Generalize_Title}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <TextBlock Text="{x:Static p:UiText.Protect_Generalize_Hint}" TextWrapping="Wrap" Foreground="{DynamicResource MascoroMutedTextBrush}" />
+                        <ItemsControl x:Name="GeneralizeOptions" ItemsSource="{Binding GeneralizeOptions}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:GeneralizeOptionViewModel">
+                                    <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,2">
+                                        <CheckBox IsChecked="{Binding IsSelected}" Content="{x:Static p:UiText.Protect_Generalize_Item}" />
+                                        <TextBlock Text="{Binding Original}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        <TextBlock Text="→" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding Label}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button x:Name="GeneralizeButton" Content="{x:Static p:UiText.Protect_Generalize_Button}" Command="{Binding GeneralizeAndRunCommand}" />
+                    </StackPanel>
+                </Border>
+
                 <!-- Funde + eigene Stellen ("auch schützen") -->
                 <StackPanel Spacing="8">
                     <ItemsControl x:Name="Findings" ItemsSource="{Binding Findings}">

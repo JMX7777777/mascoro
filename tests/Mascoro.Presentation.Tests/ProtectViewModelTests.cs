@@ -233,6 +233,63 @@ public sealed class ProtectViewModelTests
         _vm.ShareCommand.CanExecute(null).Should().BeTrue();
     }
 
+    // ── Phase 19: vergröbern (Modus Normal: Vorschlag) ─────────────────────────────────────────────────
+
+    private static AnonymizationReleased WithGeneralizable() => Released() with
+    {
+        Generalizable =
+        [
+            new GeneralizationCandidate("Visselhövede", "Kleinstadt in Niedersachsen", EntityType.Place),
+            new GeneralizationCandidate("Elektriker", "Handwerksberuf", EntityType.Occupation),
+        ],
+    };
+
+    [Fact]
+    public async Task Details_that_reveal_much_are_offered_for_generalising()
+    {
+        _useCase.Results.Enqueue(_ => WithGeneralizable());
+        await Choose();
+
+        _vm.HasGeneralizeOptions.Should().BeTrue();
+        _vm.GeneralizeOptions.Select(o => (o.Original, o.Label, o.IsSelected)).Should().Equal(
+            ("Visselhövede", "Kleinstadt in Niedersachsen", true), ("Elektriker", "Handwerksberuf", true));
+    }
+
+    [Fact]
+    public async Task Generalising_runs_again_with_the_ticked_details()
+    {
+        _useCase.Results.Enqueue(_ => WithGeneralizable());
+        _useCase.Results.Enqueue(_ => Released());
+        _useCase.Results.Enqueue(_ => Released());
+        await Choose();
+
+        _vm.GeneralizeOptions[1].IsSelected = false;
+        await _vm.GeneralizeAndRunCommand.ExecuteAsync(null);
+
+        _useCase.Requests[1].Generalize.Should().Equal("Visselhövede");
+        _vm.HasGeneralizeOptions.Should().BeFalse();
+
+        _vm.ExtraRedaction = "Hellweg";
+        await _vm.RedactAndRunCommand.ExecuteAsync(null);
+        _useCase.Requests[2].Generalize.Should().Equal(["Visselhövede"], "einmal Vergröbertes bleibt vergröbert");
+    }
+
+    [Fact]
+    public async Task New_document_forgets_generalising()
+    {
+        _useCase.Results.Enqueue(_ => WithGeneralizable());
+        _useCase.Results.Enqueue(_ => Released());
+        _useCase.Results.Enqueue(_ => Released());
+        await Choose();
+        await _vm.GeneralizeAndRunCommand.ExecuteAsync(null);
+
+        _vm.StartOverCommand.Execute(null);
+        _vm.GeneralizeOptions.Should().BeEmpty();
+        await Choose();
+
+        _useCase.Requests[2].Generalize.Should().BeEmpty();
+    }
+
     [Fact]
     public async Task Findings_explain_why_in_everyday_words()
     {
