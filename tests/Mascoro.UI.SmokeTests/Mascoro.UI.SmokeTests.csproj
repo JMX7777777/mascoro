@@ -12,6 +12,11 @@
        passend zum Prozessor des Rechners (x64 oder ARM64). -->
 
   <ItemGroup>
+    <!-- Phase 18: nur die öffentlichen Leser-Bausteine, um die gebaute App als Datei-Leser anzusprechen -->
+    <ProjectReference Include="..\..\src\Mascoro.Infrastructure\Mascoro.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
 
