@@ -29,7 +29,8 @@ public sealed class OcrRecognitionTests(ITestOutputHelper output) : IDisposable
 
     private TesseractOcrEngine Engine(OcrOptions? options = null)
     {
-        var engine = new TesseractOcrEngine(options ?? new OcrOptions(), _workingRoot);
+        // Phase 18: Seitenbilder gescannter PDFs liest der abgeschottete Leser (hier das Testprogramm).
+        var engine = new TesseractOcrEngine(options ?? new OcrOptions(), _workingRoot, new Mascoro.Infrastructure.Files.Isolation.IsolatedReader(Mascoro.FileReader.TestHost.TestReader.Command));
         engine.IsAvailable.Should().BeTrue("für diese Tests muss Tesseract mit Sprachpaket Deutsch installiert sein");
         return engine;
     }

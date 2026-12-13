@@ -13,6 +13,8 @@
     <ProjectReference Include="..\..\src\Mascoro.Application\Mascoro.Application.csproj" />
     <ProjectReference Include="..\..\src\Mascoro.Infrastructure\Mascoro.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Mascoro.Security\Mascoro.Security.csproj" />
+    <!-- Phase 18: antwortet in Tests als abgeschotteter Datei-Leser -->
+    <ProjectReference Include="..\Mascoro.FileReader.TestHost\Mascoro.FileReader.TestHost.csproj" />
     <!-- Phase 15: nur Bau-Reihenfolge — OfflineGuaranteeTests liest die gebaute Oberfläche (frischer Ordner, GitHub Actions) -->
     <ProjectReference Include="..\..\src\Mascoro.UI\Mascoro.UI.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>

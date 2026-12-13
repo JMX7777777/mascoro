@@ -70,7 +70,7 @@ public sealed class FileReaderHostTests
     {
         var formats = new Dictionary<string, Func<byte[], string>>
         {
-            [".boom"] = _ => throw new InvalidOperationException(@"geheim C:\Users\x"),
+            [".boom"] = _ => throw new InvalidOperationException(@"geheim D:\Akten\Brief an Erika.docx"),
         };
 
         Answer(ReaderJob.Text, ".boom", [1], formats)

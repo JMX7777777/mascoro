@@ -29,10 +29,17 @@ public static class ServiceCollectionExtensions
 
         // Phase 4: Dateien lesen + Metadaten entfernen (zustandslos → Singleton). Grenzen gegen präparierte Dateien.
         services.TryAddSingleton(new FileEngineOptions());
-        services.TryAddSingleton<IFileEngine>(sp => new FileEngine(sp.GetRequiredService<FileEngineOptions>()));
+        // Phase 18: gelesen wird nur im abgeschotteten Leser (Mascoro startet sich dafür selbst) — kein Rückfall aufs Hauptprogramm.
+        services.TryAddSingleton(new Files.Isolation.ReaderLimits());
+        services.TryAddSingleton(_ => Files.Isolation.ReaderCommand.ForCurrentProcess());
+        services.TryAddSingleton(sp => new Files.Isolation.IsolatedReader(
+            sp.GetRequiredService<Files.Isolation.ReaderCommand>(), sp.GetRequiredService<Files.Isolation.ReaderLimits>()));
+        services.TryAddSingleton<IFileEngine>(sp => new Files.Isolation.IsolatedFileEngine(
+            sp.GetRequiredService<Files.Isolation.IsolatedReader>(), sp.GetRequiredService<FileEngineOptions>()));
         services.TryAddSingleton<IMetaSanitizer>(sp => new MetaSanitizer(sp.GetRequiredService<FileEngineOptions>()));
         services.TryAddSingleton(new Ocr.OcrOptions());
-        services.TryAddSingleton<IOcrEngine>(sp => new Ocr.TesseractOcrEngine(sp.GetRequiredService<Ocr.OcrOptions>()));
+        services.TryAddSingleton<IOcrEngine>(sp => new Ocr.TesseractOcrEngine(
+            sp.GetRequiredService<Ocr.OcrOptions>(), sp.GetRequiredService<Files.Isolation.IsolatedReader>()));
         // KI-Erkennung (Phase 8): Modell wird beim ersten Aufruf geprüft und geladen, beim Beenden freigegeben.
         services.TryAddSingleton(new Semantic.SemanticOptions());
         services.TryAddSingleton<ISemanticPrivacyEngine>(sp => new Semantic.SemanticPrivacyEngine(sp.GetRequiredService<Semantic.SemanticOptions>()));

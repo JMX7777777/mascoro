@@ -77,6 +77,20 @@ public class DiContainerTests
     }
 
     [Fact]
+    public void No_in_process_file_engine_is_registered()
+    {
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddMascoroApplication();
+        services.AddMascoroInfrastructure();
+        services.AddMascoroSecurity();
+
+        // Kein Rückfall: Das Lesen im Hauptprogramm darf nirgends als Dienst eingetragen sein.
+        services.Should().NotContain(d => d.ImplementationType == typeof(FileEngine) || d.ServiceType == typeof(FileEngine));
+        services.Should().ContainSingle(d => d.ServiceType == typeof(Mascoro.Infrastructure.Files.Isolation.IsolatedReader));
+    }
+
+    [Fact]
     public void File_engine_and_meta_sanitizer_are_registered_as_singletons()
     {
         var services = new ServiceCollection();
@@ -87,7 +101,8 @@ public class DiContainerTests
 
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
 
-        provider.GetRequiredService<IFileEngine>().Should().BeOfType<FileEngine>()
+        provider.GetRequiredService<IFileEngine>().Should().BeOfType<Mascoro.Infrastructure.Files.Isolation.IsolatedFileEngine>(
+                "Phase 18: Dateien werden nur im abgeschotteten Leser gelesen")
             .And.BeSameAs(provider.GetRequiredService<IFileEngine>());
         provider.GetRequiredService<IMetaSanitizer>().Should().BeOfType<MetaSanitizer>()
             .And.BeSameAs(provider.GetRequiredService<IMetaSanitizer>());

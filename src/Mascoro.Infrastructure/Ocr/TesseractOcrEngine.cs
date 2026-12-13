@@ -2,13 +2,16 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Mascoro.Core.Engines;
 using Mascoro.Core.Exceptions;
+using Mascoro.Infrastructure.Files;
+using Mascoro.Infrastructure.Files.Isolation;
 
 namespace Mascoro.Infrastructure.Ocr;
 
 /// <summary>
 /// Texterkennung für Scans mit Tesseract (eigener Prozess, offline). Unterstützt PNG, JPEG, TIFF (auch mehrseitig),
 /// BMP und gescannte PDFs. Vor dem Start werden Dateigröße, Format und Pixelmaße geprüft (Schutz vor Bildbomben).
-/// Seitenbilder aus PDFs landen nur kurz in einem privaten Arbeitsordner, der danach immer gelöscht wird.
+/// Seitenbilder aus PDFs holt der abgeschottete Leser (Phase 18); sie landen nur kurz in einem privaten Arbeitsordner,
+/// der danach immer gelöscht wird.
 /// Entscheidung JMX 2026-12-04: nur Tesseract (kein Windows-OCR) — gleiche Ergebnisse auf allen Systemen.
 /// </summary>
 public sealed partial class TesseractOcrEngine : IOcrEngine
@@ -17,17 +20,20 @@ public sealed partial class TesseractOcrEngine : IOcrEngine
 
     private readonly OcrOptions _options;
     private readonly string? _workingRoot;
+    private readonly IsolatedReader _reader;
 
-    public TesseractOcrEngine(OcrOptions? options = null)
-        : this(options ?? new OcrOptions(), workingRoot: null)
+    /// <param name="reader">Liest die Seitenbilder gescannter PDFs; Standard: Mascoro selbst als abgeschotteter Leser.</param>
+    public TesseractOcrEngine(OcrOptions? options = null, IsolatedReader? reader = null)
+        : this(options ?? new OcrOptions(), workingRoot: null, reader)
     {
     }
 
     /// <param name="workingRoot">Nur für Tests: Ort der privaten Arbeitsordner (Standard: System-Temp).</param>
-    internal TesseractOcrEngine(OcrOptions options, string? workingRoot)
+    internal TesseractOcrEngine(OcrOptions options, string? workingRoot, IsolatedReader? reader = null)
     {
         _options = options ?? throw new ArgumentNullException(nameof(options));
         _workingRoot = workingRoot;
+        _reader = reader ?? new IsolatedReader(ReaderCommand.ForCurrentProcess());
     }
 
     /// <summary>Ob Tesseract gefunden wird (wird bei jedem Aufruf neu gesucht — eine spätere Installation zählt sofort).</summary>
@@ -66,9 +72,9 @@ public sealed partial class TesseractOcrEngine : IOcrEngine
         try
         {
             var content = await File.ReadAllBytesAsync(pdfPath, cancellationToken).ConfigureAwait(false);
-            var scans = await Task.Run(() => PdfScanImages.Read(content, _options, cancellationToken), cancellationToken)
+            var response = await _reader.RunAsync(new ReaderRequest(ReaderJob.ScanImages, ".pdf", content, new FileEngineOptions(), _options), cancellationToken)
                 .ConfigureAwait(false);
-            var images = Save(scans, workingDirectory);
+            var images = Save(response is ImagesResult result ? result.Images : throw new DocumentProcessingException(IsolatedReader.Stopped), workingDirectory);
             if (images.Count == 0)
                 return "";
 
@@ -89,9 +95,15 @@ public sealed partial class TesseractOcrEngine : IOcrEngine
         }
     }
 
-    /// <summary>Legt die Seitenbilder im privaten Arbeitsordner ab (in Seitenreihenfolge) — Tesseract liest nur Dateien.</summary>
-    private static List<string> Save(IReadOnlyList<ScanImage> scans, DirectoryInfo workingDirectory)
+    /// <summary>
+    /// Legt die Seitenbilder im privaten Arbeitsordner ab (in Seitenreihenfolge) — Tesseract liest nur Dateien. Die Endung kommt
+    /// aus dem Leser-Prozess und wird darum nur als <c>.png</c> oder <c>.jpg</c> angenommen (sie darf nie einen Pfad bilden).
+    /// </summary>
+    internal static List<string> Save(IReadOnlyList<ScanImage> scans, DirectoryInfo workingDirectory)
     {
+        if (scans.Any(s => s.Extension is not (".png" or ".jpg")))
+            throw new DocumentProcessingException(IsolatedReader.Stopped);
+
         var files = new List<string>(scans.Count);
         foreach (var scan in scans)
         {

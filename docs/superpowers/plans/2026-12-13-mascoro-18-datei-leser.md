@@ -74,7 +74,7 @@
   - `Unicode_text_is_unchanged`: „Grüße 🙂 Łódź ß ‮x“ (TXT) kommt zeichengleich zurück.
   - `Scan_image_request_returns_the_page_images`: Scan-PDF-Fixture → `ImagesResult` mit ≥ 1 Bild.
   - `Unreadable_file_is_answered_with_the_everyday_message`: kaputtes DOCX → `FailureResult`, Meldung enthält „DOCX“.
-  - `Unexpected_errors_do_not_leak_their_message`: Testformat `".boom"` wirft `InvalidOperationException("geheim C:\\Users\\x")` → `FailureResult("Die Datei konnte nicht gelesen werden.")`.
+  - `Unexpected_errors_do_not_leak_their_message`: Testformat `".boom"` wirft `InvalidOperationException("geheim D:\\Akten\\Brief an Erika.docx")` → `FailureResult("Die Datei konnte nicht gelesen werden.")`.
   - `Response_larger_than_the_limit_is_rejected`: `ReadResponse(stream, maxBytes: 10)` auf eine 100-Zeichen-Antwort → `InvalidDataException`.
   - `Garbage_instead_of_a_response_is_rejected`: zufällige Bytes → `InvalidDataException`.
 - [ ] **Step 2:** Tests laufen → Kompilierfehler.

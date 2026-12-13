@@ -36,6 +36,7 @@ public sealed class EvasionTests : IDisposable
         var services = new ServiceCollection();
         services.AddLogging();
         services.AddMascoroApplication();
+        services.AddSingleton(Mascoro.FileReader.TestHost.TestReader.Command); // Phase 18: Test-Leser statt Mascoro selbst
         services.AddMascoroInfrastructure();
         services.AddMascoroSecurity();
         _provider = services.BuildServiceProvider();
