@@ -129,6 +129,24 @@ public sealed class IsolatedReaderTests
         (await act.Should().ThrowAsync<DocumentProcessingException>()).Which.Message.Should().Contain("DOCX");
     }
 
+    [Theory]
+    [InlineData(".longmessage")]
+    [InlineData(".controlmessage")]
+    public async Task Unusual_failure_messages_are_replaced(string extension)
+    {
+        // Eine Alltagsmeldung ist kurz und einzeilig — alles andere könnte Inhalt der Datei transportieren.
+        var act = () => Reader().RunAsync(Text(extension, "x"), default);
+
+        (await act.Should().ThrowAsync<DocumentProcessingException>()).WithMessage(IsolatedReader.Stopped);
+    }
+
+    [Fact]
+    public async Task Stray_console_output_does_not_spoil_the_answer()
+    {
+        // Schreibt eine Fremdbibliothek im Leser etwas auf die Konsole, darf das die Antwort nicht verfälschen.
+        (await Reader().RunAsync(Text(".chatty", "x"), default)).Should().Be(new TextResult("ok"));
+    }
+
     [Fact]
     public void The_path_is_never_passed_to_the_reader()
     {

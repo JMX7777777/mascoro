@@ -10,7 +10,7 @@ internal static class Program
     {
         // Phase 18: Mascoro startet sich selbst als abgeschotteten Datei-Leser — ohne Oberfläche, bevor Avalonia startet.
         if (args is [FileReaderHost.Argument])
-            return FileReaderHost.Run(Console.OpenStandardInput(), Console.OpenStandardOutput());
+            return FileReaderHost.RunOnConsole();
 
         return BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }

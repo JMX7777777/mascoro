@@ -140,7 +140,7 @@ nicht vor und werden deshalb nicht zitiert.
 |---|---|---|
 | Keine Mehrfaktor-Anmeldung | NIS2 Nr. 10 nur teilweise erfüllt | Geräte-MFA; MFA in Mascoro als möglicher Ausbau |
 | Erkennung nie 100 % (unabhängiger Prüfkatalog 2: 70,5 % auf Regelebene, mit KI-Modell und Angriffstest deutlich mehr) | Restrisiko, dass ein seltener Wert durchrutscht | Angriffstest, Sperre, Vorschau vor dem Kopieren; der Mensch prüft |
-| Datei-Leser laufen im selben Prozess (keine Sandbox) | Eine Lücke in einer Fremdbibliothek könnte Mascoro treffen | Wächter gegen präparierte Dateien, Fuzzing; Sandbox geplant |
+| Datei-Leser laufen seit 1.3.0 in einem eigenen, kurzlebigen Prozess – aber ohne Sperren des Betriebssystems | Eine Lücke in einer Fremdbibliothek trifft nur den Leser-Prozess; Schadcode dort hätte noch die Rechte des Benutzers | Leser bekommt nur den Inhalt (keinen Pfad), Zeitlimit 2 min, Speichergrenze 1 GiB, Wächter, Fuzzing; Betriebssystem-Sperren als möglicher Ausbau |
 | Richtlinien zentral verwalten (Masterplan „PolicyService“) fehlt | S-02/T-05: Einstellungen nur pro Gerät | Ausbau nach Phase 15 |
 | Bild-Metadaten (EXIF) in Dokumenten werden nicht bereinigt | Nur relevant bei Weitergabe der Datei, nicht des Textes | Mascoro gibt nur Text aus |
 | Zwischenablage-Markierungen sind Bitten an Verlaufs-Werkzeuge | Ein fremdes Werkzeug kann sie ignorieren | zusätzlich Leeren nach 60 s; Richtlinie (Checkliste Nr. 9) |

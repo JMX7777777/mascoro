@@ -40,6 +40,17 @@ public sealed class IsolatedFileEngineTests : IDisposable
     }
 
     [Fact]
+    public async Task Blank_answer_from_the_reader_is_not_accepted()
+    {
+        // Zweite Verteidigungslinie: Auch wenn der Leser seine eigene Prüfung umgeht, nimmt das Hauptprogramm keinen leeren Text an.
+        var path = _dir.Write("leer.blank", [1]);
+
+        var act = () => new IsolatedFileEngine(_reader, null, [".blank"]).ExtractTextAsync(path);
+
+        (await act.Should().ThrowAsync<DocumentProcessingException>()).WithMessage(IsolatedReader.Stopped);
+    }
+
+    [Fact]
     public async Task Missing_file_is_reported_without_starting_a_process()
     {
         var act = () => new IsolatedFileEngine(_reader).ExtractTextAsync(_dir.File("fehlt.txt"));

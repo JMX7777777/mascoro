@@ -10,7 +10,7 @@ internal static class Program
     {
         if (args is not [FileReaderHost.Argument])
             return 64;
-        return FileReaderHost.Run(Console.OpenStandardInput(), Console.OpenStandardOutput(), TestFormats);
+        return FileReaderHost.RunOnConsole(TestFormats);
     }
 
     private static readonly Dictionary<string, Func<byte[], string>> TestFormats = new()
@@ -21,6 +21,10 @@ internal static class Program
         [".hog"] = _ => Hog(),
         [".noisy"] = _ => Noisy(),
         [".garbage"] = _ => Garbage(),
+        [".longmessage"] = _ => throw new Mascoro.Core.Exceptions.DocumentProcessingException(new string('x', 400)),
+        [".controlmessage"] = _ => throw new Mascoro.Core.Exceptions.DocumentProcessingException("Zeile 1\nZeile 2"),
+        [".blank"] = _ => "   ",
+        [".chatty"] = _ => { Console.WriteLine("Bibliothek schreibt etwas auf die Konsole"); return "ok"; },
         [".limit"] = _ => GC.GetGCMemoryInfo().TotalAvailableMemoryBytes.ToString(System.Globalization.CultureInfo.InvariantCulture),
     };
 

@@ -100,7 +100,7 @@ Mascoro ist eine plattformübergreifende Desktop-Applikation (Avalonia / .NET 10
 
 | Modul | Verantwortung |
 |---|---|
-| `FileEngine` | Import/Export DOCX, PDF, XLSX, CSV, TXT, RTF. Strukturerhaltung. |
+| `FileEngine` | Import/Export DOCX, PDF, XLSX, CSV, TXT, RTF. Strukturerhaltung. **Seit Phase 18 abgeschottet** (`Files/Isolation/`): Die App liest über `IsolatedFileEngine`; Mascoro startet sich dafür selbst mit `--mascoro-file-reader` (ohne Oberfläche), übergibt nur den Inhalt über Standard-Ein-/Ausgabe (Format „MSCR“), Zeitlimit 2 min, Speichergrenze 1 GiB (`DOTNET_GCHeapHardLimit`), Antwort ≤ 512 MiB. Absturz/Hänger/Unsinn → „Datei nicht lesbar“, kein Rückfall aufs Hauptprogramm. Seitenbilder gescannter PDFs kommen ebenfalls aus dem Leser. |
 | `MetaSanitizer` | Entfernt Autor, Firma, Kommentare, Versionshistorie, Tracking. |
 | `DsgvoEngine` | Regelbasierte Erkennung: Namen, Adressen, E-Mail, Telefon, IBAN, Kundennummern u. a. Testsuite ≥ 95 % (erreicht 99 %), unabhängiger Prüfkatalog 2: 70,5 % (mit KI aus Phase 8: 75 %). |
 | `DvgwEngine` | Fachregelwerk Gas/Wasser: G/W/GW-Regelwerke, Betriebsdruck, Prüfdruck, Leckrate, Stationsdaten, Netzdaten. |

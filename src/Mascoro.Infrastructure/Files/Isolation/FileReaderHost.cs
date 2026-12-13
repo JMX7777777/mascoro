@@ -16,6 +16,17 @@ public static class FileReaderHost
     /// <summary>Meldung für Fehler, deren eigener Text Pfad oder Inhalt enthalten könnte.</summary>
     internal const string Unreadable = "Die Datei konnte nicht gelesen werden.";
 
+    /// <summary>Beantwortet einen Auftrag über Standard-Ein-/Ausgabe (Einstieg des Leser-Prozesses).</summary>
+    public static int RunOnConsole() => RunOnConsole(testFormats: null);
+
+    internal static int RunOnConsole(IReadOnlyDictionary<string, Func<byte[], string>>? testFormats)
+    {
+        // Die Antwort gehört allein dem Leser: Was eine Bibliothek sonst auf die Konsole schreibt, darf sie nicht verfälschen.
+        var output = Console.OpenStandardOutput();
+        Console.SetOut(TextWriter.Null);
+        return Run(Console.OpenStandardInput(), output, testFormats);
+    }
+
     /// <summary>Beantwortet einen Auftrag. Rückgabe 0 = beantwortet, 2 = Auftrag unlesbar (keine Antwort).</summary>
     public static int Run(Stream input, Stream output) => Run(input, output, testFormats: null);
 

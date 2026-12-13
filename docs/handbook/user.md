@@ -161,6 +161,10 @@ For things Mascoro cannot know – project names, order numbers, internal abbrev
   National Insurance and Social Security numbers, dates of birth, account and reference numbers. Scans are read with German
   language data, which also reads English letters.
 - Whoever uses Mascoro remains responsible for sharing (GDPR). Mascoro helps, but does not replace data-protection advice.
+- **Pseudonymised, not anonymous:** Mascoro replaces details with markers that can be turned back on your computer. Under the
+  GDPR this is *pseudonymisation* – the protected version still counts as personal data as long as the link exists. Some things are
+  also left in on purpose (e.g. standards and technical terms). If you want to use protected documents as **test data** for
+  software, check with your data protection officer first – made-up test data is usually the better choice.
 
 ## 8. Frequently asked questions
 

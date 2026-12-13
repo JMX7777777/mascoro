@@ -2,6 +2,21 @@
 
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
+## [1.3.0] – 2026-12-13
+
+### Security
+- Files are now read in a separate, short-lived reader process (Mascoro starts itself without a window). The reader only gets the
+  file content, never its path, and runs with a time limit (2 minutes) and a memory limit (1 GiB). If a crafted or broken file
+  crashes or hangs it, Mascoro keeps running and reports that the file cannot be read – nothing is shared.
+- Page images of scanned PDFs are taken out in the same reader process.
+- This also removes the crash on Linux computers with Intel AMX processors when a damaged PDF was read after an AI analysis.
+
+### Changed
+- User handbook: protected documents are pseudonymised, not anonymous – check with your data protection officer before using them as test data.
+
+### Measured
+- Extra time per file for starting the reader: about 50 ms.
+
 ## [1.2.1] – 2026-12-13
 
 ### Changed

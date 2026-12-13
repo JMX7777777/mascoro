@@ -12,9 +12,9 @@ Download: the project's **Releases** page on GitHub. Every file has a checksum i
 
 | System | Command |
 |---|---|
-| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.2.1-windows-x64-setup.exe -Algorithm SHA256` |
-| macOS | `shasum -a 256 Mascoro-1.2.1-macos-arm64.dmg` |
-| Linux | `sha256sum mascoro_1.2.1_amd64.deb` |
+| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.3.0-windows-x64-setup.exe -Algorithm SHA256` |
+| macOS | `shasum -a 256 Mascoro-1.3.0-macos-arm64.dmg` |
+| Linux | `sha256sum mascoro_1.3.0_amd64.deb` |
 
 The output must match the line in `SHA256SUMS.txt`.
 
@@ -46,7 +46,7 @@ Text recognition for scans (Tesseract, with German language data) is included.
 ### Debian, Ubuntu, Linux Mint (.deb)
 
 ```bash
-sudo apt install ./mascoro_1.2.1_amd64.deb      # ARM: mascoro_1.2.1_arm64.deb
+sudo apt install ./mascoro_1.3.0_amd64.deb      # ARM: mascoro_1.3.0_arm64.deb
 ```
 
 `apt` installs Tesseract with German language data and the required libraries automatically. Start it from the
@@ -55,8 +55,8 @@ application menu or with `mascoro`. Remove it with `sudo apt remove mascoro` (yo
 ### Other distributions (AppImage)
 
 ```bash
-chmod +x Mascoro-1.2.1-linux-x86_64.AppImage
-./Mascoro-1.2.1-linux-x86_64.AppImage
+chmod +x Mascoro-1.3.0-linux-x86_64.AppImage
+./Mascoro-1.3.0-linux-x86_64.AppImage
 ```
 
 For scans install Tesseract with your package manager, e.g. `sudo dnf install tesseract tesseract-langpack-deu` (Fedora) or

@@ -61,6 +61,8 @@ Die Zuordnung zwischen Markierungen und echten Angaben liegt **verschlüsselt au
 - **Branchenpakete** und **eigene Begriffe** mit Testzeile; Pakete als JSON einspielen
 - **Manipulationssicheres Protokoll** mit KRITIS-Bericht; **verschlüsselte Sicherung** mit Vier-Augen-Wiederherstellung und
   zweiteiligem Notfallschlüssel
+- **Abgeschotteter Datei-Leser**: Dateien werden in einem eigenen, kurzlebigen Prozess gelesen – mit Zeit- und Speichergrenze.
+  Eine präparierte oder kaputte Datei kann Mascoro nicht mehr zum Absturz bringen
 - Drei Stile: Hell, Dunkel, Warm – dazu Automatisch
 - Oberfläche und Handbücher auf Deutsch und Englisch (umschaltbar); erkennt auch englische Texte (Anschriften, Postleitzahlen,
   Sozialversicherungs- und Kontonummern aus UK, USA und Irland)

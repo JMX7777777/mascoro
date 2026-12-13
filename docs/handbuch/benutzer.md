@@ -154,6 +154,10 @@ Für Dinge, die Mascoro nicht kennen kann – Projektnamen, Auftragsnummern, int
 - Bilder in Dokumenten (z. B. Unterschriften, Fotos) werden nicht geschützt – nur Text.
 - Ausgabe ist immer **Text**, nicht das Originalformat.
 - Wer Mascoro benutzt, bleibt für die Weitergabe verantwortlich (DSGVO). Mascoro hilft dabei, ersetzt aber keine Datenschutzberatung.
+- **Pseudonymisiert, nicht anonym:** Mascoro ersetzt Angaben durch Markierungen, die sich auf deinem Computer zurückholen lassen.
+  Nach der DSGVO ist das eine *Pseudonymisierung* – die geschützte Fassung gilt weiter als personenbezogen, solange die Zuordnung
+  besteht. Manches bleibt außerdem absichtlich stehen (z. B. Normen und Fachbegriffe). Wer geschützte Dokumente als **Testdaten**
+  für Software verwenden möchte, klärt das vorher mit der oder dem Datenschutzbeauftragten – meist sind erfundene Testdaten der bessere Weg.
 
 ## 8. Häufige Fragen
 

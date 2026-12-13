@@ -62,6 +62,8 @@ The mapping between markers and real data is stored **encrypted on your computer
 - **Learns**: values you mark in addition are recognised automatically next time — forgotten after a year without a hit
 - **Industry packages** and **your own terms** with a live test line; import packages as JSON
 - **Tamper-evident audit log** with compliance report; **encrypted backup** with four-eyes restore and a two-part emergency key
+- **Isolated file reader**: files are read in a separate, short-lived process with time and memory limits — a crafted or
+  broken file can no longer crash Mascoro
 - Three looks: light, dark, warm — plus automatic
 - User interface and handbooks in English and German
 
