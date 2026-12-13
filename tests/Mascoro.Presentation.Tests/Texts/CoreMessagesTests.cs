@@ -26,6 +26,10 @@ public sealed partial class CoreMessagesTests : IDisposable
     [GeneratedRegex("""new\s+(\w+Exception)\s*\(\s*((?:\$?@?"(?:[^"\\\n]|\\.)*"\s*\+?\s*)+)""")]
     private static partial Regex Throw();
 
+    /// <summary>Konstanten, deren Beschreibung mit „Meldung“ beginnt, sind sichtbare Meldungen (Phase 18: Leser-Meldungen).</summary>
+    [GeneratedRegex("""///\s*<summary>Meldung[^\n]*\n\s*(?:public|internal|private)\s+const\s+string\s+\w+\s*=\s*("(?:[^"\\\n]|\\.)*")""")]
+    private static partial Regex MessageConstant();
+
     [GeneratedRegex("""(\$?)@?"((?:[^"\\\n]|\\.)*)" """)]
     private static partial Regex Part();
 
@@ -63,9 +67,12 @@ public sealed partial class CoreMessagesTests : IDisposable
             var path = file.Replace('\\', '/');
             if (path.Contains("/obj/", StringComparison.Ordinal) || path.Contains("/bin/", StringComparison.Ordinal) || path.Contains("/Mascoro.UI/", StringComparison.Ordinal))
                 continue;
-            foreach (Match m in Throw().Matches(File.ReadAllText(file)))
+            var source = File.ReadAllText(file);
+            foreach (Match m in Throw().Matches(source))
                 if (!NeverShown.Contains(m.Groups[1].Value))
                     messages.Add(Template(m.Groups[2].Value));
+            foreach (Match m in MessageConstant().Matches(source))
+                messages.Add(Template(m.Groups[1].Value));
         }
         return messages;
     }

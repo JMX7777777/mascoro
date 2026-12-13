@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Mascoro.Infrastructure.Tests" />
+    <InternalsVisibleTo Include="Mascoro.FileReader.TestHost" />
   </ItemGroup>
 
   <ItemGroup>

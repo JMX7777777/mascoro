@@ -11,6 +11,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Mascoro.Infrastructure\Mascoro.Infrastructure.csproj" />
+    <!-- Phase 18: antwortet als abgeschotteter Leser (mit Testformaten für Absturz, Hängen …) -->
+    <ProjectReference Include="..\Mascoro.FileReader.TestHost\Mascoro.FileReader.TestHost.csproj" />
   </ItemGroup>
 
   <ItemGroup>
