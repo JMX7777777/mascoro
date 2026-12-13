@@ -24,6 +24,17 @@ internal static class ZipGuard
     public static void EnsureWithinLimits(string filePath, FileEngineOptions options)
     {
         using var zip = ZipFile.OpenRead(filePath);
+        EnsureWithinLimits(zip, options);
+    }
+
+    public static void EnsureWithinLimits(byte[] content, FileEngineOptions options)
+    {
+        using var zip = new ZipArchive(new MemoryStream(content, writable: false), ZipArchiveMode.Read);
+        EnsureWithinLimits(zip, options);
+    }
+
+    private static void EnsureWithinLimits(ZipArchive zip, FileEngineOptions options)
+    {
         if (zip.Entries.Count > MaxEntries)
             throw new DocumentProcessingException($"Die Datei enthält zu viele Bestandteile (über {MaxEntries:N0}).");
 

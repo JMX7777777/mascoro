@@ -65,8 +65,10 @@ public sealed partial class TesseractOcrEngine : IOcrEngine
         var workingDirectory = PrivateWorkingDirectory.Create(_workingRoot);
         try
         {
-            var images = await Task.Run(() => PdfScanImages.Extract(pdfPath, workingDirectory, _options, cancellationToken), cancellationToken)
+            var content = await File.ReadAllBytesAsync(pdfPath, cancellationToken).ConfigureAwait(false);
+            var scans = await Task.Run(() => PdfScanImages.Read(content, _options, cancellationToken), cancellationToken)
                 .ConfigureAwait(false);
+            var images = Save(scans, workingDirectory);
             if (images.Count == 0)
                 return "";
 
@@ -85,6 +87,19 @@ public sealed partial class TesseractOcrEngine : IOcrEngine
         {
             PrivateWorkingDirectory.TryDelete(workingDirectory);
         }
+    }
+
+    /// <summary>Legt die Seitenbilder im privaten Arbeitsordner ab (in Seitenreihenfolge) — Tesseract liest nur Dateien.</summary>
+    private static List<string> Save(IReadOnlyList<ScanImage> scans, DirectoryInfo workingDirectory)
+    {
+        var files = new List<string>(scans.Count);
+        foreach (var scan in scans)
+        {
+            var path = Path.Combine(workingDirectory.FullName, $"seite-{files.Count:D4}{scan.Extension}");
+            File.WriteAllBytes(path, scan.Data);
+            files.Add(path);
+        }
+        return files;
     }
 
     /// <summary>Prüft Format und Pixelmaße; liefert die Seitenzahl.</summary>

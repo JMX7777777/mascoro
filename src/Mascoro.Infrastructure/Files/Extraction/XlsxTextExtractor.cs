@@ -17,11 +17,11 @@ internal sealed partial class XlsxTextExtractor : ITextExtractor
 
     public IReadOnlyList<string> Extensions { get; } = [".xlsx"];
 
-    public void Extract(string filePath, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken)
+    public void Extract(byte[] content, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken)
     {
-        ZipGuard.EnsureWithinLimits(filePath, options);
+        ZipGuard.EnsureWithinLimits(content, options);
 
-        using var doc = SpreadsheetDocument.Open(filePath, isEditable: false, OpenXmlLimits.Settings(options));
+        using var doc = SpreadsheetDocument.Open(new MemoryStream(content, writable: false), isEditable: false, OpenXmlLimits.Settings(options));
         var workbook = doc.WorkbookPart ?? throw new InvalidDataException("Keine Arbeitsmappe.");
         var sharedStrings = workbook.SharedStringTablePart?.SharedStringTable?
             .Elements<SharedStringItem>().Select(ItemText).ToArray() ?? [];

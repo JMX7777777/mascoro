@@ -35,8 +35,8 @@ public sealed class FileEngine : IFileEngine
         cancellationToken.ThrowIfCancellationRequested();
 
         var extension = Path.GetExtension(filePath);
-        if (!_extractors.TryGetValue(extension, out var extractor))
-            throw new DocumentProcessingException($"Dateiformat '{extension.ToLowerInvariant()}' wird nicht unterstützt.");
+        if (!_extractors.ContainsKey(extension))
+            throw Unsupported(extension);
 
         var info = new FileInfo(filePath);
         if (!info.Exists)
@@ -44,22 +44,42 @@ public sealed class FileEngine : IFileEngine
         if (info.Length > _options.MaxFileSizeBytes)
             throw new DocumentProcessingException($"Die Datei ist zu groß (Grenze {_options.MaxFileSizeBytes / 1024:N0} KiB).");
 
+        var content = await File.ReadAllBytesAsync(filePath, cancellationToken).ConfigureAwait(false);
+
         // Die Bibliotheken arbeiten synchron — im Hintergrund ausführen, damit die Oberfläche nicht blockiert.
-        var text = await Task.Run(() => Extract(extractor, filePath, cancellationToken), cancellationToken).ConfigureAwait(false);
-
-        if (string.IsNullOrWhiteSpace(text))
-            throw new DocumentProcessingException(
-                $"Die {extractor.FormatName}-Datei enthält keinen lesbaren Text (gescannte Dokumente benötigen OCR).");
-
+        var text = await Task.Run(() => ExtractText(extension, content, cancellationToken), cancellationToken).ConfigureAwait(false);
         return new Document(Guid.CreateVersion7(), filePath, text, Array.Empty<Entity>());
     }
 
-    private string Extract(ITextExtractor extractor, string filePath, CancellationToken cancellationToken)
+    /// <summary>
+    /// Liest den Text aus dem Dateiinhalt (Phase 18: so arbeitet der abgeschottete Leser — er kennt keinen Pfad).
+    /// Fail-Closed wie <see cref="ExtractTextAsync"/>: nicht unterstützt, unlesbar oder leer → <see cref="DocumentProcessingException"/>.
+    /// </summary>
+    internal string ExtractText(string extension, byte[] content, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        cancellationToken.ThrowIfCancellationRequested();
+        if (!_extractors.TryGetValue(extension, out var extractor))
+            throw Unsupported(extension);
+        if (content.LongLength > _options.MaxFileSizeBytes)
+            throw new DocumentProcessingException($"Die Datei ist zu groß (Grenze {_options.MaxFileSizeBytes / 1024:N0} KiB).");
+
+        var text = Extract(extractor, content, cancellationToken);
+        if (string.IsNullOrWhiteSpace(text))
+            throw new DocumentProcessingException(
+                $"Die {extractor.FormatName}-Datei enthält keinen lesbaren Text (gescannte Dokumente benötigen OCR).");
+        return text;
+    }
+
+    private static DocumentProcessingException Unsupported(string extension) =>
+        new($"Dateiformat '{extension.ToLowerInvariant()}' wird nicht unterstützt.");
+
+    private string Extract(ITextExtractor extractor, byte[] content, CancellationToken cancellationToken)
     {
         var collector = new TextCollector(_options.MaxExtractedCharacters);
         try
         {
-            extractor.Extract(filePath, collector, _options, cancellationToken);
+            extractor.Extract(content, collector, _options, cancellationToken);
         }
         catch (OperationCanceledException)
         {

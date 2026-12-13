@@ -158,4 +158,19 @@ public sealed class FileEngineTests : IDisposable
         act2.Should().Throw<ArgumentOutOfRangeException>();
         act3.Should().Throw<ArgumentOutOfRangeException>();
     }
+
+    [Fact]
+    public void Text_is_read_from_bytes_without_a_file()
+    {
+        // Phase 18: Der abgeschottete Leser bekommt nur den Inhalt, nie den Pfad.
+        _engine.ExtractText(".txt", Encoding.UTF8.GetBytes("Grüße aus Köln"), default).Should().Be("Grüße aus Köln");
+    }
+
+    [Fact]
+    public void Unknown_extension_from_bytes_is_rejected()
+    {
+        var act = () => _engine.ExtractText(".xyz", new byte[] { 1, 2, 3 }, default);
+
+        act.Should().Throw<DocumentProcessingException>().WithMessage("*.xyz*");
+    }
 }

@@ -32,9 +32,9 @@ internal sealed class MsgTextExtractor : ITextExtractor
 
     public IReadOnlyList<string> Extensions { get; } = [".msg"];
 
-    public void Extract(string filePath, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken)
+    public void Extract(byte[] content, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken)
     {
-        using var root = RootStorage.OpenRead(filePath, StorageModeFlags.None);
+        using var root = RootStorage.Open(new MemoryStream(content, writable: false), StorageModeFlags.None);
         var reader = new PropertyReader(options.MaxUncompressedBytes);
 
         EmailText.Header(text, "Von", [

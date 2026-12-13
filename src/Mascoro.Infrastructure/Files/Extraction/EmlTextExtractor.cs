@@ -9,9 +9,9 @@ internal sealed class EmlTextExtractor : ITextExtractor
 
     public IReadOnlyList<string> Extensions { get; } = [".eml"];
 
-    public void Extract(string filePath, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken)
+    public void Extract(byte[] content, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken)
     {
-        var message = MimeMessage.Load(filePath, cancellationToken);
+        var message = MimeMessage.Load(new MemoryStream(content, writable: false), cancellationToken);
 
         EmailText.Header(text, "Von", People(message.From));
         if (message.Sender is { } sender)

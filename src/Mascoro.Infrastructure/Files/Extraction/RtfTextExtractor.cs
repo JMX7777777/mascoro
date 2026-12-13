@@ -26,10 +26,10 @@ internal sealed class RtfTextExtractor : ITextExtractor
 
     public IReadOnlyList<string> Extensions { get; } = [".rtf"];
 
-    public void Extract(string filePath, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken)
+    public void Extract(byte[] content, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken)
     {
         // RTF ist 7-Bit-ASCII; Sonderzeichen stehen als \'hh bzw. \uN im Text.
-        var rtf = Encoding.Latin1.GetString(File.ReadAllBytes(filePath));
+        var rtf = Encoding.Latin1.GetString(content);
         new Parser(rtf, text, cancellationToken).Run();
     }
 

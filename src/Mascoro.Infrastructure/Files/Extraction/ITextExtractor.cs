@@ -10,5 +10,6 @@ internal interface ITextExtractor
     /// <summary>Unterstützte Endungen in Kleinbuchstaben mit Punkt.</summary>
     IReadOnlyList<string> Extensions { get; }
 
-    void Extract(string filePath, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken);
+    /// <summary>Liest den Text aus dem Dateiinhalt (seit Phase 18 nie aus einem Pfad — der abgeschottete Leser kennt keinen).</summary>
+    void Extract(byte[] content, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken);
 }

@@ -15,11 +15,11 @@ internal sealed class DocxTextExtractor : ITextExtractor
 
     public IReadOnlyList<string> Extensions { get; } = [".docx"];
 
-    public void Extract(string filePath, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken)
+    public void Extract(byte[] content, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken)
     {
-        ZipGuard.EnsureWithinLimits(filePath, options);
+        ZipGuard.EnsureWithinLimits(content, options);
 
-        using var doc = WordprocessingDocument.Open(filePath, isEditable: false, OpenXmlLimits.Settings(options));
+        using var doc = WordprocessingDocument.Open(new MemoryStream(content, writable: false), isEditable: false, OpenXmlLimits.Settings(options));
         var main = doc.MainDocumentPart ?? throw new InvalidDataException("Kein Hauptdokument.");
 
         var roots = new List<OpenXmlElement?>();

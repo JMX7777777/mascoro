@@ -1,6 +1,9 @@
 using Mascoro.Core.Exceptions;
 using Mascoro.Infrastructure.Ocr;
 using FluentAssertions;
+using UglyToad.PdfPig.Content;
+using UglyToad.PdfPig.Core;
+using UglyToad.PdfPig.Writer;
 
 namespace Mascoro.Infrastructure.Tests.Ocr;
 
@@ -142,5 +145,19 @@ public sealed class OcrEngineTests : IDisposable
         FluentActions.Invoking(() => new OcrOptions { MaxFileSizeBytes = 0 }).Should().Throw<ArgumentOutOfRangeException>();
         FluentActions.Invoking(() => new OcrOptions { MaxPixelsPerPage = -1 }).Should().Throw<ArgumentOutOfRangeException>();
         FluentActions.Invoking(() => new OcrOptions { MaxPages = 0 }).Should().Throw<ArgumentOutOfRangeException>();
+    }
+
+    [Fact]
+    public void Scan_images_are_read_from_bytes()
+    {
+        // Phase 18: Seitenbilder kommen aus dem Dateiinhalt, ohne dass eine Datei geschrieben wird.
+        var builder = new PdfDocumentBuilder();
+        builder.AddPage(PageSize.A4).AddPng(new MemoryStream(File.ReadAllBytes(OcrFixtures.Path("pruefprotokoll_300dpi.png"))), new PdfRectangle(0, 300, 595, 842));
+        builder.AddPage(PageSize.A4).AddJpeg(File.ReadAllBytes(OcrFixtures.Path("kundenbrief_scan.jpg")), new PdfRectangle(0, 300, 595, 842));
+
+        var images = PdfScanImages.Read(builder.Build(), new OcrOptions(), default);
+
+        images.Select(i => i.Extension).Should().Equal(".png", ".jpg");
+        images.Should().OnlyContain(i => i.Data.Length > 0);
     }
 }

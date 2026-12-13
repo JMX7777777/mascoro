@@ -15,9 +15,9 @@ internal sealed class PlainTextExtractor : ITextExtractor
 
     public IReadOnlyList<string> Extensions { get; } = [".txt", ".csv"];
 
-    public void Extract(string filePath, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken)
+    public void Extract(byte[] content, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken)
     {
-        var bytes = File.ReadAllBytes(filePath);
+        var bytes = content;
         cancellationToken.ThrowIfCancellationRequested();
 
         var decoded = Decode(bytes);

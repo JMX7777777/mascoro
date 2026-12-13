@@ -16,9 +16,9 @@ internal sealed class PdfTextExtractor : ITextExtractor
 
     public IReadOnlyList<string> Extensions { get; } = [".pdf"];
 
-    public void Extract(string filePath, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken)
+    public void Extract(byte[] content, TextCollector text, FileEngineOptions options, CancellationToken cancellationToken)
     {
-        var bytes = File.ReadAllBytes(filePath);
+        var bytes = content;
         PdfStructureGuard.EnsureSafe(bytes, options);
 
         PdfDocument pdf;

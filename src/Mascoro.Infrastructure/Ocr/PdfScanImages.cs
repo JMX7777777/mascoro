@@ -9,8 +9,8 @@ using UglyToad.PdfPig.Exceptions;
 namespace Mascoro.Infrastructure.Ocr;
 
 /// <summary>
-/// Holt die Seitenbilder aus einem gescannten PDF und legt sie im privaten Arbeitsordner ab (eine Datei je Bild,
-/// in Seitenreihenfolge). Unterstützt: verlustfrei gespeicherte Bilder (Flate, CCITT-Fax u. a. — über PdfPig nach PNG)
+/// Holt die Seitenbilder aus einem gescannten PDF (eines je Bild, in Seitenreihenfolge) — aus dem Dateiinhalt, ohne eine Datei
+/// zu schreiben (Phase 18: läuft im abgeschotteten Leser). Unterstützt: verlustfrei gespeicherte Bilder (Flate, CCITT-Fax u. a. — über PdfPig nach PNG)
 /// und JPEG. Fail-Closed: Ein Bild, das nicht ausgelesen werden kann (z. B. JBIG2, JPEG 2000), bricht ab, statt
 /// still Text zu verlieren.
 /// </summary>
@@ -19,9 +19,9 @@ internal static class PdfScanImages
     /// <summary>Bilder unter dieser Kantenlänge (Logos, Linien) tragen keinen lesbaren Text.</summary>
     private const int MinimumEdge = 32;
 
-    public static IReadOnlyList<string> Extract(string pdfPath, DirectoryInfo target, OcrOptions options, CancellationToken cancellationToken)
+    public static IReadOnlyList<ScanImage> Read(byte[] bytes, OcrOptions options, CancellationToken cancellationToken)
     {
-        var bytes = File.ReadAllBytes(pdfPath);
+        ArgumentNullException.ThrowIfNull(bytes);
         PdfStructureGuard.EnsureSafe(bytes, new FileEngineOptions { MaxFileSizeBytes = options.MaxFileSizeBytes });
 
         PdfDocument pdf;
@@ -34,7 +34,7 @@ internal static class PdfScanImages
             throw new DocumentProcessingException("Die PDF-Datei ist durch ein Passwort geschützt und kann nicht gelesen werden.");
         }
 
-        var files = new List<string>();
+        var images = new List<ScanImage>();
         using (pdf)
         {
             if (pdf.NumberOfPages > options.MaxPages)
@@ -50,29 +50,23 @@ internal static class PdfScanImages
                     if ((long)image.WidthInSamples * image.HeightInSamples > options.MaxPixelsPerPage)
                         throw new DocumentProcessingException("Ein Seitenbild der PDF-Datei ist zu groß für die Texterkennung.");
 
-                    files.Add(Save(image, Path.Combine(target.FullName, $"seite-{page.Number:D4}-{files.Count:D4}")));
+                    images.Add(ToScanImage(image));
                 }
             }
         }
-        return files;
+        return images;
     }
 
-    private static string Save(IPdfImage image, string pathWithoutExtension)
+    private static ScanImage ToScanImage(IPdfImage image)
     {
         var raw = image.RawMemory.Span;
         if (raw.Length > 2 && raw[0] == 0x78)
             EnsureNoCompressionBomb(image);
 
         if (image.TryGetPng(out var png))
-        {
-            File.WriteAllBytes(pathWithoutExtension + ".png", png);
-            return pathWithoutExtension + ".png";
-        }
+            return new ScanImage(".png", png);
         if (raw.Length > 2 && raw[0] == 0xFF && raw[1] == 0xD8)
-        {
-            File.WriteAllBytes(pathWithoutExtension + ".jpg", raw.ToArray());
-            return pathWithoutExtension + ".jpg";
-        }
+            return new ScanImage(".jpg", raw.ToArray());
         throw new DocumentProcessingException(
             "Ein Seitenbild der PDF-Datei hat ein nicht unterstütztes Format (z. B. JBIG2 oder JPEG 2000). Bitte als PNG/TIFF scannen.");
     }
@@ -103,3 +97,6 @@ internal static class PdfScanImages
         }
     }
 }
+
+/// <summary>Ein Seitenbild aus einem gescannten PDF: Endung (<c>.png</c>/<c>.jpg</c>) und Bilddaten.</summary>
+internal sealed record ScanImage(string Extension, byte[] Data);
