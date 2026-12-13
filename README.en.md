@@ -64,6 +64,8 @@ The mapping between markers and real data is stored **encrypted on your computer
 - **Tamper-evident audit log** with compliance report; **encrypted backup** with four-eyes restore and a two-part emergency key
 - **Isolated file reader**: files are read in a separate, short-lived process with time and memory limits — a crafted or
   broken file can no longer crash Mascoro
+- **Less precise details**: place, date and job can become rough details (“small town in Lower Saxony”, “day in March 2026”,
+  “skilled trade”) – because together they often reveal who is meant
 - Three looks: light, dark, warm — plus automatic
 - User interface and handbooks in English and German
 
@@ -71,7 +73,8 @@ The mapping between markers and real data is stored **encrypted on your computer
 
 - Mascoro finds a lot, but **not guaranteed everything**. Look at the markers before sharing.
 - Recognition is measured on German and English test texts (English: 97 % on an independent test set); other languages are not measured.
-- The re-identification check is an estimate, not a proof.
+- The re-identification check is an estimate, not a proof. Mascoro does not recognise hobbies, pets or special events –
+  together they can also reveal a person.
 - Images inside documents (photos, signatures) are not protected — text only. Output is plain text, not the original format.
 - No signed installers, no auto-update (by design: Mascoro never goes online).
 - Not a certification. The [compliance matrix](docs/compliance/compliance-matrix.md) maps GDPR, NIS2, ISO 27001/27019 requirements

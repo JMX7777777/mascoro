@@ -86,6 +86,17 @@ through town + job). Move the mouse over a marker to see what is behind it – o
 **Mascoro remembers** what you protect in addition and recognises it by itself in future – also with endings (“Miller's”).
 You find it under Settings → [Learned terms](#learned-terms).
 
+**Making details less precise:** Together, place, date and job often reveal who is meant – even without a name (“the electrician
+from Visselhövede, accident on 14 March 2026”). Mascoro can replace them with rough details the AI still understands:
+“[Small town in Lower Saxony 1 · K7Q2]”, “[Day in March 2026 1 · K7Q2]”, “[Skilled trade 1 · K7Q2]”. When you get the text
+back, the original returns.
+
+- Level **Normal**: Mascoro shows the card **“Together, these details reveal a lot – make them less precise?”**. Leave the ticks
+  and click **“Make less precise”**.
+- Levels **Strict** and **Highest security**: Mascoro does it by itself; at the highest level only the year of a date is kept.
+- A place is never named so precisely that only one is left (“city in Saarland” would be Saarbrücken – Mascoro then writes
+  “city in Germany”). Places outside Germany are simply called “place”.
+
 On the English screen the markers are English too (`[Email 1 · K7Q2]`); on the German screen they are German
 (`[E-Mail 1 · K7Q2]`). Mascoro understands both when you get an answer back.
 
@@ -165,6 +176,10 @@ For things Mascoro cannot know – project names, order numbers, internal abbrev
   GDPR this is *pseudonymisation* – the protected version still counts as personal data as long as the link exists. Some things are
   also left in on purpose (e.g. standards and technical terms). If you want to use protected documents as **test data** for
   software, check with your data protection officer first – made-up test data is usually the better choice.
+- **Small details add up:** research from 2026 shows that AI programs often recognise people from a combination of small details –
+  where they live, their job, a point in time, a hobby, a pet, a special event. Mascoro makes place, date and job less precise;
+  **it does not recognise hobbies, pets or events**. Read the text before sharing and protect such parts yourself (“Word or number
+  from the document”) or leave them out if the AI does not need them.
 
 ## 8. Frequently asked questions
 

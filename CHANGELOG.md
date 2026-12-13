@@ -2,6 +2,25 @@
 
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
+## [1.4.0] – 2026-12-13
+
+### Added
+- **Making details less precise.** Research from 2026 shows that AI programs often recognise people from a combination of
+  small details such as place, job and date. Mascoro now replaces them with rough details the AI still understands:
+  places become size and federal state ("small town in Lower Saxony"), exact dates become month and year, jobs become a job group
+  ("skilled trade"). When you get the text back, the original returns.
+  - Normal level: suggested on the check page, you tick what to change.
+  - Strict and highest level: done automatically; at the highest level only the year of a date is kept.
+  - A label always covers at least five places; otherwise Mascoro chooses a rougher one.
+- Built-in list of German places (GeoNames, CC BY 4.0) and an own list of about 300 jobs in 12 groups.
+
+### Changed
+- The AI model reads the same text only once, so the extra step costs almost no time (measured +1.3 %).
+- User handbook: new section on how small details add up, with advice on hobbies, pets and events.
+
+### Measured
+- Test catalogue: 93.9 % of places, dates and jobs made less precise in German texts, 100 % in English texts, no mistakes in 40 clean sentences.
+
 ## [1.3.0] – 2026-12-13
 
 ### Security

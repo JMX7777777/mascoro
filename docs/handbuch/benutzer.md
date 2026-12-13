@@ -85,6 +85,17 @@ Ort + Beruf). Fahre mit der Maus über eine Markierung, um zu sehen, was dahinte
 Was du zusätzlich schützt, **merkt sich Mascoro** und erkennt es künftig von selbst – auch mit Endung („Müllers“). Du siehst es
 unter Einstellungen → [Gelernte Begriffe](#gelernte-begriffe).
 
+**Vergröbern:** Ort, Datum und Beruf verraten zusammen oft, wer gemeint ist – auch ohne Namen („der Elektriker aus Visselhövede,
+Unfall am 14.03.2026“). Mascoro kann sie durch grobe Angaben ersetzen, die die KI trotzdem versteht:
+„[Kleinstadt in Niedersachsen 1 · K7Q2]“, „[Tag im März 2026 1 · K7Q2]“, „[Handwerksberuf 1 · K7Q2]“. Beim Zurückholen
+kommt das Original wieder.
+
+- Stufe **Normal**: Mascoro zeigt die Karte **„Diese Angaben verraten zusammen viel – vergröbern?“**. Lass die Häkchen stehen
+  und klicke **„Vergröbern“**.
+- Stufen **Streng** und **Höchste Sicherheit**: Mascoro vergröbert von selbst; in der höchsten Stufe bleibt vom Datum nur das Jahr.
+- Ein Ort wird nie so genau benannt, dass nur er übrig bleibt („Großstadt im Saarland“ wäre Saarbrücken – Mascoro schreibt dann
+  „Großstadt in Deutschland“). Orte außerhalb Deutschlands heißen einfach „Ort“.
+
 ### Schritt 3 – Teilen
 
 1. **„Geschützten Text kopieren“**
@@ -158,6 +169,10 @@ Für Dinge, die Mascoro nicht kennen kann – Projektnamen, Auftragsnummern, int
   Nach der DSGVO ist das eine *Pseudonymisierung* – die geschützte Fassung gilt weiter als personenbezogen, solange die Zuordnung
   besteht. Manches bleibt außerdem absichtlich stehen (z. B. Normen und Fachbegriffe). Wer geschützte Dokumente als **Testdaten**
   für Software verwenden möchte, klärt das vorher mit der oder dem Datenschutzbeauftragten – meist sind erfundene Testdaten der bessere Weg.
+- **Kleinigkeiten verraten zusammen viel:** Forschung von 2026 zeigt, dass KI-Programme Menschen oft an einer Kombination von
+  Kleinigkeiten wiedererkennen – Wohnort, Beruf, Zeitpunkt, Hobby, Haustier, ein besonderes Erlebnis. Ort, Datum und Beruf vergröbert
+  Mascoro; **Hobbys, Haustiere und Erlebnisse erkennt es nicht**. Lies den Text vor dem Teilen darauf durch und schütze solche
+  Stellen selbst („Wort oder Zahl aus dem Dokument“) oder lass sie weg, wenn die KI sie nicht braucht.
 
 ## 8. Häufige Fragen
 
