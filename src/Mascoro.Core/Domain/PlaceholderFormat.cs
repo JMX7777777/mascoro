@@ -87,7 +87,7 @@ public static class PlaceholderFormat
 
     /// <summary>Genau das Format; Gruppen <c>label</c>, <c>number</c>, <c>code</c>. Die Klammern grenzen selbst ab — auch „Herr[Person 1 · K7Q2]“ zählt.</summary>
     public static Regex Canonical { get; } = new(
-        @"\[(?<label>\p{L}[\p{L}-]*(?: \p{L}[\p{L}-]*)?) (?<number>[1-9][0-9]{0,4}) · (?<code>[0-9A-HJKMNP-TV-Z]{4})\]",
+        @"\[(?<label>\p{L}[\p{L}-]*(?: (?:\p{L}[\p{L}-]*|[12][0-9]{3})){0,4}) (?<number>[1-9][0-9]{0,4}) · (?<code>[0-9A-HJKMNP-TV-Z]{4})\]",
         RegexOptions.CultureInvariant, Timeout);
 
     public static string Label(EntityType type) => Label(type, english: false);

@@ -164,4 +164,4 @@
 - [ ] Texte schreiben, Version auf 1.4.0, `llms-full.txt` neu erzeugen; DocumentationTests + PublishReadinessTests grün.
 - [ ] Gegenproben (je eine Schutzmaßnahme entfernen → Test rot): Mindestens-5-Regel, Wortgrenze Berufe, Normen-Ausschluss Daten, Überdeckt-Prüfung Orte, Modus-Automatik, Audit-Zahl, Tagger-Zwischenspeicher.
 - [ ] Windows `dotnet test Mascoro.sln` (Rauchtest-Fenster vorher ankündigen), danach Linux `scripts/test-linux.sh`.
-- [ ] Abschlussdurchsicht, Bericht mit Ergebnissen, Commit; Jim fragen vor Push/Tag/Veröffentlichen.
+- [ ] Abschlussdurchsicht, Bericht mit Ergebnissen, Commit; JMX fragen vor Push/Tag/Veröffentlichen.

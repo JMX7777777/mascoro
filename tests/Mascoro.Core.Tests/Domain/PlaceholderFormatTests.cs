@@ -10,6 +10,24 @@ public sealed class PlaceholderFormatTests
     public void Create_writes_the_exact_format() =>
         PlaceholderFormat.Create("Person", 1, "K7Q2").Should().Be("[Person 1 · K7Q2]");
 
+    [Theory]
+    [InlineData("[Tag im März 2026 1 · K7Q2]", "Tag im März 2026", 1)]
+    [InlineData("[Small town in Lower Saxony 2 · K7Q2]", "Small town in Lower Saxony", 2)]
+    [InlineData("[Kleinstadt in Mecklenburg-Vorpommern 1 · K7Q2]", "Kleinstadt in Mecklenburg-Vorpommern", 1)]
+    public void Long_labels_with_year_are_canonical(string text, string label, int number)
+    {
+        // Phase 19: Vergröberte Angaben tragen die grobe Beschreibung in der Bezeichnung.
+        PlaceholderFormat.TryParse(text, out var l, out var n, out var c).Should().BeTrue();
+        (l, n, c).Should().Be((label, number, "K7Q2"));
+    }
+
+    [Theory]
+    [InlineData("[a b c d e f 1 · K7Q2]")]
+    [InlineData("[2026 1 · K7Q2]")]
+    [InlineData("[Tag im 26 1 · K7Q2]")]
+    public void Labels_have_at_most_five_words_and_start_with_a_letter(string text) =>
+        PlaceholderFormat.TryParse(text, out _, out _, out _).Should().BeFalse();
+
     [Fact]
     public void Every_entity_type_has_a_label()
     {

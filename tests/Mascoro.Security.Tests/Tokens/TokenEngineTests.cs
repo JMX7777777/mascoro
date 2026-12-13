@@ -61,6 +61,37 @@ public sealed class TokenEngineTests
     }
 
     [Fact]
+    public async Task Long_labels_round_trip()
+    {
+        // Phase 19: „[Kleinstadt in Niedersachsen 1 · …]“ und „[Tag im März 2026 1 · …]“ kommen zurück wie jede Markierung.
+        const string text = "Unfall in Visselhövede am 14.03.2026.";
+        Entity At(string value, string label) =>
+            new(EntityType.Unknown, text.IndexOf(value, StringComparison.Ordinal), text.IndexOf(value, StringComparison.Ordinal) + value.Length, value) { Label = label };
+        var document = new Document(Guid.CreateVersion7(), "/test/unfall.txt", text,
+            [At("Visselhövede", "Kleinstadt in Niedersachsen"), At("14.03.2026", "Tag im März 2026")]);
+
+        var (anonymized, tokens) = await _engine.TokenizeAsync(document);
+        var back = await _engine.DetokenizeAsync("Antwort: " + anonymized.RawText, document.Id, UserRole.Operator);
+
+        tokens.Select(t => t.Value).Should().Equal($"[Kleinstadt in Niedersachsen 1 · {CodeOf(tokens[0])}]", $"[Tag im März 2026 1 · {CodeOf(tokens[0])}]");
+        back.Should().Be("Antwort: " + text);
+    }
+
+    [Fact]
+    public async Task Changed_long_label_is_never_guessed()
+    {
+        // Schreibt die KI „In“ statt „in“, wird nichts geraten: Das Zurückholen bricht ab.
+        const string text = "Wohnhaft in Visselhövede.";
+        var document = new Document(Guid.CreateVersion7(), "/test/ort.txt", text,
+            [new(EntityType.Unknown, 12, 24, "Visselhövede") { Label = "Kleinstadt in Niedersachsen" }]);
+        var (_, tokens) = await _engine.TokenizeAsync(document);
+
+        var act = () => _engine.DetokenizeAsync($"Siehe [Kleinstadt In Niedersachsen 1 · {CodeOf(tokens[0])}].", document.Id, UserRole.Operator);
+
+        await act.Should().ThrowAsync<TokenVerificationException>();
+    }
+
+    [Fact]
     public async Task Placeholders_with_package_labels_are_turned_back()
     {
         var document = WithPackageLabels();
