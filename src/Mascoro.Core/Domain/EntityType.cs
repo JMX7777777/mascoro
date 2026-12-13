@@ -18,6 +18,9 @@ public enum EntityType
     IpAddress     = 9,
     Credential    = 10,
     CustomerNumber = 11,   // Kunden-, Vertrags-, Rechnungsnummer, Marktlokation, Zählpunkt (Masterplan: „Kundennummern“)
+    Place          = 12,   // Phase 19: vergröberter Ort („Kleinstadt in Niedersachsen“)
+    EventDate      = 13,   // Phase 19: vergröbertes Datum („Tag im März 2026“)
+    Occupation     = 14,   // Phase 19: vergröberter Beruf („Handwerksberuf“)
 
     // ── DVGW-spezifische Kategorien (G/W/GW-Regelwerke) ─────────────────────
     StationId         = 100,   // Stationskennzeichen (z.B. DS 3001.A)

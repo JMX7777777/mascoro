@@ -15,6 +15,12 @@ public sealed record AnonymizationRequest(string FilePath, ProcessingMode Mode)
     public IReadOnlyList<string> AdditionalRedactions { get; init; } = [];
 
     /// <summary>
+    /// Phase 19, Modus Normal: Originale aus <see cref="AnonymizationReleased.Generalizable"/>, die der Benutzer vergröbern lässt.
+    /// In Streng und Höchste Stufe vergröbert Mascoro alles von selbst.
+    /// </summary>
+    public IReadOnlyList<string> Generalize { get; init; } = [];
+
+    /// <summary>
     /// Phase 15c „Text einfügen“: der Text selbst statt einer Datei. Er wird nie auf die Platte geschrieben;
     /// <see cref="FilePath"/> ist dann nur eine Anzeige-Bezeichnung.
     /// </summary>

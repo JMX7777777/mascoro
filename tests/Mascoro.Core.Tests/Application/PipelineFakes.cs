@@ -30,6 +30,10 @@ internal sealed partial class PipelineFakes : IFileEngine, IOcrEngine, IDsgvoEng
     public List<string> Persons { get; } = [];
     public List<string> Stations { get; } = [];
     public List<string> AiPersons { get; } = [];
+    /// <summary>Phase 19: Orte, die das „Modell“ meldet (Risikoart Ort), sofern nicht schon geschützt.</summary>
+    public List<string> Places { get; } = [];
+    /// <summary>Wie das echte Modell manchmal: nur das erste Vorkommen eines Ortes wird erkannt.</summary>
+    public bool OnlyFirstPlace { get; set; }
 
     /// <summary>Werte, die der Angriff findet, falls sie im anonymisierten Text noch stehen (Muster, Gewicht).</summary>
     public List<(string Value, string Pattern, double Weight)> Attackable { get; } = [];
@@ -97,8 +101,22 @@ internal sealed partial class PipelineFakes : IFileEngine, IOcrEngine, IDsgvoEng
         return Task.FromResult(Mark(document, AiPersons, EntityType.Person));
     }
 
-    public Task<IReadOnlyList<PrivacyRisk>> AssessRisksAsync(Document document, CancellationToken cancellationToken = default) =>
-        Task.FromResult<IReadOnlyList<PrivacyRisk>>([]);
+    public Task<IReadOnlyList<PrivacyRisk>> AssessRisksAsync(Document document, CancellationToken cancellationToken = default)
+    {
+        var risks = new List<PrivacyRisk>();
+        foreach (var place in Places)
+        {
+            for (var i = document.RawText.IndexOf(place, StringComparison.Ordinal); i >= 0;
+                 i = document.RawText.IndexOf(place, i + place.Length, StringComparison.Ordinal))
+            {
+                if (!document.Entities.Any(e => i < e.EndIndex && e.StartIndex < i + place.Length))
+                    risks.Add(new PrivacyRisk(PrivacyRiskKind.Location, i, i + place.Length, "Ort"));
+                if (OnlyFirstPlace)
+                    break;
+            }
+        }
+        return Task.FromResult<IReadOnlyList<PrivacyRisk>>(risks);
+    }
 
     private static Document Mark(Document document, IEnumerable<string> values, EntityType type)
     {

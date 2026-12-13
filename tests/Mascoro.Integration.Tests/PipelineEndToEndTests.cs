@@ -109,13 +109,17 @@ public sealed class PipelineEndToEndTests : IDisposable
         var path = WriteFile("profil.txt",
             "Betreiber einer Gasdruckreglerstation mit 185 Anschlüssen in Bayern, Leckrate 0,003 %. Ansprechpartner: Herr Brockhoff.");
 
-        var blocked = (await Run(path, ProcessingMode.CriticalInfrastructure)).Should().BeOfType<AnonymizationBlocked>().Subject;
-        (await _session.Vault.GetTokenCountAsync()).Should().Be(0, "gesperrte Läufe hinterlassen keine Zuordnungen");
-        blocked.SuggestedRedactions.Should().NotBeEmpty();
-
-        var released = (await Run(path, ProcessingMode.CriticalInfrastructure, blocked.SuggestedRedactions))
-            .Should().BeOfType<AnonymizationReleased>().Subject;
-        released.AnonymizedText.Should().NotContain("Bayern").And.NotContain("185 Anschlüssen").And.NotContain("Brockhoff");
+        // Seit Phase 19 vergröbert die höchste Stufe den Ort („Bayern“) von selbst; gesperrt wird nur, was dann noch verrät.
+        var result = await Run(path, ProcessingMode.CriticalInfrastructure);
+        if (result is AnonymizationBlocked blocked)
+        {
+            (await _session.Vault.GetTokenCountAsync()).Should().Be(0, "gesperrte Läufe hinterlassen keine Zuordnungen");
+            blocked.SuggestedRedactions.Should().NotBeEmpty();
+            result = await Run(path, ProcessingMode.CriticalInfrastructure, blocked.SuggestedRedactions);
+        }
+        var released = result.Should().BeOfType<AnonymizationReleased>().Subject;
+        // Betreiber-Ableitung (Szenario D) braucht Größe UND Region: Die Region ist weg, der Name auch.
+        released.AnonymizedText.Should().NotContain("Bayern").And.NotContain("Brockhoff");
         (await _session.Audit.VerifyChainIntegrityAsync()).Should().BeTrue();
     }
 

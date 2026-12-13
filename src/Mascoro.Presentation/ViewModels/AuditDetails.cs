@@ -14,7 +14,7 @@ internal static partial class AuditDetails
         ["Rolle"] = "Role", ["Grund"] = "Reason", ["Aktion"] = "Action", ["Version"] = "Version", ["Restrisiko"] = "Recognisability",
         ["Platzhalter"] = "Markers", ["Einträge"] = "Entries", ["Befunde"] = "Findings", ["Anzahl"] = "Count", ["Zeitraum"] = "Period",
         ["Teile"] = "Parts", ["Paket"] = "Package", ["Modus"] = "Level", ["Konten"] = "Accounts", ["Verlauf-Frist"] = "History period",
-        ["Token"] = "Markers", ["Stand"] = "As of", ["Schlüssel"] = "Key", ["Repariert"] = "Repaired", ["Nachgeschwärzt"] = "Protected in addition",
+        ["Token"] = "Markers", ["Stand"] = "As of", ["Schlüssel"] = "Key", ["Repariert"] = "Repaired", ["Nachgeschwärzt"] = "Protected in addition", ["Vergröbert"] = "Generalised",
         ["Muster"] = "Patterns", ["Konto"] = "Account", ["Grenze"] = "Limit", ["Frist"] = "Period", ["Format"] = "Format",
         ["Fehlversuche"] = "Failed attempts", ["Fehler"] = "Error", ["Dokumenthash"] = "Document hash", ["Anker"] = "Anchor",
     };

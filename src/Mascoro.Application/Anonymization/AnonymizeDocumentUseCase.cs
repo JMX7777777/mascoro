@@ -1,3 +1,4 @@
+using Mascoro.Application.Generalization;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
@@ -68,7 +69,15 @@ public sealed class AnonymizeDocumentUseCase(
             var learned = LearnedTermMatcher.Apply(detected, await session.LearnedTerms.ListAsync(cancellationToken));
             var (withRedactions, redacted) = Redact(learned.Document, request.AdditionalRedactions);
 
-            var (anonymized, created) = await session.Tokens.TokenizeAsync(request.EnglishMarkers ? InEnglish(withRedactions) : withRedactions, cancellationToken);
+            // Phase 19: vergröbern — Streng/Höchste Stufe von selbst, Normal nur, was der Benutzer angehakt hat (Rest = Vorschlag).
+            var places = await semantic.AssessRisksAsync(withRedactions, cancellationToken);
+            var candidates = Generalizer.Find(withRedactions, places, request.Mode, request.EnglishMarkers).Select(c => c.Candidate).DistinctBy(c => c.Original).ToList();
+            var automatic = request.Mode != ProcessingMode.Standard;
+            var chosen = candidates.Where(c => automatic || request.Generalize.Contains(c.Original, StringComparer.Ordinal)).ToList();
+            var generalizable = candidates.Except(chosen).ToList();
+            var generalized = Generalizer.Apply(withRedactions, chosen);
+
+            var (anonymized, created) = await session.Tokens.TokenizeAsync(request.EnglishMarkers ? InEnglish(generalized) : generalized, cancellationToken);
             tokens = created;
 
             var risk = await attacks.SimulateAsync(anonymized, cancellationToken);
@@ -83,7 +92,7 @@ public sealed class AnonymizeDocumentUseCase(
                     Describe($"Modus={request.Mode}; Restrisiko={risk.Value:P2}; Grenze={1 - request.Mode.GetAnonymizationThreshold():P0}; Befunde={PatternIds(risk)}"),
                     CancellationToken.None);
                 var findings = Suggestions(anonymized.RawText, risk, created);
-                return new AnonymizationBlocked(document.Id, risk, anonymized.RawText, findings.Select(f => f.Value).ToList()) { Findings = findings };
+                return new AnonymizationBlocked(document.Id, risk, anonymized.RawText, findings.Select(f => f.Value).ToList()) { Findings = findings, Generalizable = generalizable };
             }
 
             // Phase 15d: freigegeben → Treffer auffrischen, zusätzlich Markiertes merken (nur hinzufügen, nie bei Sperre).
@@ -96,12 +105,13 @@ public sealed class AnonymizeDocumentUseCase(
             await session.History.AddAsync(document.Id, user, request.Mode, created.Count, risk.Value, anonymized.RawText, cancellationToken);
             historyAdded = document.Id;
             await session.Audit.AppendAsync(AuditEventType.DocumentProcessed, user, document.Id,
-                Describe($"Modus={request.Mode}; Format={(pasted ? "eingefügt" : Path.GetExtension(request.FilePath).ToLowerInvariant())}; Platzhalter={created.Count}; Nachgeschwärzt={redacted}; Restrisiko={risk.Value:P2}; Befunde={PatternIds(risk)}; Dokumenthash=sha256:{Hash(document.RawText)}"),
+                Describe($"Modus={request.Mode}; Format={(pasted ? "eingefügt" : Path.GetExtension(request.FilePath).ToLowerInvariant())}; Platzhalter={created.Count}; Nachgeschwärzt={redacted}; Vergröbert={chosen.Count}; Restrisiko={risk.Value:P2}; Befunde={PatternIds(risk)}; Dokumenthash=sha256:{Hash(document.RawText)}"),
                 cancellationToken);
             return new AnonymizationReleased(document.Id, risk, anonymized.RawText, created.Count)
             {
                 Originals = await OriginalsAsync(session, created, cancellationToken),
                 LearnedCount = learnedCount,
+                Generalizable = generalizable,
             };
         }
         catch (Exception ex)

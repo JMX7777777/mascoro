@@ -10,6 +10,7 @@ public sealed class AuditDetailsTests
 {
     [Theory]
     [InlineData("Rolle=Admin", "Role=Admin")]
+    [InlineData("Vergröbert=3", "Generalised=3")]
     [InlineData("Rolle=Operator", "Role=Editor")]
     [InlineData("Grund=abgemeldet", "Reason=signed out")]
     [InlineData("Grund=15 Minuten ohne Eingabe", "Reason=15 minutes without input")]
