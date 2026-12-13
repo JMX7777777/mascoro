@@ -87,10 +87,11 @@ public sealed class SemanticPrivacyEngineTests
         var text = string.Concat(Enumerable.Repeat(page, 20));
         await Analyze("Aufwärmen");
 
-        // Eine Seite als Maßstab dieses Rechners (Mittelwert aus drei Läufen).
+        // Eine Seite als Maßstab dieses Rechners (Mittelwert aus drei Läufen). Je Lauf ein anderer Text: denselben Text
+        // rechnet das Modell seit Phase 19 nur einmal.
         var onePage = TimeSpan.Zero;
         for (var i = 0; i < 3; i++)
-            onePage += await Measure(page);
+            onePage += await Measure(page + new string('.', i + 1));
         onePage /= 3;
 
         var watch = System.Diagnostics.Stopwatch.StartNew();
