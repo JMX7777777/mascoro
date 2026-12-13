@@ -48,7 +48,8 @@ PDF-Leser nach einer KI-Analyse sogar zum Prozessabsturz (Phase 15 P11).
 
 - Weg 1. Der Einstieg (`Program.Main`) erkennt das Leser-Argument **vor** dem Start der Oberfläche.
 - Übergabe über Standard-Ein-/Ausgabe (Länge + Daten), Auftrag: Formatkennung + Dateiinhalt; Antwort: Text bzw. Bilder
-  oder Fehlerkennung mit Alltagstext aus einer festen Liste.
+  oder Alltagstext-Meldung. (Bauplan: Die bisherigen 31 Meldungen enthalten Grenzwerte/Formatnamen, eine feste Liste passt nicht —
+  das Hauptprogramm übernimmt eine Meldung nur bis 300 Zeichen ohne Steuerzeichen, sonst eine eigene feste Meldung.)
 - Fehlerfall immer Fail-Closed; kein Rückfall auf das Lesen im Hauptprogramm.
 
 ## Dem Bauplan überlassen
@@ -57,4 +58,5 @@ PDF-Leser nach einer KI-Analyse sogar zum Prozessabsturz (Phase 15 P11).
   (Testprojekte haben kein Mascoro-Programm daneben).
 - Wie die Speichergrenze gesetzt wird (z. B. `DOTNET_GCHeapHardLimit` für den Kindprozess).
 - Wo die Lesebausteine für das Kind liegen (Infrastructure bleibt Ort der Leser; der Prozessstart davor).
-- Messung der Mehrkosten pro Datei; Protokoll-Eintrag bei Absturz des Lesers (nur „Leser beendet“, keine Details).
+- Messung der Mehrkosten pro Datei. Entschieden im Bauplan: kein eigener Protokoll-Eintrag — ein abgebrochenes Lesen
+  endet wie jede unlesbare Datei (kein Dokument verarbeitet).
