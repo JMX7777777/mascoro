@@ -47,7 +47,14 @@ Spec `docs/superpowers/specs/2026-12-13-mascoro-file-sandbox-design.md`, Plan `d
 
 ## 5. Ergebnisse
 
-(wird beim Abschluss eingetragen)
+- **Tests: 1421 grün auf Windows und Linux** (Kern 278, Oberflächenlogik 233, Sicherheit 372, Infrastruktur 419, Integration 70,
+  Oberfläche 47, Rauch- und Leser-Test gegen die gebaute App 2). Vorher 1378 → 43 neue Tests.
+- **Gegenproben 7/7 erkannt**: Prozess beim Abbruch nicht beenden, Fehlerausgabe nicht leeren, Meldungsprüfung entfernen,
+  Seitenbild-Endung nicht prüfen, DI zurück auf `FileEngine`, Antwortprüfung im Hauptprogramm entfernen (erst nach Zusatztest
+  `Blank_answer_from_the_reader_is_not_accepted` erkannt), Leser-Argument in `Main` entfernen.
+- **Abschlussdurchsicht** fand: Konsolenausgabe einer Fremdbibliothek im Leser hätte die Antwort verfälscht → `RunOnConsole` leitet
+  sie ins Leere (Test `Stray_console_output_does_not_spoil_the_answer`, erst rot, dann grün). Rauch- und Leser-Test bauten
+  gleichzeitig und sperrten sich → ein Build nach dem anderen.
 
 ## 6. Risiken und offene Punkte
 
