@@ -40,13 +40,22 @@ internal interface ITokenClassifier
 /// </summary>
 internal sealed class NerTagger(WordPieceTokenizer tokenizer, ITokenClassifier classifier)
 {
+    /// <summary>Phase 19: Vorhersagen zum zuletzt gerechneten Text — Erkennung, Risikoanalyse und Vergröbern lesen denselben Text.</summary>
+    private sealed record Last(string Text, IReadOnlyList<WordPiece> Pieces, float[][] Predictions);
+
+    private Last? _last;
+
     public IReadOnlyList<NerSpan> Find(string text, float threshold, CancellationToken cancellationToken)
     {
+        if (Volatile.Read(ref _last) is { } last && string.Equals(last.Text, text, StringComparison.Ordinal))
+            return Aggregate(last.Pieces, last.Predictions, threshold);
+
         var pieces = tokenizer.Tokenize(text);
         if (pieces.Count == 0)
             return [];
 
         var predictions = Predict(pieces, cancellationToken);
+        Volatile.Write(ref _last, new Last(text, pieces, predictions));
         return Aggregate(pieces, predictions, threshold);
     }
 

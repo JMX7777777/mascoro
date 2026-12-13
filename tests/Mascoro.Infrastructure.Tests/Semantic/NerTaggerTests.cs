@@ -20,6 +20,32 @@ public sealed class NerTaggerTests
     };
 
     [Fact]
+    public void Same_text_is_classified_once()
+    {
+        // Phase 19: Erkennung, Risikoanalyse und Vergröbern lesen denselben Text — das Modell rechnet ihn nur einmal.
+        var classifier = new FakeClassifier(Vocabulary, AnnaBrazekInKoeln);
+        var tagger = Tagger(classifier);
+
+        var first = tagger.Find("Herr Anna Brazek prüft in Köln.", 0.5f, CancellationToken.None);
+        var second = tagger.Find("Herr Anna Brazek prüft in Köln.", 0.3f, CancellationToken.None);
+
+        classifier.WindowLengths.Should().HaveCount(1);
+        second.Should().Equal(first);
+    }
+
+    [Fact]
+    public void Different_text_is_classified_again()
+    {
+        var classifier = new FakeClassifier(Vocabulary, AnnaBrazekInKoeln);
+        var tagger = Tagger(classifier);
+
+        tagger.Find("Herr Anna Brazek prüft.", 0.5f, CancellationToken.None);
+        tagger.Find("Anna prüft in Köln.", 0.5f, CancellationToken.None);
+
+        classifier.WindowLengths.Should().HaveCount(2);
+    }
+
+    [Fact]
     public void Consecutive_words_of_the_same_kind_form_one_finding_including_word_pieces()
     {
         const string text = "Herr Anna Brazek prüft in Köln.";

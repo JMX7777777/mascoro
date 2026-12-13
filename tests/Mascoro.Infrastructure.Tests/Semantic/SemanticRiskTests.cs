@@ -20,6 +20,22 @@ public sealed class SemanticRiskTests
         return risks.Select(r => (r.Kind, text[r.StartIndex..r.EndIndex], r.Explanation)).ToList();
     }
 
+    [Fact]
+    public async Task Small_towns_are_found_as_places_for_generalising()
+    {
+        // Phase 19: Vergröbern nimmt nur Orte, die das Modell erkennt.
+        (await Risks("Der Elektriker wohnt in Visselhövede und arbeitet in Rotenburg.")).Where(r => r.Kind == PrivacyRiskKind.Location)
+            .Select(r => r.Text).Should().Contain("Visselhövede").And.Contain("Rotenburg");
+    }
+
+    [Fact]
+    public async Task Places_already_protected_are_not_reported_again()
+    {
+        const string text = "Herr Ahrens wohnt in Visselhövede.";
+        var start = text.IndexOf("Visselhövede", StringComparison.Ordinal);
+        (await Risks(text, new Entity(EntityType.Address, start, start + 12, "Visselhövede"))).Should().NotContain(r => r.Kind == PrivacyRiskKind.Location);
+    }
+
     [Theory]
     [InlineData("Der Betriebsleiter der Station Nordtor hat die Sperrung angeordnet.", "Betriebsleiter")]
     [InlineData("Laut Hausmeister in der Ahornallee ist der Keller trocken.", "Hausmeister")]
