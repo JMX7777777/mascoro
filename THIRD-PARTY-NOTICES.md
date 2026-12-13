@@ -28,6 +28,7 @@ authors. The full licence texts are available from the respective projects.
 | OpenMcdf | MPL-2.0 | Outlook-Dateien (.msg) lesen | Reading Outlook files (.msg) |
 | libphonenumber-csharp | Apache-2.0 | Telefonnummern erkennen | Recognising phone numbers |
 | Microsoft.Extensions.* | MIT | Dienste, Protokollierung | Services, logging |
+| GeoNames-Ortsliste Deutschland (geonames.org, Auszug: Name, Bundesland, Einwohner) | CC BY 4.0 | Orte grob benennen (Vergröbern) | Naming places coarsely (generalising) |
 
 Hinweis zu PDFsharp: Mascoro bleibt bewusst bei Version 6.2.4 (MIT); neuere Versionen stehen unter AGPL.
 Note on PDFsharp: Mascoro deliberately stays on version 6.2.4 (MIT); newer versions are licensed under the AGPL.

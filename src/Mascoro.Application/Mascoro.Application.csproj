@@ -14,6 +14,10 @@
   <ItemGroup>
     <ProjectReference Include="..\Mascoro.Core\Mascoro.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Generalization\places-de.tsv.gz" LogicalName="Mascoro.Application.Generalization.places-de.tsv.gz" />
+    <InternalsVisibleTo Include="Mascoro.Integration.Tests" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
