@@ -161,7 +161,7 @@ Restrisiko heißt „Chance, die Person zu erraten“.
 | `AuditView` | Protokoll, CSV-Export, KRITIS-Bericht mit Prüfanker (Admin alles, Bearbeiter nur eigene Einträge) |
 | `RecoveryView` | Sicherung, Notfallschlüssel, Aufbewahrungsfrist (Admin) |
 | `Controls/MarkedTextBlock` | Text mit farbigen Markierungen; Tooltip zeigt das Original (bzw. rechts die Markierung) |
-| `Controls/LogoMark` | Logo (drei Stellwand-Paneele); `Theming/AppIcons` erzeugt .ico/.png |
+| `Controls/LogoMark` | Logo (Augenmaske, seit 1.2.1); `Theming/AppIcons` erzeugt .ico/.png |
 
 **Gestaltung (Phase 15c):**
 - `Mascoro.Presentation/Theming/Palette.cs` — Farbpaletten Hell, Dunkel, Warm (+ Automatisch = folgt dem System); jede Textfarbe erfüllt WCAG AA (≥ 4,5 : 1, Test).

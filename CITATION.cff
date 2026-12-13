@@ -6,7 +6,7 @@ type: software
 authors:
   - name: "Mascoro contributors"
 license: MIT
-version: 1.2.0
+version: 1.2.1
 repository-code: "https://github.com/JMX7777777/mascoro"
 keywords:
   - privacy

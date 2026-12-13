@@ -2,6 +2,11 @@
 
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
+## [1.2.1] – 2026-12-13
+
+### Changed
+- New logo: an eye mask, matching the name Mascoro (from *maschera* / *mask*). It replaces the earlier folding screen. App icons (Windows, macOS, Linux), screenshots, website and preview image are updated.
+
 ## [1.2.0] – 2026-12-12
 
 ### Added

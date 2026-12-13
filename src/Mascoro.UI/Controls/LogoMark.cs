@@ -5,7 +5,7 @@ using Avalonia.Media;
 namespace Mascoro.UI.Controls;
 
 /// <summary>
-/// Das Mascoro-Logo — eine Augenmaske (seit 1.2.1; vorher eine Stellwand aus der Zeit als „Paravent“), einfarbig in der
+/// Das Mascoro-Logo — eine Augenmaske (seit 1.2.1; vorher eine Stellwand), einfarbig in der
 /// Akzentfarbe des Stils, die Augen sind durchsichtig. Auch Quelle der App-Symbole (<see cref="Theming.AppIcons"/>).
 /// </summary>
 public sealed class LogoMark : Control

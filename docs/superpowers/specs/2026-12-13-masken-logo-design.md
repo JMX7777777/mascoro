@@ -1,7 +1,7 @@
 # Masken-Logo (Version 1.2.1) — Design
 
 ## Warum
-Das Logo zeigt noch die Stellwand aus der Zeit, als das Programm „Paravent“ hieß. Der Name Mascoro kommt von *maschera*/*mask* —
+Das Logo zeigt noch die Stellwand aus der Zeit vor der Umbenennung. Der Name Mascoro kommt von *maschera*/*mask* —
 das Logo soll dazu passen: eine Maske = unerkannt bleiben.
 
 ## Ziele
