@@ -87,13 +87,38 @@ public sealed class SemanticPrivacyEngineTests
         var text = string.Concat(Enumerable.Repeat(page, 20));
         await Analyze("Aufwärmen");
 
+        // Eine Seite als Maßstab dieses Rechners (Mittelwert aus drei Läufen).
+        var onePage = TimeSpan.Zero;
+        for (var i = 0; i < 3; i++)
+            onePage += await Measure(page);
+        onePage /= 3;
+
         var watch = System.Diagnostics.Stopwatch.StartNew();
         var result = await Analyze(text);
         watch.Stop();
 
-        Console.WriteLine($"KI-Erkennung {text.Length:N0} Zeichen: {watch.Elapsed.TotalSeconds:F1} s");
+        var ratio = watch.Elapsed / onePage;
+        Console.WriteLine($"KI-Erkennung {text.Length:N0} Zeichen: {watch.Elapsed.TotalSeconds:F1} s, eine Seite {onePage.TotalSeconds:F2} s, Faktor {ratio:F1}");
         result.Count(e => e.Type == EntityType.Person).Should().Be(600);
-        watch.Elapsed.Should().BeLessThan(TimeSpan.FromMinutes(1));
+
+        // Unabhängig von der Rechnergeschwindigkeit: 20 Seiten dauern etwa 20-mal so lange wie eine — wächst die Zeit
+        // stärker als die Textlänge, wird ein langes Dokument unbenutzbar.
+        ratio.Should().BeLessThan(MaximumTwentyPageFactor, "die Rechenzeit muss mit der Textlänge gleichmäßig wachsen");
+
+        // Die Zusage „auf einem Bürorechner unter einer Minute“ gilt auf einem eigenen Rechner. Gemeinsam genutzte
+        // Testrechner (GitHub Actions) sind zeitweise mehrfach langsamer (Mac 2026-12-13: 68 s, sonst ≈ 20 s) — dort nur Hängen ausschließen.
+        var sharedRunner = Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true";
+        watch.Elapsed.Should().BeLessThan(sharedRunner ? TimeSpan.FromMinutes(5) : TimeSpan.FromMinutes(1));
+    }
+
+    /// <summary>20 Seiten dürfen höchstens so viel länger dauern als eine (Faktor ≈ 20 bei gleichmäßigem Wachstum, gemessen 22,6; Spielraum für schwankende Last — quadratisches Wachstum gäbe ≈ 400).</summary>
+    private const double MaximumTwentyPageFactor = 60;
+
+    private static async Task<TimeSpan> Measure(string text)
+    {
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        await Analyze(text);
+        return watch.Elapsed;
     }
 
     [Fact]
