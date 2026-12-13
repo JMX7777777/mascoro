@@ -8,8 +8,24 @@ internal static class AppBuild
 {
     private static readonly TimeSpan BuildTimeout = TimeSpan.FromMinutes(5);
 
+    /// <summary>Zwei Builds gleichzeitig schreiben in dieselben obj-Ordner und sperren sich gegenseitig (Rauch- und Leser-Test).</summary>
+    private static readonly SemaphoreSlim OneBuildAtATime = new(1, 1);
+
     /// <summary>Baut Mascoro.UI in <paramref name="outputDir"/> und liefert die Programmdatei.</summary>
     public static async Task<string> BuildAsync(string outputDir)
+    {
+        await OneBuildAtATime.WaitAsync();
+        try
+        {
+            return await BuildOnceAsync(outputDir);
+        }
+        finally
+        {
+            OneBuildAtATime.Release();
+        }
+    }
+
+    private static async Task<string> BuildOnceAsync(string outputDir)
     {
         var project = Path.Combine(FindRepositoryRoot(), "src", "Mascoro.UI", "Mascoro.UI.csproj");
         var dotnet = Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet";
