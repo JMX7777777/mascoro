@@ -50,8 +50,8 @@ Sperre ganz ersetzt („[Geschützte Stelle 1 · K7Q2]“) – dann versteht die
 - **Größenklassen** (BBSR): Großstadt ≥ 100.000, Mittelstadt ≥ 20.000, Kleinstadt ≥ 5.000, sonst Landgemeinde.
 - **Mindestens 5 Orte pro Bezeichnung:** Deckt „Größenklasse in Bundesland“ weniger als 5 Orte der Liste ab, wird gröber:
   „Großstadt in Deutschland“, dann „Ort in Deutschland“.
-- Name mehrdeutig (in mehreren Bundesländern) oder nicht in der Liste → „Ort“ (kein Raten). Orte in UK/USA/Irland → „Ort in Großbritannien“ usw.,
-  nur wenn das Land eindeutig ist, sonst „Ort“.
+- Name mehrdeutig (in mehreren Bundesländern) oder nicht in der Liste → „Ort“ (kein Raten). Orte außerhalb Deutschlands → „Ort“
+  (ohne Ortsliste lässt sich das Land nicht sicher bestimmen; Änderung beim Planen, Claude).
 
 ### 4.2 Datumsangaben
 - Tagesgenaue Daten (deutsch und englisch, alle Formen, die die Erkennung schon kennt) → **Monat und Jahr**; in **Höchste Stufe** → **nur Jahr**.
@@ -70,7 +70,7 @@ Sperre ganz ersetzt („[Geschützte Stelle 1 · K7Q2]“) – dann versteht die
 - Neue Typen in `EntityType` für Ort, Datum, Beruf (Werte frei wählbar, nicht kollidierend).
 
 ### 4.5 Ablauf und Oberfläche
-- Pipeline: nach KI-Erkennung, vor gelernten Begriffen/Nachschwärzen. Streng/Höchste Stufe: vergröbert direkt.
+- Pipeline: nach KI-Erkennung, gelernten Begriffen und Nachschwärzen (die ausdrückliche Wahl des Benutzers geht vor; Änderung beim Planen, Claude). Streng/Höchste Stufe: vergröbert direkt.
 - Normal: Ergebnis enthält **Vorschläge** (Original → grobe Angabe). Beim Prüfen erscheint eine Karte
   „Diese Angaben verraten zusammen viel – vergröbern?“ mit Häkchen; „Vergröbern“ läuft erneut mit den gewählten Werten
   (wie Nachschwärzen: neues Feld in `AnonymizationRequest`).
