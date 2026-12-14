@@ -22,6 +22,8 @@ public enum EntityType
     EventDate      = 13,   // Phase 19: vergröbertes Datum („Tag im März 2026“)
     Occupation     = 14,   // Phase 19: vergröberter Beruf („Handwerksberuf“)
     Organisation   = 15,   // Phase 20: vergröberte Organisation („Energieversorger in Niedersachsen“)
+    Pet            = 16,   // Phase 21: Name eines Haustiers („Kater [Haustier 1 · K7Q2]“)
+    Hobby          = 17,   // Phase 21: seltenes Hobby, vergröbert zur Gruppe („Tierhobby“)
 
     // ── DVGW-spezifische Kategorien (G/W/GW-Regelwerke) ─────────────────────
     StationId         = 100,   // Stationskennzeichen (z.B. DS 3001.A)
