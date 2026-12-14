@@ -46,7 +46,8 @@ wiedererkennbar („der Imker aus Visselhövede mit dem Hund Bello“). Heute st
     für Sportarten, Umfragen zur Freizeit); ohne Beleg gilt ein Hobby als selten.
   - Nur seltene Hobbys werden vergröbert. Nur ganze Wörter, auch Wortformen („Imker“, „Imkerei“, „imkert“ nicht).
   - Mehrdeutige Wörter (z. B. „Schach“ als Spiel vs. Redewendung „in Schach halten“) nur, wenn sie eindeutig sind; sonst fehlen sie.
-- **Vorrang** bei Überlappung: Organisation, Ort, Datum, Beruf, Haustier, Hobby.
+- **Vorrang** bei Überlappung: Organisation, Haustier, Ort, Datum, Beruf, Hobby (Haustier vor Ort: hält das Modell „Bello“ für
+  einen Ort, gewinnt das klare Muster „Hund + Name“).
 - **Stufen** wie Phase 19: Normal = Vorschlag auf der Karte „vergröbern?“, Streng/Höchste = automatisch.
 - **Markierung**: neue Typen `Pet`, `Hobby`; Bezeichnung höchstens 5 Wörter.
 
