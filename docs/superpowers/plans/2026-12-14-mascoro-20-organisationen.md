@@ -96,5 +96,8 @@ Test `tests/Mascoro.Integration.Tests/Generalization/OrganisationsTests.cs`.
 
 - [ ] Handbuch DE/EN (Abschnitt Vergröbern), README DE/EN, CHANGELOG 1.5.0, `Directory.Build.props`, CITATION, Webseite, Installationshandbücher,
       architecture.md, compliance-matrix (P23 erledigt), Bericht `docs/phase-reports/mascoro-phase20-report.md`, `make-media.py`, CLAUDE.md, WEITER.md.
+- [ ] Handbuch DE/EN zusätzlich: „Was die KI trotzdem über dich weiß“ — IP-Adresse (Region, im Firmennetz oft die Organisation selbst),
+      Konto, Zeitpunkt; Rat: freigegebenes KI-Angebot mit Auftragsverarbeitungsvertrag, Training abschalten; VPN verbirgt nur die IP.
+      compliance-matrix: Zeile „Verbindungsdaten zur KI“ (Restrisiko, Betreiber). (Anmerkung JMX 2026-12-14)
 - [ ] Gegenproben (jede muss einen Test rot machen): Mindestens-5, Stadtstaaten, unbekannte Art → „Organisation“, Vorrang vor Ort, überlappend geschützt.
 - [ ] Windows komplett, dann Linux (`scripts/test-linux.sh`), nacheinander. Selbstdurchsicht. Upload wie 1.4.0.
