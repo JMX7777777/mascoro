@@ -38,6 +38,7 @@ public sealed class PlaceholderFormatTests
         PlaceholderFormat.Label(EntityType.Unknown).Should().Be("Geschützte Stelle");
         PlaceholderFormat.Label(EntityType.CadastralRef).Should().Be("Flurstück");
         PlaceholderFormat.Label(EntityType.SocialSecurity).Should().Be("SV-Nummer");
+        PlaceholderFormat.Label(EntityType.Organisation).Should().Be("Organisation");
     }
 
     [Fact]
@@ -58,6 +59,7 @@ public sealed class PlaceholderFormatTests
         PlaceholderFormat.Label(EntityType.Phone, english: true).Should().Be("Phone");
         PlaceholderFormat.Label(EntityType.Person, english: true).Should().Be("Person");
         PlaceholderFormat.Label(EntityType.Phone, english: false).Should().Be("Telefon");
+        PlaceholderFormat.Label(EntityType.Organisation, english: true).Should().Be("Organisation");
         Enum.GetValues<EntityType>().Select(t => PlaceholderFormat.Label(t, english: true)).Should().OnlyHaveUniqueItems();
         Enum.GetValues<EntityType>().Select(t => PlaceholderFormat.Label(t, english: true))
             .Should().NotContain(l => l.Contains("operator", StringComparison.OrdinalIgnoreCase), "Fachwort auf dem Bildschirm");

@@ -21,6 +21,7 @@ public enum EntityType
     Place          = 12,   // Phase 19: vergröberter Ort („Kleinstadt in Niedersachsen“)
     EventDate      = 13,   // Phase 19: vergröbertes Datum („Tag im März 2026“)
     Occupation     = 14,   // Phase 19: vergröberter Beruf („Handwerksberuf“)
+    Organisation   = 15,   // Phase 20: vergröberte Organisation („Energieversorger in Niedersachsen“)
 
     // ── DVGW-spezifische Kategorien (G/W/GW-Regelwerke) ─────────────────────
     StationId         = 100,   // Stationskennzeichen (z.B. DS 3001.A)
