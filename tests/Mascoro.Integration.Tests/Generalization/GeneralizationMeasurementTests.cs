@@ -91,6 +91,6 @@ public sealed partial class GeneralizationMeasurementTests(ITestOutputHelper out
         var extra = watch.Elapsed;
 
         output.WriteLine($"{text.Length:N0} Zeichen: Erkennung {detection.TotalMilliseconds:F0} ms, Vergröbern {extra.TotalMilliseconds:F0} ms ({extra / detection:P1})");
-        (extra / detection).Should().BeLessThan(0.05, "Vergröbern darf Mascoro nicht merklich langsamer machen (gemessen 1,3 %, mit Organisationen 3,2 %)");
+        (extra / detection).Should().BeLessThan(0.05, "Vergröbern darf Mascoro nicht merklich langsamer machen (gemessen 1,3 %, mit Organisationen 3,2 %, mit Haustieren und Hobbys 1,6 %)");
     }
 }
