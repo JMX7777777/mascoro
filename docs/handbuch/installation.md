@@ -12,9 +12,9 @@ Download: Seite **Releases** des Projekts auf GitHub. Zu jeder Datei steht eine 
 
 | System | Befehl |
 |---|---|
-| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.5.0-windows-x64-setup.exe -Algorithm SHA256` |
-| macOS | `shasum -a 256 Mascoro-1.5.0-macos-arm64.dmg` |
-| Linux | `sha256sum mascoro_1.5.0_amd64.deb` |
+| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.6.0-windows-x64-setup.exe -Algorithm SHA256` |
+| macOS | `shasum -a 256 Mascoro-1.6.0-macos-arm64.dmg` |
+| Linux | `sha256sum mascoro_1.6.0_amd64.deb` |
 
 Die Ausgabe muss mit der Zeile in `SHA256SUMS.txt` übereinstimmen.
 
@@ -46,7 +46,7 @@ Die Texterkennung für Scans (Tesseract, mit deutschen Sprachdaten) ist enthalte
 ### Debian, Ubuntu, Linux Mint (.deb)
 
 ```bash
-sudo apt install ./mascoro_1.5.0_amd64.deb      # ARM: mascoro_1.5.0_arm64.deb
+sudo apt install ./mascoro_1.6.0_amd64.deb      # ARM: mascoro_1.6.0_arm64.deb
 ```
 
 `apt` installiert Tesseract mit deutschen Sprachdaten und die nötigen Bibliotheken automatisch. Start über das Anwendungsmenü oder
@@ -55,8 +55,8 @@ mit `mascoro`. Entfernen: `sudo apt remove mascoro` (deine Daten in `~/.local/sh
 ### Andere Distributionen (AppImage)
 
 ```bash
-chmod +x Mascoro-1.5.0-linux-x86_64.AppImage
-./Mascoro-1.5.0-linux-x86_64.AppImage
+chmod +x Mascoro-1.6.0-linux-x86_64.AppImage
+./Mascoro-1.6.0-linux-x86_64.AppImage
 ```
 
 Für Scans Tesseract über die Paketverwaltung installieren, z. B. `sudo dnf install tesseract tesseract-langpack-deu` (Fedora) oder

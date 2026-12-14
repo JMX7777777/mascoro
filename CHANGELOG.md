@@ -2,6 +2,18 @@
 
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
+## [1.6.0] – 2026-12-14
+
+### Added
+- **Pet names and rare hobbies made less precise.** A pet's name is replaced while the kind of animal stays: "our cat Moritz" →
+  "our cat [Pet 1 · …]" (recognised with "my/our …" or "called/named"). Rare hobbies become their group: "falconry" → "animal hobby",
+  "archery" → "sports hobby" (9 groups, German and English). Common hobbies done by at least 1 % of people in Germany (football,
+  reading, hiking) stay. Same levels as before: suggested in Normal, automatic in Strict and Highest.
+
+### Measured
+- Test catalogue: every pet name and rare hobby in 20 German and 10 English sentences was made less precise or was already protected
+  as a name; no mistakes in 30 clean sentences with traps; extra time 1.6 %.
+
 ## [1.5.0] – 2026-12-14
 
 ### Added

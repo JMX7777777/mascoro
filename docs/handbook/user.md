@@ -98,6 +98,10 @@ back, the original returns.
   “Hansen Electrical Ltd” → “[Trade business 1 · K7Q2]”. The federal state is kept only if there are at least five of that kind there
   (“Saarbrücken Airport” → “Airport in Germany”). General words on their own (“the utilities”, “at the bank”) and public bodies such
   as the fire brigade stay.
+- **Pets and rare hobbies**: a pet's name is replaced, the kind of animal stays – “our cat Moritz” → “our cat [Pet 1 · K7Q2]”.
+  Mascoro recognises it when “my/our …” or “called/named” is there. Rare hobbies become their group: “falconry” →
+  “[Animal hobby 1 · K7Q2]”, “archery” → “[Sports hobby 1 · K7Q2]”. Common hobbies (football, reading, hiking) stay – so many people do
+  them that they reveal no one.
 - A place is never named so precisely that only one is left (“city in Saarland” would be Saarbrücken – Mascoro then writes
   “city in Germany”). Places outside Germany are simply called “place”.
 
@@ -185,8 +189,8 @@ For things Mascoro cannot know – project names, order numbers, internal abbrev
   details less precise mainly protects you when the text is passed on, used for training or stolen. Use the AI service your employer
   has approved (with a data processing agreement) and switch off training with your data. A VPN hides only the IP address, not your account.
 - **Small details add up:** research from 2026 shows that AI programs often recognise people from a combination of small details –
-  where they live, their job, a point in time, a hobby, a pet, a special event. Mascoro makes place, date, job and organisations less precise;
-  **it does not recognise hobbies, pets or events**. Read the text before sharing and protect such parts yourself (“Word or number
+  where they live, their job, a point in time, a hobby, a pet, a special event. Mascoro makes place, date, job, organisations, pet names and rare hobbies
+  less precise; **it does not recognise special events** (only their place and date). Read the text before sharing and protect such parts yourself (“Word or number
   from the document”) or leave them out if the AI does not need them.
 
 ## 8. Frequently asked questions

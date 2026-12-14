@@ -65,7 +65,8 @@ Die Zuordnung zwischen Markierungen und echten Angaben liegt **verschlüsselt au
   Eine präparierte oder kaputte Datei kann Mascoro nicht mehr zum Absturz bringen
 - **Vergröbern**: Ort, Datum und Beruf werden auf Wunsch zu groben Angaben („Kleinstadt in Niedersachsen“, „Tag im März 2026“,
   „Handwerksberuf“) – denn zusammen verraten sie oft, wer gemeint ist; Firmen und Einrichtungen werden zu ihrer Art
-  („Stadtwerke Celle“ → „Energieversorger in Niedersachsen“)
+  („Stadtwerke Celle“ → „Energieversorger in Niedersachsen“); Haustiernamen und seltene Hobbys werden ersetzt
+  („unser Kater Moritz“ → „unser Kater [Haustier 1 · …]“, „Falknerei“ → „Tierhobby“)
 - Drei Stile: Hell, Dunkel, Warm – dazu Automatisch
 - Oberfläche und Handbücher auf Deutsch und Englisch (umschaltbar); erkennt auch englische Texte (Anschriften, Postleitzahlen,
   Sozialversicherungs- und Kontonummern aus UK, USA und Irland)
@@ -73,8 +74,8 @@ Die Zuordnung zwischen Markierungen und echten Angaben liegt **verschlüsselt au
 ## Ehrliche Grenzen
 
 - Mascoro findet viel, aber **nicht garantiert alles**. Schau dir die Markierungen vor dem Teilen an.
-- Die Prüfung auf Wiedererkennbarkeit ist eine Schätzung, kein Beweis. Hobbys, Haustiere und besondere Erlebnisse erkennt
-  Mascoro nicht – auch sie können zusammen eine Person verraten.
+- Die Prüfung auf Wiedererkennbarkeit ist eine Schätzung, kein Beweis. Besondere Erlebnisse erkennt Mascoro
+  nur über Ort und Datum, häufige Hobbys (Fußball, Wandern) lässt es bewusst stehen – auch sie können zusammen eine Person verraten.
 - Bilder in Dokumenten (Fotos, Unterschriften) werden nicht geschützt – nur Text. Ausgabe ist Text, nicht das Originalformat.
 - Keine signierten Installer, keine automatischen Updates (Absicht: Mascoro geht nie ins Internet).
 - Keine Zertifizierung. Die [Compliance-Matrix](docs/compliance/compliance-matrix.md) ordnet Anforderungen aus DSGVO, NIS2,

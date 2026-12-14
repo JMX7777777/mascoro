@@ -94,7 +94,8 @@ Die Zuordnung zwischen Markierungen und echten Angaben liegt **verschlüsselt au
   Eine präparierte oder kaputte Datei kann Mascoro nicht mehr zum Absturz bringen
 - **Vergröbern**: Ort, Datum und Beruf werden auf Wunsch zu groben Angaben („Kleinstadt in Niedersachsen“, „Tag im März 2026“,
   „Handwerksberuf“) – denn zusammen verraten sie oft, wer gemeint ist; Firmen und Einrichtungen werden zu ihrer Art
-  („Stadtwerke Celle“ → „Energieversorger in Niedersachsen“)
+  („Stadtwerke Celle“ → „Energieversorger in Niedersachsen“); Haustiernamen und seltene Hobbys werden ersetzt
+  („unser Kater Moritz“ → „unser Kater [Haustier 1 · …]“, „Falknerei“ → „Tierhobby“)
 - Drei Stile: Hell, Dunkel, Warm – dazu Automatisch
 - Oberfläche und Handbücher auf Deutsch und Englisch (umschaltbar); erkennt auch englische Texte (Anschriften, Postleitzahlen,
   Sozialversicherungs- und Kontonummern aus UK, USA und Irland)
@@ -102,8 +103,8 @@ Die Zuordnung zwischen Markierungen und echten Angaben liegt **verschlüsselt au
 ## Ehrliche Grenzen
 
 - Mascoro findet viel, aber **nicht garantiert alles**. Schau dir die Markierungen vor dem Teilen an.
-- Die Prüfung auf Wiedererkennbarkeit ist eine Schätzung, kein Beweis. Hobbys, Haustiere und besondere Erlebnisse erkennt
-  Mascoro nicht – auch sie können zusammen eine Person verraten.
+- Die Prüfung auf Wiedererkennbarkeit ist eine Schätzung, kein Beweis. Besondere Erlebnisse erkennt Mascoro
+  nur über Ort und Datum, häufige Hobbys (Fußball, Wandern) lässt es bewusst stehen – auch sie können zusammen eine Person verraten.
 - Bilder in Dokumenten (Fotos, Unterschriften) werden nicht geschützt – nur Text. Ausgabe ist Text, nicht das Originalformat.
 - Keine signierten Installer, keine automatischen Updates (Absicht: Mascoro geht nie ins Internet).
 - Keine Zertifizierung. Die [Compliance-Matrix](docs/compliance/compliance-matrix.md) ordnet Anforderungen aus DSGVO, NIS2,
@@ -207,7 +208,8 @@ The mapping between markers and real data is stored **encrypted on your computer
   broken file can no longer crash Mascoro
 - **Less precise details**: place, date and job can become rough details (“small town in Lower Saxony”, “day in March 2026”,
   “skilled trade”) – because together they often reveal who is meant; companies and organisations become their kind
-  (“Stadtwerke Celle” → “energy supplier in Lower Saxony”)
+  (“Stadtwerke Celle” → “energy supplier in Lower Saxony”); pet names and rare hobbies are replaced
+  (“our cat Moritz” → “our cat [Pet 1 · …]”, “falconry” → “animal hobby”)
 - Three looks: light, dark, warm — plus automatic
 - User interface and handbooks in English and German
 
@@ -215,8 +217,8 @@ The mapping between markers and real data is stored **encrypted on your computer
 
 - Mascoro finds a lot, but **not guaranteed everything**. Look at the markers before sharing.
 - Recognition is measured on German and English test texts (English: 97 % on an independent test set); other languages are not measured.
-- The re-identification check is an estimate, not a proof. Mascoro does not recognise hobbies, pets or special events –
-  together they can also reveal a person.
+- The re-identification check is an estimate, not a proof. Mascoro handles special events only through place and date,
+  and deliberately leaves common hobbies (football, hiking) – together they can also reveal a person.
 - Images inside documents (photos, signatures) are not protected — text only. Output is plain text, not the original format.
 - No signed installers, no auto-update (by design: Mascoro never goes online).
 - Not a certification. The [compliance matrix](docs/compliance/compliance-matrix.md) maps GDPR, NIS2, ISO 27001/27019 requirements
@@ -350,6 +352,10 @@ kommt das Original wieder.
   „Elektro Hansen GmbH“ → „[Handwerksbetrieb 1 · K7Q2]“. Das Bundesland bleibt nur, wenn es dort mindestens fünf dieser Art gibt
   („Flughafen Saarbrücken“ → „Flughafen in Deutschland“). Allgemeine Wörter allein („die Stadtwerke“, „bei der Bank“) und öffentliche
   Stellen wie TÜV oder Feuerwehr bleiben stehen.
+- **Haustiere und seltene Hobbys**: Der Name eines Tiers wird ersetzt, die Tierart bleibt – „unser Kater Moritz“ →
+  „unser Kater [Haustier 1 · K7Q2]“. Mascoro erkennt ihn, wenn „mein/unser …“ oder „heißt/namens“ dabeisteht. Seltene Hobbys werden
+  zu ihrer Gruppe: „Falknerei“ → „[Tierhobby 1 · K7Q2]“, „Bogenschießen“ → „[Sporthobby 1 · K7Q2]“. Häufige Hobbys (Fußball, Lesen,
+  Wandern) bleiben stehen – das machen so viele, dass sie niemanden verraten.
 - Ein Ort wird nie so genau benannt, dass nur er übrig bleibt („Großstadt im Saarland“ wäre Saarbrücken – Mascoro schreibt dann
   „Großstadt in Deutschland“). Orte außerhalb Deutschlands heißen einfach „Ort“.
 
@@ -433,7 +439,8 @@ Für Dinge, die Mascoro nicht kennen kann – Projektnamen, Auftragsnummern, int
   Ein VPN verbirgt nur die IP-Adresse, nicht dein Konto.
 - **Kleinigkeiten verraten zusammen viel:** Forschung von 2026 zeigt, dass KI-Programme Menschen oft an einer Kombination von
   Kleinigkeiten wiedererkennen – Wohnort, Beruf, Zeitpunkt, Hobby, Haustier, ein besonderes Erlebnis. Ort, Datum und Beruf vergröbert
-  Mascoro, ebenso Firmen und Einrichtungen; **Hobbys, Haustiere und Erlebnisse erkennt es nicht**. Lies den Text vor dem Teilen darauf durch und schütze solche
+  Mascoro, ebenso Firmen und Einrichtungen, Haustiernamen und seltene Hobbys; **besondere Erlebnisse erkennt es nicht** (nur deren Ort
+  und Datum). Lies den Text vor dem Teilen darauf durch und schütze solche
   Stellen selbst („Wort oder Zahl aus dem Dokument“) oder lass sie weg, wenn die KI sie nicht braucht.
 
 ## 8. Häufige Fragen
@@ -623,9 +630,9 @@ Download: Seite **Releases** des Projekts auf GitHub. Zu jeder Datei steht eine 
 
 | System | Befehl |
 |---|---|
-| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.5.0-windows-x64-setup.exe -Algorithm SHA256` |
-| macOS | `shasum -a 256 Mascoro-1.5.0-macos-arm64.dmg` |
-| Linux | `sha256sum mascoro_1.5.0_amd64.deb` |
+| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.6.0-windows-x64-setup.exe -Algorithm SHA256` |
+| macOS | `shasum -a 256 Mascoro-1.6.0-macos-arm64.dmg` |
+| Linux | `sha256sum mascoro_1.6.0_amd64.deb` |
 
 Die Ausgabe muss mit der Zeile in `SHA256SUMS.txt` übereinstimmen.
 
@@ -657,7 +664,7 @@ Die Texterkennung für Scans (Tesseract, mit deutschen Sprachdaten) ist enthalte
 ### Debian, Ubuntu, Linux Mint (.deb)
 
 ```bash
-sudo apt install ./mascoro_1.5.0_amd64.deb      # ARM: mascoro_1.5.0_arm64.deb
+sudo apt install ./mascoro_1.6.0_amd64.deb      # ARM: mascoro_1.6.0_arm64.deb
 ```
 
 `apt` installiert Tesseract mit deutschen Sprachdaten und die nötigen Bibliotheken automatisch. Start über das Anwendungsmenü oder
@@ -666,8 +673,8 @@ mit `mascoro`. Entfernen: `sudo apt remove mascoro` (deine Daten in `~/.local/sh
 ### Andere Distributionen (AppImage)
 
 ```bash
-chmod +x Mascoro-1.5.0-linux-x86_64.AppImage
-./Mascoro-1.5.0-linux-x86_64.AppImage
+chmod +x Mascoro-1.6.0-linux-x86_64.AppImage
+./Mascoro-1.6.0-linux-x86_64.AppImage
 ```
 
 Für Scans Tesseract über die Paketverwaltung installieren, z. B. `sudo dnf install tesseract tesseract-langpack-deu` (Fedora) oder
@@ -797,6 +804,10 @@ back, the original returns.
   “Hansen Electrical Ltd” → “[Trade business 1 · K7Q2]”. The federal state is kept only if there are at least five of that kind there
   (“Saarbrücken Airport” → “Airport in Germany”). General words on their own (“the utilities”, “at the bank”) and public bodies such
   as the fire brigade stay.
+- **Pets and rare hobbies**: a pet's name is replaced, the kind of animal stays – “our cat Moritz” → “our cat [Pet 1 · K7Q2]”.
+  Mascoro recognises it when “my/our …” or “called/named” is there. Rare hobbies become their group: “falconry” →
+  “[Animal hobby 1 · K7Q2]”, “archery” → “[Sports hobby 1 · K7Q2]”. Common hobbies (football, reading, hiking) stay – so many people do
+  them that they reveal no one.
 - A place is never named so precisely that only one is left (“city in Saarland” would be Saarbrücken – Mascoro then writes
   “city in Germany”). Places outside Germany are simply called “place”.
 
@@ -884,8 +895,8 @@ For things Mascoro cannot know – project names, order numbers, internal abbrev
   details less precise mainly protects you when the text is passed on, used for training or stolen. Use the AI service your employer
   has approved (with a data processing agreement) and switch off training with your data. A VPN hides only the IP address, not your account.
 - **Small details add up:** research from 2026 shows that AI programs often recognise people from a combination of small details –
-  where they live, their job, a point in time, a hobby, a pet, a special event. Mascoro makes place, date, job and organisations less precise;
-  **it does not recognise hobbies, pets or events**. Read the text before sharing and protect such parts yourself (“Word or number
+  where they live, their job, a point in time, a hobby, a pet, a special event. Mascoro makes place, date, job, organisations, pet names and rare hobbies
+  less precise; **it does not recognise special events** (only their place and date). Read the text before sharing and protect such parts yourself (“Word or number
   from the document”) or leave them out if the AI does not need them.
 
 ## 8. Frequently asked questions
@@ -1078,9 +1089,9 @@ Download: the project's **Releases** page on GitHub. Every file has a checksum i
 
 | System | Command |
 |---|---|
-| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.5.0-windows-x64-setup.exe -Algorithm SHA256` |
-| macOS | `shasum -a 256 Mascoro-1.5.0-macos-arm64.dmg` |
-| Linux | `sha256sum mascoro_1.5.0_amd64.deb` |
+| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.6.0-windows-x64-setup.exe -Algorithm SHA256` |
+| macOS | `shasum -a 256 Mascoro-1.6.0-macos-arm64.dmg` |
+| Linux | `sha256sum mascoro_1.6.0_amd64.deb` |
 
 The output must match the line in `SHA256SUMS.txt`.
 
@@ -1112,7 +1123,7 @@ Text recognition for scans (Tesseract, with German language data) is included.
 ### Debian, Ubuntu, Linux Mint (.deb)
 
 ```bash
-sudo apt install ./mascoro_1.5.0_amd64.deb      # ARM: mascoro_1.5.0_arm64.deb
+sudo apt install ./mascoro_1.6.0_amd64.deb      # ARM: mascoro_1.6.0_arm64.deb
 ```
 
 `apt` installs Tesseract with German language data and the required libraries automatically. Start it from the
@@ -1121,8 +1132,8 @@ application menu or with `mascoro`. Remove it with `sudo apt remove mascoro` (yo
 ### Other distributions (AppImage)
 
 ```bash
-chmod +x Mascoro-1.5.0-linux-x86_64.AppImage
-./Mascoro-1.5.0-linux-x86_64.AppImage
+chmod +x Mascoro-1.6.0-linux-x86_64.AppImage
+./Mascoro-1.6.0-linux-x86_64.AppImage
 ```
 
 For scans install Tesseract with your package manager, e.g. `sudo dnf install tesseract tesseract-langpack-deu` (Fedora) or

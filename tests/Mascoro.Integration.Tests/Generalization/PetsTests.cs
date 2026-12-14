@@ -41,6 +41,7 @@ public sealed class PetsTests
     [InlineData("Ich gebe unserem Hund Futter.")]
     [InlineData("Er führt den Hund Gassi.")]
     [InlineData("Sie sah, wie das Pferd Heu fraß.")]
+    [InlineData("Sie gab dem Hund Knochen.")]
     public void Without_a_clear_name_nothing_is_found(string text) =>
         Names(text).Should().BeEmpty();
 
