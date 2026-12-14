@@ -42,7 +42,11 @@ Spec `docs/superpowers/specs/2026-12-14-mascoro-organisations-design.md`, Plan `
 
 ## 4. Ergebnisse
 
-(wird beim Abschluss eingetragen)
+- **Tests: 1541 grün auf Windows und Linux** (Kern 297, Oberflächenlogik 237, Sicherheit 374, Infrastruktur 424, Integration 160,
+  Oberfläche 47, Rauch- und Leser-Test 2). Vorher 1497 → 44 neue Tests.
+- **Gegenproben 8/8 erkannt**: Mindestens-5-Beleg, Stadtstaaten, unbekannte Art, Ortsname kein Art-Wort, „Stadt“ vor Ort, Ergänzung
+  „Art-Wort + Ort“, Modell-Organisationen (erst nach Zusatztest), Geschütztes nie anfassen.
+- **Abschlussdurchsicht** fand: Ein Satzende zwischen Art-Wort und Ort („…in der Schule. Celle ist schön.“) ergab eine Organisation → behoben, Test erst rot, dann grün.
 
 ## 5. Risiken und offene Punkte
 
