@@ -94,6 +94,10 @@ back, the original returns.
 - Level **Normal**: Mascoro shows the card **“Together, these details reveal a lot – make them less precise?”**. Leave the ticks
   and click **“Make less precise”**.
 - Levels **Strict** and **Highest security**: Mascoro does it by itself; at the highest level only the year of a date is kept.
+- **Companies and organisations** become their kind: “Stadtwerke Celle” → “[Energy supplier in Lower Saxony 1 · K7Q2]”,
+  “Hansen Electrical Ltd” → “[Trade business 1 · K7Q2]”. The federal state is kept only if there are at least five of that kind there
+  (“Saarbrücken Airport” → “Airport in Germany”). General words on their own (“the utilities”, “at the bank”) and public bodies such
+  as the fire brigade stay.
 - A place is never named so precisely that only one is left (“city in Saarland” would be Saarbrücken – Mascoro then writes
   “city in Germany”). Places outside Germany are simply called “place”.
 
@@ -176,8 +180,12 @@ For things Mascoro cannot know – project names, order numbers, internal abbrev
   GDPR this is *pseudonymisation* – the protected version still counts as personal data as long as the link exists. Some things are
   also left in on purpose (e.g. standards and technical terms). If you want to use protected documents as **test data** for
   software, check with your data protection officer first – made-up test data is usually the better choice.
+- **What the AI still knows about you:** Mascoro protects the *content*. But the AI provider also sees your **connection**: the IP
+  address (rough region – on a company network often your company itself), your **account** (name, email) and the **time**. So making
+  details less precise mainly protects you when the text is passed on, used for training or stolen. Use the AI service your employer
+  has approved (with a data processing agreement) and switch off training with your data. A VPN hides only the IP address, not your account.
 - **Small details add up:** research from 2026 shows that AI programs often recognise people from a combination of small details –
-  where they live, their job, a point in time, a hobby, a pet, a special event. Mascoro makes place, date and job less precise;
+  where they live, their job, a point in time, a hobby, a pet, a special event. Mascoro makes place, date, job and organisations less precise;
   **it does not recognise hobbies, pets or events**. Read the text before sharing and protect such parts yourself (“Word or number
   from the document”) or leave them out if the AI does not need them.
 

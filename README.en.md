@@ -65,7 +65,8 @@ The mapping between markers and real data is stored **encrypted on your computer
 - **Isolated file reader**: files are read in a separate, short-lived process with time and memory limits — a crafted or
   broken file can no longer crash Mascoro
 - **Less precise details**: place, date and job can become rough details (“small town in Lower Saxony”, “day in March 2026”,
-  “skilled trade”) – because together they often reveal who is meant
+  “skilled trade”) – because together they often reveal who is meant; companies and organisations become their kind
+  (“Stadtwerke Celle” → “energy supplier in Lower Saxony”)
 - Three looks: light, dark, warm — plus automatic
 - User interface and handbooks in English and German
 

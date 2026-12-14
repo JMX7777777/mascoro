@@ -64,7 +64,8 @@ Die Zuordnung zwischen Markierungen und echten Angaben liegt **verschlüsselt au
 - **Abgeschotteter Datei-Leser**: Dateien werden in einem eigenen, kurzlebigen Prozess gelesen – mit Zeit- und Speichergrenze.
   Eine präparierte oder kaputte Datei kann Mascoro nicht mehr zum Absturz bringen
 - **Vergröbern**: Ort, Datum und Beruf werden auf Wunsch zu groben Angaben („Kleinstadt in Niedersachsen“, „Tag im März 2026“,
-  „Handwerksberuf“) – denn zusammen verraten sie oft, wer gemeint ist
+  „Handwerksberuf“) – denn zusammen verraten sie oft, wer gemeint ist; Firmen und Einrichtungen werden zu ihrer Art
+  („Stadtwerke Celle“ → „Energieversorger in Niedersachsen“)
 - Drei Stile: Hell, Dunkel, Warm – dazu Automatisch
 - Oberfläche und Handbücher auf Deutsch und Englisch (umschaltbar); erkennt auch englische Texte (Anschriften, Postleitzahlen,
   Sozialversicherungs- und Kontonummern aus UK, USA und Irland)

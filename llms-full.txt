@@ -93,7 +93,8 @@ Die Zuordnung zwischen Markierungen und echten Angaben liegt **verschlüsselt au
 - **Abgeschotteter Datei-Leser**: Dateien werden in einem eigenen, kurzlebigen Prozess gelesen – mit Zeit- und Speichergrenze.
   Eine präparierte oder kaputte Datei kann Mascoro nicht mehr zum Absturz bringen
 - **Vergröbern**: Ort, Datum und Beruf werden auf Wunsch zu groben Angaben („Kleinstadt in Niedersachsen“, „Tag im März 2026“,
-  „Handwerksberuf“) – denn zusammen verraten sie oft, wer gemeint ist
+  „Handwerksberuf“) – denn zusammen verraten sie oft, wer gemeint ist; Firmen und Einrichtungen werden zu ihrer Art
+  („Stadtwerke Celle“ → „Energieversorger in Niedersachsen“)
 - Drei Stile: Hell, Dunkel, Warm – dazu Automatisch
 - Oberfläche und Handbücher auf Deutsch und Englisch (umschaltbar); erkennt auch englische Texte (Anschriften, Postleitzahlen,
   Sozialversicherungs- und Kontonummern aus UK, USA und Irland)
@@ -205,7 +206,8 @@ The mapping between markers and real data is stored **encrypted on your computer
 - **Isolated file reader**: files are read in a separate, short-lived process with time and memory limits — a crafted or
   broken file can no longer crash Mascoro
 - **Less precise details**: place, date and job can become rough details (“small town in Lower Saxony”, “day in March 2026”,
-  “skilled trade”) – because together they often reveal who is meant
+  “skilled trade”) – because together they often reveal who is meant; companies and organisations become their kind
+  (“Stadtwerke Celle” → “energy supplier in Lower Saxony”)
 - Three looks: light, dark, warm — plus automatic
 - User interface and handbooks in English and German
 
@@ -344,6 +346,10 @@ kommt das Original wieder.
 - Stufe **Normal**: Mascoro zeigt die Karte **„Diese Angaben verraten zusammen viel – vergröbern?“**. Lass die Häkchen stehen
   und klicke **„Vergröbern“**.
 - Stufen **Streng** und **Höchste Sicherheit**: Mascoro vergröbert von selbst; in der höchsten Stufe bleibt vom Datum nur das Jahr.
+- **Firmen und Einrichtungen** werden zu ihrer Art: „Stadtwerke Celle“ → „[Energieversorger in Niedersachsen 1 · K7Q2]“,
+  „Elektro Hansen GmbH“ → „[Handwerksbetrieb 1 · K7Q2]“. Das Bundesland bleibt nur, wenn es dort mindestens fünf dieser Art gibt
+  („Flughafen Saarbrücken“ → „Flughafen in Deutschland“). Allgemeine Wörter allein („die Stadtwerke“, „bei der Bank“) und öffentliche
+  Stellen wie TÜV oder Feuerwehr bleiben stehen.
 - Ein Ort wird nie so genau benannt, dass nur er übrig bleibt („Großstadt im Saarland“ wäre Saarbrücken – Mascoro schreibt dann
   „Großstadt in Deutschland“). Orte außerhalb Deutschlands heißen einfach „Ort“.
 
@@ -420,9 +426,14 @@ Für Dinge, die Mascoro nicht kennen kann – Projektnamen, Auftragsnummern, int
   Nach der DSGVO ist das eine *Pseudonymisierung* – die geschützte Fassung gilt weiter als personenbezogen, solange die Zuordnung
   besteht. Manches bleibt außerdem absichtlich stehen (z. B. Normen und Fachbegriffe). Wer geschützte Dokumente als **Testdaten**
   für Software verwenden möchte, klärt das vorher mit der oder dem Datenschutzbeauftragten – meist sind erfundene Testdaten der bessere Weg.
+- **Was die KI trotzdem über dich weiß:** Mascoro schützt den *Inhalt*. Der Anbieter der KI sieht aber auch deine **Verbindung**:
+  die IP-Adresse (ungefähre Region – im Firmennetz oft sogar deine Firma), dein **Konto** (Name, E-Mail) und den **Zeitpunkt**.
+  Vergröbern schützt deshalb vor allem, wenn der Text weitergegeben, zum Trainieren verwendet oder gestohlen wird. Nutze das KI-Angebot,
+  das dein Arbeitgeber freigegeben hat (mit Vertrag zur Auftragsverarbeitung), und schalte das Training mit deinen Daten ab.
+  Ein VPN verbirgt nur die IP-Adresse, nicht dein Konto.
 - **Kleinigkeiten verraten zusammen viel:** Forschung von 2026 zeigt, dass KI-Programme Menschen oft an einer Kombination von
   Kleinigkeiten wiedererkennen – Wohnort, Beruf, Zeitpunkt, Hobby, Haustier, ein besonderes Erlebnis. Ort, Datum und Beruf vergröbert
-  Mascoro; **Hobbys, Haustiere und Erlebnisse erkennt es nicht**. Lies den Text vor dem Teilen darauf durch und schütze solche
+  Mascoro, ebenso Firmen und Einrichtungen; **Hobbys, Haustiere und Erlebnisse erkennt es nicht**. Lies den Text vor dem Teilen darauf durch und schütze solche
   Stellen selbst („Wort oder Zahl aus dem Dokument“) oder lass sie weg, wenn die KI sie nicht braucht.
 
 ## 8. Häufige Fragen
@@ -612,9 +623,9 @@ Download: Seite **Releases** des Projekts auf GitHub. Zu jeder Datei steht eine 
 
 | System | Befehl |
 |---|---|
-| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.4.0-windows-x64-setup.exe -Algorithm SHA256` |
-| macOS | `shasum -a 256 Mascoro-1.4.0-macos-arm64.dmg` |
-| Linux | `sha256sum mascoro_1.4.0_amd64.deb` |
+| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.5.0-windows-x64-setup.exe -Algorithm SHA256` |
+| macOS | `shasum -a 256 Mascoro-1.5.0-macos-arm64.dmg` |
+| Linux | `sha256sum mascoro_1.5.0_amd64.deb` |
 
 Die Ausgabe muss mit der Zeile in `SHA256SUMS.txt` übereinstimmen.
 
@@ -646,7 +657,7 @@ Die Texterkennung für Scans (Tesseract, mit deutschen Sprachdaten) ist enthalte
 ### Debian, Ubuntu, Linux Mint (.deb)
 
 ```bash
-sudo apt install ./mascoro_1.4.0_amd64.deb      # ARM: mascoro_1.4.0_arm64.deb
+sudo apt install ./mascoro_1.5.0_amd64.deb      # ARM: mascoro_1.5.0_arm64.deb
 ```
 
 `apt` installiert Tesseract mit deutschen Sprachdaten und die nötigen Bibliotheken automatisch. Start über das Anwendungsmenü oder
@@ -655,8 +666,8 @@ mit `mascoro`. Entfernen: `sudo apt remove mascoro` (deine Daten in `~/.local/sh
 ### Andere Distributionen (AppImage)
 
 ```bash
-chmod +x Mascoro-1.4.0-linux-x86_64.AppImage
-./Mascoro-1.4.0-linux-x86_64.AppImage
+chmod +x Mascoro-1.5.0-linux-x86_64.AppImage
+./Mascoro-1.5.0-linux-x86_64.AppImage
 ```
 
 Für Scans Tesseract über die Paketverwaltung installieren, z. B. `sudo dnf install tesseract tesseract-langpack-deu` (Fedora) oder
@@ -782,6 +793,10 @@ back, the original returns.
 - Level **Normal**: Mascoro shows the card **“Together, these details reveal a lot – make them less precise?”**. Leave the ticks
   and click **“Make less precise”**.
 - Levels **Strict** and **Highest security**: Mascoro does it by itself; at the highest level only the year of a date is kept.
+- **Companies and organisations** become their kind: “Stadtwerke Celle” → “[Energy supplier in Lower Saxony 1 · K7Q2]”,
+  “Hansen Electrical Ltd” → “[Trade business 1 · K7Q2]”. The federal state is kept only if there are at least five of that kind there
+  (“Saarbrücken Airport” → “Airport in Germany”). General words on their own (“the utilities”, “at the bank”) and public bodies such
+  as the fire brigade stay.
 - A place is never named so precisely that only one is left (“city in Saarland” would be Saarbrücken – Mascoro then writes
   “city in Germany”). Places outside Germany are simply called “place”.
 
@@ -864,8 +879,12 @@ For things Mascoro cannot know – project names, order numbers, internal abbrev
   GDPR this is *pseudonymisation* – the protected version still counts as personal data as long as the link exists. Some things are
   also left in on purpose (e.g. standards and technical terms). If you want to use protected documents as **test data** for
   software, check with your data protection officer first – made-up test data is usually the better choice.
+- **What the AI still knows about you:** Mascoro protects the *content*. But the AI provider also sees your **connection**: the IP
+  address (rough region – on a company network often your company itself), your **account** (name, email) and the **time**. So making
+  details less precise mainly protects you when the text is passed on, used for training or stolen. Use the AI service your employer
+  has approved (with a data processing agreement) and switch off training with your data. A VPN hides only the IP address, not your account.
 - **Small details add up:** research from 2026 shows that AI programs often recognise people from a combination of small details –
-  where they live, their job, a point in time, a hobby, a pet, a special event. Mascoro makes place, date and job less precise;
+  where they live, their job, a point in time, a hobby, a pet, a special event. Mascoro makes place, date, job and organisations less precise;
   **it does not recognise hobbies, pets or events**. Read the text before sharing and protect such parts yourself (“Word or number
   from the document”) or leave them out if the AI does not need them.
 
@@ -1059,9 +1078,9 @@ Download: the project's **Releases** page on GitHub. Every file has a checksum i
 
 | System | Command |
 |---|---|
-| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.4.0-windows-x64-setup.exe -Algorithm SHA256` |
-| macOS | `shasum -a 256 Mascoro-1.4.0-macos-arm64.dmg` |
-| Linux | `sha256sum mascoro_1.4.0_amd64.deb` |
+| Windows (PowerShell) | `Get-FileHash .\Mascoro-1.5.0-windows-x64-setup.exe -Algorithm SHA256` |
+| macOS | `shasum -a 256 Mascoro-1.5.0-macos-arm64.dmg` |
+| Linux | `sha256sum mascoro_1.5.0_amd64.deb` |
 
 The output must match the line in `SHA256SUMS.txt`.
 
@@ -1093,7 +1112,7 @@ Text recognition for scans (Tesseract, with German language data) is included.
 ### Debian, Ubuntu, Linux Mint (.deb)
 
 ```bash
-sudo apt install ./mascoro_1.4.0_amd64.deb      # ARM: mascoro_1.4.0_arm64.deb
+sudo apt install ./mascoro_1.5.0_amd64.deb      # ARM: mascoro_1.5.0_arm64.deb
 ```
 
 `apt` installs Tesseract with German language data and the required libraries automatically. Start it from the
@@ -1102,8 +1121,8 @@ application menu or with `mascoro`. Remove it with `sudo apt remove mascoro` (yo
 ### Other distributions (AppImage)
 
 ```bash
-chmod +x Mascoro-1.4.0-linux-x86_64.AppImage
-./Mascoro-1.4.0-linux-x86_64.AppImage
+chmod +x Mascoro-1.5.0-linux-x86_64.AppImage
+./Mascoro-1.5.0-linux-x86_64.AppImage
 ```
 
 For scans install Tesseract with your package manager, e.g. `sudo dnf install tesseract tesseract-langpack-deu` (Fedora) or

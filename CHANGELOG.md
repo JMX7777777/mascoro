@@ -2,6 +2,22 @@
 
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
+## [1.5.0] – 2026-12-14
+
+### Added
+- **Organisations made less precise.** Company and organisation names become their kind: "Stadtwerke Celle" → "energy supplier
+  in Lower Saxony", "Klinikum Lüneburg" → "hospital in Lower Saxony", "Hansen Electrical Ltd" → "trade business". 17 kinds in German
+  and English. The federal state is kept only where at least five of that kind are known (otherwise "in Germany"); Berlin, Hamburg
+  and Bremen are never named. Same levels as before: suggested in Normal, automatic in Strict and Highest.
+- Names like "Klinikum Lüneburg" are recognised as one organisation even when the AI model only sees the place.
+
+### Changed
+- User handbook: new note on what the AI provider still learns from your connection (IP address, account, time).
+
+### Measured
+- Test catalogue: 83.3 % of organisations in German texts and 80 % in English texts made less precise, the kind was right every
+  time, no mistakes in 30 clean sentences; extra time 3.2 %.
+
 ## [1.4.0] – 2026-12-13
 
 ### Added

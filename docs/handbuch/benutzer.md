@@ -93,6 +93,10 @@ kommt das Original wieder.
 - Stufe **Normal**: Mascoro zeigt die Karte **„Diese Angaben verraten zusammen viel – vergröbern?“**. Lass die Häkchen stehen
   und klicke **„Vergröbern“**.
 - Stufen **Streng** und **Höchste Sicherheit**: Mascoro vergröbert von selbst; in der höchsten Stufe bleibt vom Datum nur das Jahr.
+- **Firmen und Einrichtungen** werden zu ihrer Art: „Stadtwerke Celle“ → „[Energieversorger in Niedersachsen 1 · K7Q2]“,
+  „Elektro Hansen GmbH“ → „[Handwerksbetrieb 1 · K7Q2]“. Das Bundesland bleibt nur, wenn es dort mindestens fünf dieser Art gibt
+  („Flughafen Saarbrücken“ → „Flughafen in Deutschland“). Allgemeine Wörter allein („die Stadtwerke“, „bei der Bank“) und öffentliche
+  Stellen wie TÜV oder Feuerwehr bleiben stehen.
 - Ein Ort wird nie so genau benannt, dass nur er übrig bleibt („Großstadt im Saarland“ wäre Saarbrücken – Mascoro schreibt dann
   „Großstadt in Deutschland“). Orte außerhalb Deutschlands heißen einfach „Ort“.
 
@@ -169,9 +173,14 @@ Für Dinge, die Mascoro nicht kennen kann – Projektnamen, Auftragsnummern, int
   Nach der DSGVO ist das eine *Pseudonymisierung* – die geschützte Fassung gilt weiter als personenbezogen, solange die Zuordnung
   besteht. Manches bleibt außerdem absichtlich stehen (z. B. Normen und Fachbegriffe). Wer geschützte Dokumente als **Testdaten**
   für Software verwenden möchte, klärt das vorher mit der oder dem Datenschutzbeauftragten – meist sind erfundene Testdaten der bessere Weg.
+- **Was die KI trotzdem über dich weiß:** Mascoro schützt den *Inhalt*. Der Anbieter der KI sieht aber auch deine **Verbindung**:
+  die IP-Adresse (ungefähre Region – im Firmennetz oft sogar deine Firma), dein **Konto** (Name, E-Mail) und den **Zeitpunkt**.
+  Vergröbern schützt deshalb vor allem, wenn der Text weitergegeben, zum Trainieren verwendet oder gestohlen wird. Nutze das KI-Angebot,
+  das dein Arbeitgeber freigegeben hat (mit Vertrag zur Auftragsverarbeitung), und schalte das Training mit deinen Daten ab.
+  Ein VPN verbirgt nur die IP-Adresse, nicht dein Konto.
 - **Kleinigkeiten verraten zusammen viel:** Forschung von 2026 zeigt, dass KI-Programme Menschen oft an einer Kombination von
   Kleinigkeiten wiedererkennen – Wohnort, Beruf, Zeitpunkt, Hobby, Haustier, ein besonderes Erlebnis. Ort, Datum und Beruf vergröbert
-  Mascoro; **Hobbys, Haustiere und Erlebnisse erkennt es nicht**. Lies den Text vor dem Teilen darauf durch und schütze solche
+  Mascoro, ebenso Firmen und Einrichtungen; **Hobbys, Haustiere und Erlebnisse erkennt es nicht**. Lies den Text vor dem Teilen darauf durch und schütze solche
   Stellen selbst („Wort oder Zahl aus dem Dokument“) oder lass sie weg, wenn die KI sie nicht braucht.
 
 ## 8. Häufige Fragen
