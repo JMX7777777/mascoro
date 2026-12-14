@@ -24,7 +24,7 @@ public sealed class HobbiesTests
     [InlineData("His hobby is falconry.", "falconry", "Animal hobby")]
     [InlineData("She does Archery on weekends.", "Archery", "Sports hobby")]
     [InlineData("He loves stamp collecting.", "stamp collecting", "Collecting hobby")]
-    [InlineData("They play curling in winter.", "curling", "Sports hobby")]
+    [InlineData("They play lacrosse in winter.", "lacrosse", "Sports hobby")]
     public void Rare_english_hobbies_become_groups(string text, string value, string label) =>
         Find(text, english: true).Should().Equal((value, label));
 
@@ -41,6 +41,16 @@ public sealed class HobbiesTests
     [InlineData("Turnen und Tennis am Wochenende.")]
     public void Common_hobbies_and_traps_stay(string text) =>
         Find(text).Should().BeEmpty();
+
+    [Theory]
+    [InlineData("The fencing around the garden is broken.")]
+    [InlineData("The old roof is caving in.")]
+    [InlineData("She used a curling iron.")]
+    [InlineData("He wore a polo shirt while rowing with his wife.")]
+    [InlineData("The train to Rugby was late.")]
+    [InlineData("Er fährt einen Polo.")]
+    public void Everyday_words_that_look_like_hobbies_stay(string text) =>
+        Find(text, english: true).Should().BeEmpty();
 
     [Fact]
     public void Every_group_gives_a_canonical_label()

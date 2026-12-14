@@ -5,7 +5,8 @@ namespace Mascoro.Application.Generalization;
 /// Bevölkerung ≈ 800 000 Menschen — dann gibt es selbst in einer Kleinstadt rund 100 davon) verraten niemanden und stehen
 /// nicht in der Liste; die ausdrücklich geprüften stehen mit Beleg in <see cref="Common"/>. Nur Tätigkeiten, keine Personenwörter
 /// („Imkerei“, nicht „Imker“ — das ist ein Beruf). Deutsch nur in der Schreibweise der Liste (Substantiv groß), Englisch Groß/klein egal,
-/// nur ganze Wörter. Mehrdeutige Wörter („Schach“ in „in Schach halten“, englisch „bridge“) fehlen bewusst.
+/// nur ganze Wörter. Mehrdeutige Wörter fehlen bewusst: „Schach“ („in Schach halten“), „Polo“ (Auto), englisch „bridge“, „fencing“ (Zaun), „caving“ (einstürzen),
+/// „curling“ (Lockenstab), „rowing“ (Streit), „harp“, „Rugby“ (Stadt).
 /// </summary>
 internal static class Hobbies
 {
@@ -28,20 +29,20 @@ internal static class Hobbies
     // Je Gruppe: deutsche Wörter | englische Wörter (mehrteilige mit Leerzeichen, durch „|“ getrennt).
     private static readonly (string German, string English)[] Lists =
     [
-        ("Bogenschießen|Fechten|Rudern|Segelfliegen|Fallschirmspringen|Gleitschirmfliegen|Drachenfliegen|Kanupolo|Curling|Polo|Lacrosse|" +
-         "Rugby|Baseball|Kitesurfen|Apnoetauchen|Orientierungslauf|Triathlon|Kendo|Aikido|Biathlon|Skispringen|Sportschießen|Unterwasserrugby",
-         "archery|fencing|rowing|gliding|skydiving|paragliding|hang gliding|curling|polo|lacrosse|kitesurfing|freediving|orienteering|" +
+        ("Bogenschießen|Fechten|Rudern|Segelfliegen|Fallschirmspringen|Gleitschirmfliegen|Drachenfliegen|Kanupolo|Curling|Lacrosse|" +
+         "Kitesurfen|Apnoetauchen|Orientierungslauf|Triathlon|Kendo|Aikido|Biathlon|Skispringen|Sportschießen|Unterwasserrugby",
+         "archery|skydiving|paragliding|hang gliding|lacrosse|kitesurfing|freediving|orienteering|" +
          "triathlon|kendo|aikido|biathlon|ski jumping"),
         ("Falknerei|Imkerei|Taubenzucht|Brieftaubenzucht|Kaninchenzucht|Geflügelzucht|Aquaristik|Terraristik|Vogelzucht|Hundezucht|Pferdezucht",
          "falconry|beekeeping|pigeon racing|pigeon fancying|fishkeeping|dog breeding|horse breeding"),
         ("Drechseln|Schmieden|Klöppeln|Glasblasen|Töpfern|Holzschnitzen|Buchbinden|Korbflechten|Weben|Goldschmieden|Lederhandwerk",
          "woodturning|blacksmithing|lacemaking|glassblowing|pottery|woodcarving|bookbinding|basket weaving|leatherworking"),
         ("Dudelsack|Didgeridoo|Alphorn|Theremin|Harfe|Fagott|Oboe|Tuba|Drehleier|Zither|Hackbrett",
-         "bagpipes|didgeridoo|alphorn|theremin|harp|bassoon|oboe|tuba|hurdy-gurdy|zither"),
+         "bagpipes|didgeridoo|alphorn|theremin|bassoon|oboe|tuba|hurdy-gurdy|zither"),
         ("Philatelie|Numismatik|Briefmarkensammeln|Münzsammeln|Briefmarkensammlung|Münzsammlung|Mineraliensammlung",
          "philately|numismatics|stamp collecting|coin collecting"),
         ("Höhlenforschung|Vogelbeobachtung|Bonsai|Orchideenzucht|Sternbeobachtung|Fossiliensuche",
-         "caving|spelunking|birdwatching|birding|bonsai|stargazing|fossil hunting"),
+         "spelunking|birdwatching|birding|bonsai|stargazing|fossil hunting"),
         ("Amateurfunk|Modellflug|Modellbau|Modelleisenbahn|Funkamateur",
          "ham radio|amateur radio|model railway|model railroad|model aircraft"),
         ("Kalligrafie|Kalligraphie|Bildhauerei|Aquarellmalerei|Origami|Scherenschnitt|Seidenmalerei|Glasmalerei",
