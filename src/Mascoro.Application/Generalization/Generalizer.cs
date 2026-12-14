@@ -5,8 +5,8 @@ using Mascoro.Core.Domain;
 namespace Mascoro.Application.Generalization;
 
 /// <summary>
-/// Phase 19/20: sammelt, was sich vergröbern lässt — Organisationen und Orte (nur vom Modell erkannte), tagesgenaue Daten, Berufe — und macht daraus
-/// Entitäten mit grober Bezeichnung. Schon Geschütztes wird nie angefasst. Vorrang bei Überlappung: Organisation, Ort, Datum, Beruf.
+/// Phase 19–21: sammelt, was sich vergröbern lässt — Organisationen, Haustiernamen, Orte (nur vom Modell erkannte), tagesgenaue Daten, Berufe, seltene Hobbys — und macht daraus
+/// Entitäten mit grober Bezeichnung. Schon Geschütztes wird nie angefasst. Vorrang bei Überlappung: Organisation, Haustier, Ort, Datum, Beruf, Hobby.
 /// </summary>
 internal static class Generalizer
 {
@@ -34,6 +34,9 @@ internal static class Generalizer
         }
         foreach (var (start, end) in OrganisationFinder.Find(text, all))
             Add(start, end, Organisations.Describe(text[start..end], english), EntityType.Organisation);
+        // Phase 21: Haustier vor Ort — hält das Modell „Bello“ für einen Ort, gewinnt das klare Muster „Hund + Name“.
+        foreach (var pet in Pets.Find(text, english))
+            Add(pet.Start, pet.End, pet.Label, EntityType.Pet);
         foreach (var place in all.Where(r => r.Kind == PrivacyRiskKind.Location))
         {
             var (start, end) = Trim(text, place.StartIndex, Math.Min(place.EndIndex, text.Length));
@@ -43,6 +46,8 @@ internal static class Generalizer
             Add(date.Start, date.End, date.Label, EntityType.EventDate);
         foreach (var job in Occupations.Find(text, english))
             Add(job.Start, job.End, job.Label, EntityType.Occupation);
+        foreach (var hobby in Hobbies.Find(text, english))
+            Add(hobby.Start, hobby.End, hobby.Label, EntityType.Hobby);
 
         return found.OrderBy(f => f.Start).ToList();
     }

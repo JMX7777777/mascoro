@@ -162,4 +162,60 @@ public sealed class GeneralizeTests
 
         (await Run(ProcessingMode.Extended)).AnonymizedText.Should().NotContain("Visselhövede");
     }
+    [Fact]
+    public async Task Pet_names_and_rare_hobbies_are_offered()
+    {
+        _f.Files[Path] = "Unser Kater Moritz stört die Falknerei.";
+        _f.Places.Clear();
+
+        var released = await Run(ProcessingMode.Standard);
+
+        released.Generalizable.Should().BeEquivalentTo(
+        [
+            new GeneralizationCandidate("Moritz", "Haustier", EntityType.Pet),
+            new GeneralizationCandidate("Falknerei", "Tierhobby", EntityType.Hobby),
+        ]);
+    }
+
+    [Fact]
+    public async Task Strict_mode_replaces_pet_names_and_hobbies_on_its_own()
+    {
+        _f.Files[Path] = "Unser Kater Moritz stört die Falknerei.";
+        _f.Places.Clear();
+
+        var text = (await Run(ProcessingMode.Extended)).AnonymizedText;
+
+        text.Should().Contain("Kater [Haustier 1 · ").And.Contain("[Tierhobby 1 · ").And.NotContain("Moritz").And.NotContain("Falknerei");
+    }
+
+    [Fact]
+    public async Task A_pet_name_the_model_took_for_a_place_is_a_pet()
+    {
+        _f.Files[Path] = "Mein Hund Bello ist krank.";
+        _f.Places.Clear();
+        _f.Places.Add("Bello");
+
+        (await Run(ProcessingMode.Standard)).Generalizable.Should().BeEquivalentTo(
+            [new GeneralizationCandidate("Bello", "Haustier", EntityType.Pet)]);
+    }
+
+    [Fact]
+    public async Task A_pet_name_already_protected_as_person_is_not_offered()
+    {
+        _f.Files[Path] = "Mein Hund Bello ist krank.";
+        _f.Places.Clear();
+        _f.Persons.Add("Bello");
+
+        (await Run(ProcessingMode.Standard)).Generalizable.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task A_hobby_inside_an_organisation_name_goes_with_the_organisation()
+    {
+        _f.Files[Path] = "Die Falknerei Hansen GmbH zeigt Greifvögel.";
+        _f.Places.Clear();
+        _f.Organisations.Add("Falknerei Hansen GmbH");
+
+        (await Run(ProcessingMode.Standard)).Generalizable.Select(g => g.Type).Should().Equal(EntityType.Organisation);
+    }
 }
