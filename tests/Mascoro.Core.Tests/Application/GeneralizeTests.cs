@@ -95,6 +95,19 @@ public sealed class GeneralizeTests
     }
 
     [Fact]
+    public async Task Kind_word_with_a_place_is_one_organisation_even_if_only_the_place_was_found()
+    {
+        _f.Files[Path] = "Der Patient liegt im Klinikum Lüneburg.";
+        _f.Places.Clear();
+        _f.Places.Add("Lüneburg");
+
+        var released = await Run(ProcessingMode.Standard);
+
+        released.Generalizable.Should().BeEquivalentTo(
+            [new GeneralizationCandidate("Klinikum Lüneburg", "Krankenhaus in Niedersachsen", EntityType.Organisation)]);
+    }
+
+    [Fact]
     public async Task Strict_mode_generalises_organisations_on_its_own()
     {
         _f.Files[Path] = "Die Stadtwerke Celle haben eine Leitung gesperrt.";

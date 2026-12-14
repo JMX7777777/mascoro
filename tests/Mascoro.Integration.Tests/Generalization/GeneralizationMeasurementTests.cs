@@ -78,7 +78,9 @@ public sealed partial class GeneralizationMeasurementTests(ITestOutputHelper out
     public async Task Generalising_adds_little_time()
     {
         var text = string.Concat(Enumerable.Repeat(string.Join(" ", GeneralizationCatalog.German.Select(s => Marker().Replace(s, "${v}"))), 12));
-        await Engine.AnalyzeContextAsync(new Document(Guid.CreateVersion7(), "/w.txt", "Aufwärmen", []));
+        var warm = await Engine.AnalyzeContextAsync(new Document(Guid.CreateVersion7(), "/w.txt", "Aufwärmen im Klinikum Celle", []));
+        // Ortsliste und Art-Wörter einmal laden (geschieht im Programm einmal je Start, nicht je Dokument)
+        Generalizer.Find(warm, await Engine.AssessRisksAsync(warm), ProcessingMode.Extended, english: false);
 
         var watch = Stopwatch.StartNew();
         var document = await Engine.AnalyzeContextAsync(new Document(Guid.CreateVersion7(), "/z.txt", text, []));
@@ -89,6 +91,6 @@ public sealed partial class GeneralizationMeasurementTests(ITestOutputHelper out
         var extra = watch.Elapsed;
 
         output.WriteLine($"{text.Length:N0} Zeichen: Erkennung {detection.TotalMilliseconds:F0} ms, Vergröbern {extra.TotalMilliseconds:F0} ms ({extra / detection:P1})");
-        (extra / detection).Should().BeLessThan(0.05, "Vergröbern darf Mascoro nicht merklich langsamer machen (gemessen 1,3 %)");
+        (extra / detection).Should().BeLessThan(0.05, "Vergröbern darf Mascoro nicht merklich langsamer machen (gemessen 1,3 %, mit Organisationen 3,2 %)");
     }
 }

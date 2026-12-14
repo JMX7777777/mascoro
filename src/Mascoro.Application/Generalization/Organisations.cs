@@ -73,6 +73,19 @@ internal static class Organisations
         return $"{label} in {stateName}";
     }
 
+    /// <summary>Allgemeine Wörter, die vor einem Ortsnamen keine Organisation anzeigen („Stadt Celle“, „Markt Indersdorf“).</summary>
+    private static readonly HashSet<string> NotBeforePlaces = new(StringComparer.OrdinalIgnoreCase) { "stadt", "gemeinde", "kreis", "landkreis", "markt", "amt" };
+
+    /// <summary>Ist <paramref name="word"/> ein Art-Wort („Klinikum“, „Airport“), das zusammen mit einem Ort eine Organisation bildet?</summary>
+    internal static bool IsKindWord(string word)
+    {
+        var clean = Clean(word);
+        if (clean.Length < 2 || NotBeforePlaces.Contains(clean))
+            return false;
+        var lower = clean.ToLowerInvariant();
+        return Kinds.Any(k => k.Keywords.Any(kw => Matches(clean, lower, kw.Word, kw.How)));
+    }
+
     /// <summary>Für Tests: jede Bezeichnung, die <see cref="Describe"/> vergeben kann.</summary>
     internal static IEnumerable<string> AllLabels(bool english)
     {
@@ -91,16 +104,15 @@ internal static class Organisations
         var words = name.Split(Separators, StringSplitOptions.RemoveEmptyEntries).Select(Clean).Where(w => w.Length > 0).ToList();
         foreach (var kind in Kinds)
         {
-            var hits = words.Where(w => kind.Keywords.Any(k => Matches(w, k.Word, k.How))).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var hits = words.Where(w => kind.Keywords.Any(k => Matches(w, w.ToLowerInvariant(), k.Word, k.How))).ToHashSet(StringComparer.OrdinalIgnoreCase);
             if (hits.Count > 0)
                 return (kind, hits);
         }
         return (words.Any(LegalForms.Contains) ? Company : Unknown, []);
     }
 
-    private static bool Matches(string word, string keyword, Match how)
+    private static bool Matches(string word, string lower, string keyword, Match how)
     {
-        var lower = word.ToLowerInvariant();
         if (lower == keyword || lower.TrimEnd('.') == keyword.TrimEnd('.'))
             return true;
         if (how == Match.Exact || lower.Length <= keyword.Length)

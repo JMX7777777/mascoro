@@ -73,6 +73,9 @@ public static class PlaceNames
         return Loaded.Value.ByName.TryGetValue(place.Trim(), out var found) ? found?.State : null;
     }
 
+    /// <summary>Steht der Name in der Ortsliste (auch mehrdeutig)?</summary>
+    internal static bool IsKnown(string place) => Loaded.Value.ByName.ContainsKey(place.Trim());
+
     /// <summary>Deutscher bzw. englischer Name eines Landes; Stadtstaaten → <c>null</c> (würden die Stadt verraten).</summary>
     internal static string? StateName(string code, bool english) =>
         CityStates.Contains(code) || !States.TryGetValue(code, out var names) ? null : english ? names.English : names.German;

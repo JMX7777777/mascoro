@@ -32,6 +32,8 @@ internal static class Generalizer
             var (start, end) = Trim(text, organisation.StartIndex, Math.Min(organisation.EndIndex, text.Length));
             Add(start, end, Organisations.Describe(text[start..end], english), EntityType.Organisation);
         }
+        foreach (var (start, end) in OrganisationFinder.Find(text, all))
+            Add(start, end, Organisations.Describe(text[start..end], english), EntityType.Organisation);
         foreach (var place in all.Where(r => r.Kind == PrivacyRiskKind.Location))
         {
             var (start, end) = Trim(text, place.StartIndex, Math.Min(place.EndIndex, text.Length));
