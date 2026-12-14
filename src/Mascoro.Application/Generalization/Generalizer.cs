@@ -5,8 +5,8 @@ using Mascoro.Core.Domain;
 namespace Mascoro.Application.Generalization;
 
 /// <summary>
-/// Phase 19: sammelt, was sich vergröbern lässt — Orte (nur vom Modell erkannte), tagesgenaue Daten, Berufe — und macht daraus
-/// Entitäten mit grober Bezeichnung. Schon Geschütztes wird nie angefasst. Vorrang bei Überlappung: Ort, Datum, Beruf.
+/// Phase 19/20: sammelt, was sich vergröbern lässt — Organisationen und Orte (nur vom Modell erkannte), tagesgenaue Daten, Berufe — und macht daraus
+/// Entitäten mit grober Bezeichnung. Schon Geschütztes wird nie angefasst. Vorrang bei Überlappung: Organisation, Ort, Datum, Beruf.
 /// </summary>
 internal static class Generalizer
 {
@@ -25,7 +25,14 @@ internal static class Generalizer
             found.Add((new GeneralizationCandidate(text[start..end], label, type), start, end));
         }
 
-        foreach (var place in risks.Where(r => r.Kind == PrivacyRiskKind.Location))
+        var all = risks.ToList();
+        // Phase 20: Organisationen vor Orten — der Ort im Namen („Stadtwerke Celle“) wird mit dem Namen vergröbert.
+        foreach (var organisation in all.Where(r => r.Kind == PrivacyRiskKind.Organisation))
+        {
+            var (start, end) = Trim(text, organisation.StartIndex, Math.Min(organisation.EndIndex, text.Length));
+            Add(start, end, Organisations.Describe(text[start..end], english), EntityType.Organisation);
+        }
+        foreach (var place in all.Where(r => r.Kind == PrivacyRiskKind.Location))
         {
             var (start, end) = Trim(text, place.StartIndex, Math.Min(place.EndIndex, text.Length));
             Add(start, end, PlaceNames.Describe(text[start..end], english), EntityType.Place);

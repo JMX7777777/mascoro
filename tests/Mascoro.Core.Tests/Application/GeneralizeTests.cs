@@ -79,6 +79,45 @@ public sealed class GeneralizeTests
     }
 
     [Fact]
+    public async Task Organisations_are_offered_with_kind_and_state_and_their_place_is_not_offered_twice()
+    {
+        _f.Files[Path] = "Die Stadtwerke Celle haben in Celle eine Leitung gesperrt.";
+        _f.Places.Clear();
+        _f.Places.Add("Celle");
+        _f.Organisations.Add("Stadtwerke Celle");
+
+        var released = await Run(ProcessingMode.Standard);
+
+        released.Generalizable.Should().ContainEquivalentOf(
+            new GeneralizationCandidate("Stadtwerke Celle", "Energieversorger in Niedersachsen", EntityType.Organisation));
+        released.Generalizable.Where(g => g.Original == "Celle").Should().ContainSingle("das zweite „Celle“ steht allein und ist ein Ort");
+        released.Generalizable.Should().HaveCount(2);
+    }
+
+    [Fact]
+    public async Task Strict_mode_generalises_organisations_on_its_own()
+    {
+        _f.Files[Path] = "Die Stadtwerke Celle haben eine Leitung gesperrt.";
+        _f.Organisations.Add("Stadtwerke Celle");
+
+        var released = await Run(ProcessingMode.Extended);
+
+        released.AnonymizedText.Should().Contain("[Energieversorger in Niedersachsen 1 · ").And.NotContain("Celle");
+    }
+
+    [Fact]
+    public async Task Organisation_containing_a_protected_name_is_not_offered()
+    {
+        _f.Files[Path] = "Die Elektro Jonas Bäcker GmbH hat den Zähler getauscht.";
+        _f.Persons.Add("Jonas Bäcker");
+        _f.Organisations.Add("Elektro Jonas Bäcker GmbH");
+
+        var released = await Run(ProcessingMode.Standard);
+
+        released.Generalizable.Select(g => g.Type).Should().NotContain(EntityType.Organisation);
+    }
+
+    [Fact]
     public async Task Already_protected_values_are_never_offered()
     {
         // „Bäcker“ ist hier ein Nachname und schon als Person geschützt — er darf nicht als Beruf auf dem Bildschirm auftauchen.

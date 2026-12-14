@@ -32,6 +32,8 @@ internal sealed partial class PipelineFakes : IFileEngine, IOcrEngine, IDsgvoEng
     public List<string> AiPersons { get; } = [];
     /// <summary>Phase 19: Orte, die das „Modell“ meldet (Risikoart Ort), sofern nicht schon geschützt.</summary>
     public List<string> Places { get; } = [];
+    /// <summary>Organisationen, die das Modell meldet (Phase 20).</summary>
+    public List<string> Organisations { get; } = [];
     /// <summary>Wie das echte Modell manchmal: nur das erste Vorkommen eines Ortes wird erkannt.</summary>
     public bool OnlyFirstPlace { get; set; }
 
@@ -104,6 +106,11 @@ internal sealed partial class PipelineFakes : IFileEngine, IOcrEngine, IDsgvoEng
     public Task<IReadOnlyList<PrivacyRisk>> AssessRisksAsync(Document document, CancellationToken cancellationToken = default)
     {
         var risks = new List<PrivacyRisk>();
+        foreach (var organisation in Organisations)
+            for (var i = document.RawText.IndexOf(organisation, StringComparison.Ordinal); i >= 0;
+                 i = document.RawText.IndexOf(organisation, i + organisation.Length, StringComparison.Ordinal))
+                if (!document.Entities.Any(e => i < e.EndIndex && e.StartIndex < i + organisation.Length))
+                    risks.Add(new PrivacyRisk(PrivacyRiskKind.Organisation, i, i + organisation.Length, "Organisation"));
         foreach (var place in Places)
         {
             for (var i = document.RawText.IndexOf(place, StringComparison.Ordinal); i >= 0;
