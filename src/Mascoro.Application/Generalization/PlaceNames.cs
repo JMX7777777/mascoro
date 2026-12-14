@@ -66,6 +66,20 @@ public static class PlaceNames
         return english ? "Place in Germany" : "Ort in Deutschland";
     }
 
+    /// <summary>Ländercode („06“) eines eindeutigen Orts; <c>null</c>, wenn unbekannt oder mehrdeutig. Phase 20.</summary>
+    internal static string? StateOf(string place)
+    {
+        ArgumentNullException.ThrowIfNull(place);
+        return Loaded.Value.ByName.TryGetValue(place.Trim(), out var found) ? found?.State : null;
+    }
+
+    /// <summary>Deutscher bzw. englischer Name eines Landes; Stadtstaaten → <c>null</c> (würden die Stadt verraten).</summary>
+    internal static string? StateName(string code, bool english) =>
+        CityStates.Contains(code) || !States.TryGetValue(code, out var names) ? null : english ? names.English : names.German;
+
+    /// <summary>Alle Flächenländer (ohne Stadtstaaten).</summary>
+    internal static IEnumerable<string> AreaStates => States.Keys.Where(k => !CityStates.Contains(k));
+
     /// <summary>Für Tests: die kleinste Zahl von Orten hinter einer Bezeichnung „Klasse in Land“, die tatsächlich vergeben wird.</summary>
     internal static int SmallestLabelSize() =>
         Loaded.Value.Counts.Where(c => !CityStates.Contains(c.Key.Item2) && c.Value >= MinimumPlacesPerLabel).Min(c => c.Value);
