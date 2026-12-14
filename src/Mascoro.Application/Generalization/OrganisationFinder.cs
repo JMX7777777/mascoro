@@ -59,14 +59,18 @@ internal static partial class OrganisationFinder
         return found;
     }
 
+    /// <summary>Endet das Wort mit einem Punkt (Satzende)? Abkürzungen mit Punkt im Wort („e.V.“) zählen nicht.</summary>
+    private static bool EndsSentence(string text, (int Start, int End, string Value) word) =>
+        text[word.End - 1] == '.' && !word.Value.Contains('.', StringComparison.Ordinal);
+
     private static int? AdjacentAfter(string text, List<(int Start, int End, string Value)> words, int i) =>
-        i + 1 < words.Count && string.IsNullOrWhiteSpace(text[words[i].End..words[i + 1].Start]) && words[i + 1].Start - words[i].End <= 2
+        i + 1 < words.Count && !EndsSentence(text, words[i]) && string.IsNullOrWhiteSpace(text[words[i].End..words[i + 1].Start]) && words[i + 1].Start - words[i].End <= 2
             && char.IsUpper(words[i + 1].Value[0]) ? i + 1 : null;
 
     private static bool Spaced(string text, List<(int Start, int End, string Value)> words, int from, int length)
     {
         for (var j = from; j < from + length - 1; j++)
-            if (!string.IsNullOrWhiteSpace(text[words[j].End..words[j + 1].Start]) || words[j + 1].Start - words[j].End > 2)
+            if (EndsSentence(text, words[j]) || !string.IsNullOrWhiteSpace(text[words[j].End..words[j + 1].Start]) || words[j + 1].Start - words[j].End > 2)
                 return false;
         return true;
     }

@@ -108,6 +108,18 @@ public sealed class GeneralizeTests
     }
 
     [Fact]
+    public async Task Organisations_the_model_found_are_offered_even_without_a_place()
+    {
+        _f.Files[Path] = "Die Hansen Logistik GmbH hat den Vertrag gekündigt.";
+        _f.Organisations.Add("Hansen Logistik GmbH");
+
+        var released = await Run(ProcessingMode.Standard);
+
+        released.Generalizable.Should().ContainEquivalentOf(
+            new GeneralizationCandidate("Hansen Logistik GmbH", "Unternehmen", EntityType.Organisation));
+    }
+
+    [Fact]
     public async Task Strict_mode_generalises_organisations_on_its_own()
     {
         _f.Files[Path] = "Die Stadtwerke Celle haben eine Leitung gesperrt.";

@@ -30,6 +30,7 @@ public sealed class OrganisationFinderTests
     [InlineData("Das Wasser war klar und kalt.")]
     [InlineData("Die Schule beginnt um acht Uhr.")]
     [InlineData("Wir fahren nach Markt Indersdorf.")]   // „Markt“ gehört zum Ortsnamen
+    [InlineData("Wir waren in der Schule. Celle ist schön.")]   // Satzende trennt
     public void Ordinary_sentences_have_no_organisation(string text) =>
         Find(text).Should().BeEmpty();
 }

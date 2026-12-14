@@ -40,6 +40,10 @@ public sealed class OrganisationsTests
     public void Surname_like_words_are_not_kinds() =>
         Organisations.Describe("Bauer & Söhne", english: false).Should().Be("Organisation", "„Bauer“ ist ein Nachname, kein „Bau“");
 
+    [Fact]
+    public void Place_names_are_never_kind_words() =>
+        Organisations.Describe("Krüger GmbH Ludwigshafen", english: false).Should().Be("Unternehmen in Rheinland-Pfalz", "„Ludwigshafen“ ist kein Hafen");
+
     [Theory]
     [InlineData("Stadtwerke Celle", "Energy supplier in Lower Saxony")]
     [InlineData("Celle Municipal Utilities", "Energy supplier in Lower Saxony")]
